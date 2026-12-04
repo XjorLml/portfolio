@@ -5,7 +5,7 @@ export function SiteFooter() {
   const host = getSiteUrl().replace(/^https?:\/\//, "");
 
   return (
-    <footer className="mt-section border-t border-rule">
+    <footer className="mt-section border-t border-rule print:hidden">
       <div className="mx-auto flex max-w-measure flex-wrap justify-between gap-x-6 gap-y-1 px-5 py-6 font-mono text-meta text-muted">
         <p>
           {deployed && <>Deployed {deployed} · </>}

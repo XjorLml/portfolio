@@ -92,10 +92,34 @@
   }
 }
 
-/* The theme toggle needs JavaScript, so it hides when scripting is off. */
+/* Controls that need JavaScript hide when scripting is off. */
 @media (scripting: none) {
-  [data-theme-toggle] {
+  [data-theme-toggle],
+  [data-requires-js] {
     display: none;
+  }
+}
+
+/* Print: always light, smaller base size, no link styling. Used by /resume. */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 9pt;
+    background: #ffffff;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 

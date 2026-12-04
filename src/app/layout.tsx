@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto w-full max-w-measure flex-1 px-5">
+        <main id="main" className="mx-auto w-full max-w-measure flex-1 px-5 print:max-w-none print:px-0">
           {children}
         </main>
         <SiteFooter />
