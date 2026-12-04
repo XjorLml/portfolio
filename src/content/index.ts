@@ -1,9 +1,28 @@
 import { roles } from "./roles";
 import { caseStudies } from "./work";
-import type { CaseStudy, Entry, Role } from "./schema";
+import type { CaseStudy, Entry, Role, Tag } from "./schema";
 
+export { education } from "./education";
 export { profile, skills } from "./profile";
-export type { CaseStudy, Entry, PathLine, Profile, Role, Tag } from "./schema";
+export type { CaseStudy, Education, Entry, PathLine, Profile, Role, Tag } from "./schema";
+
+/** Keep a Changelog order. */
+export const TAG_ORDER: readonly Tag[] = ["added", "changed", "fixed", "security"];
+
+/** A role's entries grouped by tag, in changelog order, skipping empty groups. */
+export function groupEntries(entries: Entry[]): { tag: Tag; entries: Entry[] }[] {
+  return TAG_ORDER.map((tag) => ({ tag, entries: entries.filter((e) => e.tag === tag) })).filter(
+    (group) => group.entries.length > 0,
+  );
+}
+
+/** "Lifesaver Medicords" → "lifesaver-medicords", for in-page links. */
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 type Publishable = { status: "draft" | "published"; visibility?: "public" | "sanitized" | "private" };
 

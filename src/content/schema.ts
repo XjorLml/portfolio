@@ -63,6 +63,15 @@ export const CaseStudy = z.object({
 });
 export type CaseStudy = z.infer<typeof CaseStudy>;
 
+export const Education = z.object({
+  qualification: Text,
+  school: Text,
+  start: Month,
+  end: Month,
+  honours: Text.optional(),
+});
+export type Education = z.infer<typeof Education>;
+
 export const SkillRow = z.object({
   layer: Text,
   items: z.array(Text).min(1),
