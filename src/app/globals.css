@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every colour pair meets WCAG AA for normal text in both themes
+ * (ratios in docs/brief.md). Themes follow the system unless the toggle has saved
+ * a choice in data-theme on <html>.
+ */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#faf9f6, #131312);
+  --ink: light-dark(#1b1b19, #edebe6);
+  --muted: light-dark(#5f5e59, #a3a19a);
+  --rule: light-dark(#e3e1db, #2b2b28);
+  --accent: light-dark(#b03a13, #ff8b5e);
+  --on-accent: light-dark(#ffffff, #131312);
+
+  --tag-added: light-dark(#2f6b3a, #7cc98a);
+  --tag-changed: light-dark(#2b5c8a, #8db8e8);
+  --tag-fixed: light-dark(#7f5400, #e0b25c);
+  --tag-security: light-dark(#7a3b78, #d49ad2);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-tag-added: var(--tag-added);
+  --color-tag-changed: var(--tag-changed);
+  --color-tag-fixed: var(--tag-fixed);
+  --color-tag-security: var(--tag-security);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@theme {
+  /* Type scale */
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-hero: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+  --text-hero--line-height: 1.2;
+
+  /* Layout */
+  --container-measure: 42rem;
+
+  /* Spacing between page sections */
+  --spacing-section: 4rem;
+  --spacing-block: 1.5rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* The theme toggle needs JavaScript, so it hides when scripting is off. */
+@media (scripting: none) {
+  [data-theme-toggle] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
