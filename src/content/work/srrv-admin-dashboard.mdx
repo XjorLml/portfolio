@@ -1,0 +1,34 @@
+## What it is
+
+A visa management platform for applicants, admins and super admins. SRRV is the Special Resident Retiree's Visa, a Philippine visa for retirees. I built the platform for a client. This case study covers the admin side.
+
+## What I did
+
+I built the admin modules: live KPI dashboards, split-view application review, document review with zoom and signed URLs, and payment analytics with CSV export.
+
+I made access control layered, so no single check is the only protection. I also made status changes feel instant without ever showing a change that failed.
+
+## How it works
+
+<Flow
+  label="Access to a page or action"
+  steps={[
+    "The user's role is resolved in three tiers: applicant, admin, super admin",
+    "Middleware gates each route by role",
+    "Server Action wrappers check again and return structured errors",
+  ]}
+/>
+
+<Flow
+  label="Changing a document status"
+  steps={[
+    "An admin changes the status",
+    "The screen updates at once",
+    "The server saves the change",
+    "If the save fails, the change rolls back on screen",
+  ]}
+/>
+
+## Result
+
+Admins handle applications from one central dashboard, which cut processing time. A failed save never leaves the screen showing a change that didn't happen.

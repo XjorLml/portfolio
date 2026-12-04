@@ -1,0 +1,31 @@
+## What it is
+
+Video consultations between patients and doctors on a healthcare platform.
+
+## What I did
+
+I co-developed it. I worked on the call flow and WebSocket signalling, TURN relay support, dropped-call recovery, and live doctor availability.
+
+## How it works
+
+<Flow
+  label="A call"
+  steps={[
+    "Patient and doctor set up the call through WebSocket signalling",
+    "Video goes directly between them, or through a TURN relay when a direct path fails",
+    "If the connection drops, the call recovers",
+  ]}
+/>
+
+<Flow
+  label="Doctor availability"
+  steps={[
+    "A doctor's availability changes",
+    "The change is published over Redis Pub/Sub",
+    "Patients receive it through Server-Sent Events",
+  ]}
+/>
+
+## Result
+
+A consultation survives a dropped connection, and patients see which doctors are available in real time.

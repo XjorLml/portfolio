@@ -21,8 +21,9 @@ export function formatMonth(month: string): string {
   return `${MONTHS[Number(m) - 1]} ${year}`;
 }
 
-/** "Aug 2025 – now", or "Dec 2024 – Aug 2025". */
+/** "Aug 2025 – now", "Dec 2024 – Aug 2025", or "Nov 2026" when start and end match. */
 export function formatPeriod(start: string, end?: string): string {
+  if (end === start) return formatMonth(start);
   return `${formatMonth(start)} – ${end ? formatMonth(end) : "now"}`;
 }
 

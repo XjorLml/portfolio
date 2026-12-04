@@ -1,10 +1,11 @@
+import { projects } from "./projects";
 import { roles } from "./roles";
 import { caseStudies } from "./work";
-import type { CaseStudy, Entry, Role, Tag } from "./schema";
+import type { CaseStudy, Entry, Project, Role, Tag } from "./schema";
 
 export { education } from "./education";
 export { profile, skills } from "./profile";
-export type { CaseStudy, Education, Entry, PathLine, Profile, Role, Tag } from "./schema";
+export type { CaseStudy, Education, Entry, PathLine, Profile, Project, Role, Tag } from "./schema";
 
 /** Keep a Changelog order. */
 export const TAG_ORDER: readonly Tag[] = ["added", "changed", "fixed", "security"];
@@ -55,4 +56,14 @@ export function getHomeCaseStudies(): CaseStudy[] {
   return getCaseStudies()
     .filter((study) => study.homeOrder !== undefined)
     .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0));
+}
+
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return getCaseStudies().find((study) => study.slug === slug);
+}
+
+export function getProjects(): Project[] {
+  return projects
+    .filter(isPublished)
+    .map((project) => ({ ...project, entries: project.entries.filter(isPublished) }));
 }

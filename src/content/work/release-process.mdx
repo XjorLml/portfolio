@@ -1,0 +1,23 @@
+## What it is
+
+The platform runs on AWS EC2. I own its release process.
+
+## What I did
+
+I set up continuous integration with GitHub Actions. I made deploys zero-downtime, and I made rollback a single command.
+
+## How it works
+
+<Flow
+  label="From push to production"
+  steps={[
+    "A change is pushed",
+    "GitHub Actions runs continuous integration",
+    "The release is deployed to EC2 with no downtime",
+    "If the release is bad, one command returns to the previous one",
+  ]}
+/>
+
+## Result
+
+Users see no downtime during a deploy, and a bad release is one command from undone.

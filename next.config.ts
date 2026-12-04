@@ -1,4 +1,5 @@
 import { execSync } from "node:child_process";
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 /** Short commit hash for the footer build stamp. Vercel provides it; locally, ask git. */
@@ -31,4 +32,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/** MDX is imported by the case-study route, not used for file-based pages. */
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

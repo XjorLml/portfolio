@@ -1,0 +1,24 @@
+## What it is
+
+The platform's backend is written in Go, with the Gin framework.
+
+## What I did
+
+I set a layered architecture standard for the backend and moved features onto it. The standard includes consistent error handling and structured logging.
+
+## How it works
+
+<Flow
+  label="A request through the backend"
+  steps={[
+    "HTTP layer: reads the request and writes the response",
+    "Business logic: applies the rules",
+    "Data access: reads and writes the database",
+  ]}
+/>
+
+Each layer has one job. Errors are handled one way across the backend, and every log line is structured.
+
+## Result
+
+Features share one structure. Errors look the same everywhere, and logs are structured.

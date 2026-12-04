@@ -1,0 +1,24 @@
+## What it is
+
+The platform sells subscriptions. Payments go through a payment provider's card vault. The provider stores the card, and the platform charges it when a subscription renews.
+
+## What I did
+
+I secured the subscription billing. Payments and renewals are idempotent: if a request is retried, the customer is charged once. The server enforces the billing rules, so the browser never decides what someone has paid for.
+
+## How it works
+
+<Flow
+  label="A renewal, including a retried one"
+  steps={[
+    "A renewal is requested, or retried",
+    "The server checks whether this renewal is already paid",
+    "If not, it charges the stored card once",
+    "The result is recorded on the server",
+    "Plan access follows the server's record",
+  ]}
+/>
+
+## Result
+
+Payments and renewals are reliable. A retried payment is charged once, and plan access always matches what the server recorded.

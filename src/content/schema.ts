@@ -56,12 +56,35 @@ export const CaseStudy = z.object({
   title: Text,
   pathLine: PathLine,
   summary: Text,
+  /** Facts row. */
+  where: Text,
+  start: Month,
+  end: Month.optional(),
+  stack: z.array(Text).min(1),
+  /** Credit or confidentiality notes, e.g. "Co-developed." */
+  notes: z.array(Text).default([]),
   /** Position in the home page's Selected work. Omit to leave it off the home page. */
   homeOrder: z.number().int().positive().optional(),
   status: Status,
   visibility: Visibility,
 });
 export type CaseStudy = z.infer<typeof CaseStudy>;
+
+export const Project = z.object({
+  name: Text,
+  kind: z.enum(["personal", "freelance"]),
+  start: Month,
+  /** Same as start for a one-month project. */
+  end: Month,
+  stack: z.array(Text).min(1),
+  summary: Text,
+  /** Slug of a case study about this project. */
+  caseStudy: z.string().optional(),
+  entries: z.array(Entry).min(1),
+  status: Status,
+  visibility: Visibility,
+});
+export type Project = z.infer<typeof Project>;
 
 export const Education = z.object({
   qualification: Text,
