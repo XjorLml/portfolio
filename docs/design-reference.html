@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design reference · Sakuga theme</title>
+<!--
+  DESIGN REFERENCE: the portfolio redrawn in an anime-inspired theme, after
+  Sakuga VFX (https://sakuga-vfx.vercel.app/gallery/).
+
+  A static mockup to look at and press. It is not the site and not code to
+  copy: the site in src/ keeps its pages, content and data; this file shows
+  how they look and react in the new theme.
+
+  - Everything inside .site is the design.
+  - .ref-bar and .ref-note are reference chrome and are not part of the site.
+  - The custom properties on .site are the design tokens. Colour pairs are
+    written light-dark(light value, dark value).
+  - The site is one long page plus a résumé page. Wording follows
+    docs/brief.md and src/content.
+  - Reactions come from the real Sakuga VFX files in vendor/sakuga-vfx/
+    (MIT, see the LICENSE there). Keep that folder beside this file. Without
+    it the page still works; it just does not react.
+  - <rx-link> and <rx-path> at the end of this file are sketches of the two
+    site-specific reactions, built on the Sakuga core.
+
+  URL options, useful for screenshots:
+    #home | #resume | #tokens | #case (archived)        the screens
+    #projects | #experience | #about | #contact         sections of the one page
+    ?theme=light|dark          &accent=sakura|tangerine|mint
+    &type=nunito|figtree|jakarta   &fx=on|off   &width=full|phone
+    &fire=hero|cut|tabs|tap|theme &n=0 &at=0.15   plays one reaction and stops
+                                                  the clock that many seconds in
+-->
+<script>document.documentElement.className = 'js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=Nunito:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap">
+<style>
+/* ==========================================================================
+   1. TOKENS. Carry these into the real site.
+   ========================================================================== */
+.site {
+  color-scheme: light;        /* light every time, whatever the system setting */
+
+  /* Colour: light-dark(light, dark). The light values are Sakuga's own,
+     except --muted and --ink-2, which are darker so small text reaches 4.5:1,
+     and the focus ring, which is violet because pink is under 3:1 on white. */
+  --paper:     light-dark(#FFFFFF, #14122B);  /* page background */
+  --card:      light-dark(#FFFFFF, #1B1938);  /* cards and controls */
+  --chip:      light-dark(#F4F3FC, #252250);  /* chips, code, the scope line */
+  --line:      light-dark(#DCDAF0, #37336B);  /* thin lines */
+  --ink:       light-dark(#1D1A4A, #F1F0FF);  /* text and thick outlines */
+  --ink-2:     light-dark(#4A4680, #CDCAF0);  /* secondary text */
+  --muted:     light-dark(#6A6599, #A5A0D6);  /* meta text and labels */
+  --violet:    light-dark(#5A4FD8, #AAA5FF);  /* focus ring, TODO boxes */
+  --soft:      light-dark(#B8B3FF, #4F48C4);  /* hard shadows, highlights */
+  --pri:       light-dark(#8F8DF7, #8F8DF7);  /* the main button */
+  --accent:    light-dark(#FF5FA8, #FF74B4);  /* wedges, the arrow. Never text. */
+  --on-pri:    light-dark(#1D1A4A, #1D1A4A);  /* label on --pri */
+  --on-accent: light-dark(#1D1A4A, #1D1A4A);  /* label on --accent */
+
+  /* Type: an extra-bold italic for display, a plain sans for reading. */
+  --font-display: "Nunito", "Avenir Next", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-display: 2.25rem;    /* hero headline on phones; 3.375rem when wide */
+  --text-page:    2.125rem;   /* page titles */
+  --text-title:   1.375rem;   /* card and section titles */
+  --text-lead:    1.125rem;
+  --text-body:    1rem;
+  --text-small:   0.875rem;
+
+  /* Shape: two outline weights and one hard shadow. No blur anywhere. */
+  --bw:        3px;                       /* thick ink outline: controls, a role */
+  --hair:      1.5px;                     /* thin line: every other card and list */
+  --r-control: 15px;
+  --r-card:    18px;
+  --shadow:    6px 7px 0 var(--soft);
+  --shadow-sm: 4px 5px 0 var(--soft);
+
+  /* Layout */
+  --wrap:    66rem;
+  --measure: 42rem;                       /* reading column for case studies */
+  --pad:     1.25rem;
+
+  /* Sakuga's own variables, pointed at the tokens above. */
+  --sk-card: var(--card); --sk-ink: var(--ink); --sk-dim: var(--muted); --sk-soft: var(--soft);
+  --sk-pri: var(--pri); --sk-pri-ink: var(--on-pri); --sk-acc: var(--accent); --sk-track: var(--line);
+  --sk-r: var(--r-control); --sk-bw: var(--bw);
+  --sk-sh: var(--shadow); --sk-btn-sh: var(--shadow); --sk-alt-sh: var(--shadow);
+  --sk-btn-line: var(--ink); --sk-alt-line: var(--ink); --sk-tick: var(--ink); --sk-fill: var(--accent);
+}
+
+/* Options switched from the reference bar. The theme button in the site
+   header sets the same attribute. Light is the default on every visit; dark
+   is only ever the reader's own choice. */
+.site[data-theme="dark"]  { color-scheme: dark; }
+.site[data-accent="tangerine"] { --accent: light-dark(#FF8A3D, #FF9A57); }
+.site[data-accent="mint"]      { --accent: light-dark(#22C7B5, #3DD9C8); }
+.site[data-type="figtree"] {
+  --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+.site[data-type="jakarta"] {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ==========================================================================
+   2. REFERENCE CHROME. Not part of the site.
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #2A2A2F; }
+[hidden] { display: none !important; }
+
+.ref-bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem;
+  padding: .5rem .875rem;
+  background: #1B1B1E; color: #C9C9CF; border-bottom: 1px solid #34343A;
+  font: 500 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.ref-title { color: #fff; font-weight: 600; letter-spacing: .02em; margin-right: auto; }
+.ref-title span { color: #8E8E96; font-weight: 500; }
+.ref-settings { display: contents; }
+html:not(.js) .ref-settings { display: none; }
+.ref-group { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.ref-label { color: #8E8E96; margin-right: .25rem; text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+.ref-bar a, .ref-bar button {
+  font: inherit; color: inherit; background: transparent; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: .4rem;
+  border: 1px solid #3F3F46; border-radius: 4px; padding: .4rem .6rem;
+}
+.ref-bar a:hover, .ref-bar button:hover { border-color: #8E8E96; color: #fff; }
+.ref-bar [aria-pressed="true"] { background: #F1F1F3; border-color: #F1F1F3; color: #1B1B1E; }
+.ref-bar :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ref-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.ref-note {
+  background: #232327; color: #C9C9CF; border-bottom: 1px solid #34343A;
+  font: 400 12px/1.65 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.ref-note summary { cursor: pointer; padding: .5rem .875rem; color: #A9A9B1; }
+.ref-note summary:hover { color: #fff; }
+.ref-note ul { margin: 0; padding: 0 .875rem .8rem 2.1rem; max-width: 62rem; }
+.ref-note li + li { margin-top: .25rem; }
+.ref-note code { color: #fff; }
+.js .ref-note { display: none; }
+.js .ref-note.is-active { display: block; }
+
+.stage[data-width="phone"] { padding: 1.5rem .75rem 3rem; }
+.stage[data-width="phone"] .site {
+  width: 360px; max-width: 100%; min-height: 740px; margin-inline: auto;
+  box-shadow: 0 0 0 1px #4A4A52, 0 18px 40px rgba(0, 0, 0, .35);
+}
+
+.js .view { display: none; }
+.js .view.is-active { display: block; }
+html:not(.js) .view + .view { border-top: 2px dashed var(--line); }
+html:not(.js) [data-theme-toggle] { display: none; }   /* it needs scripting */
+.site[data-active="tokens"] .site-header,
+.site[data-active="tokens"] .site-footer { display: none; }
+body.fx-off canvas.sakuga-fx { visibility: hidden; }
+
+/* ==========================================================================
+   3. THE SITE
+   ========================================================================== */
+.site {
+  container: site / inline-size;
+  min-height: 100vh; overflow-x: clip;
+  background: var(--paper); color: var(--ink);
+  font: 500 var(--text-body)/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.site ::selection { background: var(--soft); color: var(--ink); }
+/* Resets use :where() so they carry no specificity and any class overrides them. */
+:where(.site) :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+:where(.site) :where(ul, ol) { padding: 0; list-style: none; }
+:where(.site) a {
+  color: inherit;
+  text-decoration: underline 2px var(--soft); text-underline-offset: .2em;
+}
+:where(.site) a:hover { text-decoration-color: var(--violet); }
+.site :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { max-width: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.wrap.narrow { max-width: calc(var(--measure) + 2 * var(--pad)); }
+
+/* ---- Parts ---- */
+
+/* Button: a real link or button drawn like a Sakuga control. */
+.sk-btn, sakuga-button:not(:defined) {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .875rem 1.75rem;
+  border: var(--bw) solid var(--ink); border-radius: var(--r-control);
+  background: var(--card); color: var(--ink); box-shadow: var(--shadow);
+  font: italic 800 1.1875rem/1.1 var(--font-display); letter-spacing: -.01em;
+  text-decoration: none; cursor: pointer; user-select: none; touch-action: manipulation;
+}
+.sk-btn.primary { background: var(--pri); color: var(--on-pri); }
+.sk-btn.inv { background: var(--ink); color: var(--card); box-shadow: none; }  /* the impact frame */
+sakuga-button::part(button) { font-family: var(--font-display); }
+
+/* Pill: every quieter link. */
+.pill {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 2.25rem; padding: 0 .9rem;
+  border: var(--hair) solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink);
+  font: 600 var(--text-small)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.pill:hover, .pill[aria-current] { border-color: var(--ink); }
+.pill[aria-current] { box-shadow: 3px 3px 0 var(--soft); }   /* the page, or the section, you are on */
+
+/* The theme button: a pill with a drawn half-moon and no words. */
+.icon-btn {
+  display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
+  border: var(--hair) solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--ink); }
+.icon-btn svg { width: 1.125rem; height: 1.125rem; }
+
+/* Stamp: a tilted sticker. Only for "Now" and the 404. */
+.stamp {
+  display: inline-flex; align-items: center; padding: .3rem .7rem;
+  border: var(--bw) solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink);
+  box-shadow: var(--shadow-sm); rotate: -2deg;
+  font: italic 800 1.125rem/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: tabular-nums;
+  text-decoration: none; white-space: nowrap;
+}
+.stamp.sm { padding: .25rem .55rem; border-width: 2.4px; box-shadow: 3px 4px 0 var(--soft); font-size: .9375rem; }
+
+/* Tags: told apart by fill, and the word is always there. */
+.tag {
+  justify-self: start; display: inline-flex; align-items: center; height: 1.5rem; padding: 0 .55rem;
+  border: 2px solid var(--ink); border-radius: 999px;
+  font: italic 800 .78rem/1 var(--font-display); letter-spacing: .01em; white-space: nowrap;
+}
+.tag.added    { background: var(--ink); color: var(--paper); }
+.tag.changed  { background: var(--card); color: var(--ink); }
+.tag.fixed    { background: var(--soft); color: var(--ink); }
+.tag.security { background: var(--accent); color: var(--on-accent); }
+
+/* Cards: thick outline and shadow for the current role and each project, a thin line for the rest, dashed for education. */
+.card { border: var(--hair) solid var(--line); border-radius: var(--r-card); background: var(--card); }
+.card.major { border: var(--bw) solid var(--ink); box-shadow: var(--shadow); }
+.card.pre { border: 2px dashed var(--line); }
+
+.sec { padding-block: 1.5rem; }
+.sec-title { font: italic 800 var(--text-title)/1.2 var(--font-display); letter-spacing: -.01em; }
+.sec-title span { display: block; margin-top: .25rem; font: 500 .9375rem/1.3 var(--font-body); letter-spacing: 0; color: var(--muted); }
+.sec-title + * { margin-top: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chips li { padding: .2rem .6rem; border-radius: 999px; background: var(--chip); color: var(--ink-2); font: 600 .8125rem/1.4 var(--font-body); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+
+/* ---- Header and footer ---- */
+/* The header stays in view on the one long page. On a phone only the row of
+   links stays: the name row slides out first, which is the negative top
+   (the name row's 3.9rem, less half a rem of air above the links).
+   --ref-h is the height of this file's reference bar; in the real site it is 0. */
+.site-header {
+  position: sticky; top: calc(var(--ref-h, 0px) - 3.4rem); z-index: 10;
+  background: var(--paper); border-bottom: var(--hair) solid var(--line);
+}
+html:not(.js) .site-header { position: static; }
+.site-header .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding-block: .9rem .7rem; }
+.site .brand { margin-right: auto; font: italic 800 1.3125rem/1.1 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
+.nav { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .25rem; }
+.nav rx-link { flex: 1 1 auto; }                       /* on a phone the four links share one row */
+.nav .pill { width: 100%; justify-content: center; padding-inline: .45rem; }
+.site-footer .bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem;
+  margin-top: 2rem; padding-block: 1.25rem 2.5rem; border-top: var(--hair) solid var(--line);
+  font: 500 .8125rem/1.7 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.site code { padding: .1rem .4rem; border-radius: 6px; background: var(--chip); font: 500 .8125em/1.4 var(--font-mono); }
+
+/* ---- Home ---- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-block: 1.75rem 1.5rem; }
+.hero h1 {
+  max-width: 17ch;
+  font: italic 800 var(--text-display)/1.05 var(--font-display); letter-spacing: -.02em; text-wrap: balance;
+}
+/* A flat band behind the words, not a fade. On a wrapped line each row gets its own. */
+.hero mark, .path.is-playing .to span {
+  background: linear-gradient(transparent 56%, var(--soft) 56% 92%, transparent 92%); color: inherit;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.hero mark { margin-inline: -.06em; padding-inline: .06em; }
+.lede { margin-top: 1.1rem; max-width: 34rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.where { margin-top: .8rem; font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
+.actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 1.1rem 1.25rem; }
+
+/* A role or a project: dates, title, where, stack, then its entries. */
+.release { padding: 1.15rem 1.15rem .9rem; }
+.release-top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.dates { font: 600 var(--text-small)/1.3 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.kind { padding: .15rem .55rem; border-radius: 999px; background: var(--chip); color: var(--ink-2); font: 600 .8125rem/1.4 var(--font-body); }
+.release-title { font: italic 800 var(--text-title)/1.2 var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
+.nb { white-space: nowrap; }   /* keeps a hyphenated word on one line */
+.release-top + .release-title { margin-top: .8rem; }
+.org { margin-top: .2rem; font-size: .9375rem; color: var(--ink-2); }
+.release .chips { margin-top: .7rem; }
+.scope { margin-top: .9rem; padding: .6rem .8rem; border-radius: 12px; background: var(--chip); font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
+.entries { margin-top: 1rem; }
+.entries li {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem .7rem; align-items: start;
+  padding-block: .65rem; border-top: var(--hair) solid var(--line); font-size: .9375rem; line-height: 1.5;
+}
+.release > .acts { padding-top: .8rem; border-top: var(--hair) solid var(--line); }
+.card.pre.release { padding-bottom: 1.15rem; }
+
+/* Experience: a role's entries, grouped under their tag. */
+.tag-groups { margin-top: 1rem; }
+.tag-group {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem .7rem; align-items: start;
+  padding-block: .8rem; border-top: var(--hair) solid var(--line);
+}
+.tag-group:last-child { padding-bottom: .25rem; }
+.tag-group h4 { display: flex; font-size: 1rem; line-height: 1.5rem; }
+.tag-group li { position: relative; padding-left: 1.1em; font-size: .9375rem; line-height: 1.5; }
+.tag-group li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+.tag-group li + li { margin-top: .4rem; }
+
+/* Projects: one preview per project. Its summary, the description of the app
+   and its links on one side; how it is built and the stack on the other. */
+.projects { display: grid; gap: 1.9rem; padding-top: .75rem; }
+.project { display: grid; grid-template-columns: minmax(0, 1fr); }
+.p-main, .p-side { padding: 1.25rem 1.15rem 1.35rem; }
+.p-side { border-top: var(--hair) solid var(--line); }
+.project-title { margin-top: .8rem; font: italic 800 1.75rem/1.15 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.p-sum { margin-top: .4rem; font: 600 var(--text-lead)/1.4 var(--font-body); text-wrap: pretty; }
+.p-desc { margin-top: .7rem; max-width: 36rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.p-label { margin-top: 1.4rem; font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
+.p-side .p-label:first-child { margin-top: 0; }
+.p-label + * { margin-top: .55rem; }
+.p-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+.p-none { font-size: .9375rem; color: var(--ink-2); }
+.p-points li { position: relative; padding-left: 1.1em; font-size: .9375rem; line-height: 1.5; }
+.p-points li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+.p-points li + li { margin-top: .4rem; }
+/* A link that is still missing. Like a TODO box, it never reaches the published site. */
+.pill.need { border: 2px dashed var(--violet); color: var(--ink-2); cursor: default; }
+.pill.need b { font: 600 .75rem/1 var(--font-mono); color: var(--violet); }
+
+/* Path line: what goes wrong, the arrow, what happens instead. The arrow is a
+   button that plays the line as a short cut. */
+.path { display: inline-flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center; }
+.path .from { font: 600 1rem/1.3 var(--font-body); color: var(--muted); }
+.path .to { display: inline-block; font: italic 800 1.5rem/1.15 var(--font-display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.path.is-playing .from { text-decoration: line-through 3px var(--ink); }
+.cut-btn {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  border: var(--bw) solid var(--ink); border-radius: 50%; background: var(--card); box-shadow: var(--shadow-sm); cursor: pointer;
+}
+.cut-btn svg { width: 1.2rem; height: 1.2rem; fill: var(--accent); stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
+.path.row { align-items: flex-start; text-align: left; }   /* in a page header: left-aligned, and a row when wide */
+
+/* Key and value lists: the stack on the home page, the facts of a case study. */
+.kv > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem .75rem; align-items: baseline; padding: .7rem 1rem; }
+.kv > div + div { border-top: var(--hair) solid var(--line); }
+.kv dt { font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
+.kv dd { font-size: .9375rem; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; }
+.contact-card { padding: 1.15rem; }
+.contact-mail { margin-top: .35rem; font: italic 800 1.1875rem/1.3 var(--font-display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.contact-card .acts { margin-top: 1.4rem; }
+
+/* ---- The sections of the one page ---- */
+.band { padding-top: 3.5rem; scroll-margin-top: calc(var(--ref-h, 0px) + 3.75rem); }   /* lands clear of the header */
+.band-title { font: italic 800 var(--text-page)/1.1 var(--font-display); letter-spacing: -.02em; }
+.band-intro { margin-top: .7rem; max-width: 36rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.band > .projects, .band > .log { padding-top: 1.6rem; }
+.band > .filter { margin-top: 1.5rem; }
+.band > .filter + .log { padding-top: 1.25rem; }
+.band > .prose { margin-top: 1.25rem; max-width: var(--measure); }
+.band.duo { padding-top: 2.25rem; }
+/* A press on a nav link scrolls to its section. In the real site this sits on html as well. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---- Page heads, and the lists in Experience ---- */
+.page-head { padding-block: 1.75rem 1rem; }
+.page-title { font: italic 800 var(--text-page)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.page-intro { margin-top: .8rem; max-width: 36rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.filter { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; }
+html:not(.js) .filter { display: none; }
+sakuga-tabs::part(tab) { font-family: var(--font-body); color: var(--ink); padding: 10px 9px; font-size: 14px; }
+sakuga-tabs:not(:defined) { display: none; }
+.said { min-height: 1.5em; font-size: var(--text-small); color: var(--muted); }
+.log { padding-top: 1rem; }
+.group { padding-top: 2rem; }
+.group > .sec-title { padding-bottom: .5rem; border-bottom: var(--hair) solid var(--line); margin-bottom: 1.4rem; }
+.rel { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: .8rem; }
+.rel + .rel { margin-top: 1.9rem; }
+.rel-key { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+
+/* ---- Case study ---- */
+.crumb { padding-top: 1.5rem; }
+.crumb + .page-title { margin-top: 1.1rem; }
+.case-path { margin-top: 1.4rem; }
+.facts { margin-top: 1.5rem; }
+.cs { padding-top: 2rem; }
+.prose { font-weight: 400; font-size: 1.0625rem; line-height: 1.65; }
+.prose p + p, .prose p + .todo, .prose .todo + p { margin-top: 1rem; }
+.todo { border: 2px dashed var(--violet); border-radius: 12px; padding: .75rem .9rem; font-size: .9375rem; font-weight: 500; line-height: 1.5; color: var(--ink-2); }
+.todo b { display: block; margin-bottom: .15rem; font: 600 .75rem/1.6 var(--font-mono); color: var(--violet); }
+/* The step diagram: numbered boxes joined by arrows, read as an ordered list. */
+.flow { padding: 1rem 1.1rem 1.25rem; }
+.flow figcaption { font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
+.flow ol { margin-top: .9rem; counter-reset: step; }
+.flow li { counter-increment: step; display: flex; flex-direction: column; align-items: flex-start; }
+.flow li + li::before {   /* the arrow: one flat shape */
+  content: ""; width: 14px; height: 1.5rem; margin: 9px 0 6px 1.45rem; background: var(--ink);
+  clip-path: polygon(41% 0, 59% 0, 59% 58%, 100% 58%, 50% 100%, 0 58%, 41% 58%);
+}
+.step {
+  display: flex; align-items: baseline; gap: .6rem; max-width: 100%;
+  padding: .5rem .8rem; border: 2.4px solid var(--ink); border-radius: 12px; background: var(--card);
+  box-shadow: 3px 4px 0 var(--soft); font: 600 .9375rem/1.4 var(--font-body);
+}
+.step::before { content: counter(step); font: italic 800 1.0625rem/1 var(--font-display); color: var(--muted); }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 2.5rem; }
+
+/* ---- Résumé: one plain sheet, sized in em so print can scale it. It stays
+   light in the dark theme because it shows what prints, and nothing in it
+   reacts. ---- */
+.resume-bar {
+  max-width: 794px; margin-inline: auto; padding-block: 1.75rem 1.5rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.resume-bar p { font-size: var(--text-small); color: var(--muted); }
+.sheet {
+  color-scheme: light; background: #fff; color: var(--ink);
+  max-width: 794px; margin: 0 auto 3.5rem; padding: 1.5rem 1.25rem;
+  border: var(--bw) solid var(--ink); border-radius: var(--r-card); box-shadow: var(--shadow);
+  font: 400 .8125rem/1.45 var(--font-body);
+}
+.sheet h1 { font: italic 800 2.2em/1.1 var(--font-display); letter-spacing: -.02em; }
+.r-title { margin-top: .2em; font-weight: 600; color: var(--ink-2); }
+.r-contact { margin-top: .35em; display: flex; flex-wrap: wrap; gap: 0 1.2em; font-size: .92em; color: var(--ink-2); }
+.r-summary { margin-top: .8em; }
+.sheet h2 { margin: 1.3em 0 .6em; padding-bottom: .2em; border-bottom: var(--hair) solid var(--line); font: italic 800 1.12em/1.4 var(--font-display); }
+.r-item + .r-item { margin-top: .8em; }
+.r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1em; }
+.r-head b { font-size: 1.05em; font-weight: 700; }
+.r-head span { font-size: .92em; font-weight: 500; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.r-sub { font-size: .92em; color: var(--muted); }
+.sheet .bul { margin-top: .3em; padding-left: 1.1em; }
+.sheet .bul li { position: relative; }
+.sheet .bul li::before { content: "–"; position: absolute; left: -1.1em; color: var(--muted); }
+.r-skills { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: .15em .9em; align-items: baseline; }
+.r-skills dt { font-size: .92em; font-weight: 600; color: var(--muted); }
+
+/* ---- Tokens screen ---- */
+.tok-scroll { overflow-x: auto; }
+.tok-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: var(--text-small); }
+.tok-table th { text-align: left; padding: .4rem .6rem .4rem 0; border-bottom: 2px solid var(--ink); font: 600 .8125rem/1.6 var(--font-body); color: var(--muted); }
+.tok-table td { padding: .5rem .6rem .5rem 0; border-bottom: var(--hair) solid var(--line); vertical-align: middle; white-space: nowrap; }
+.tok-table td:last-child { white-space: normal; color: var(--ink-2); }
+.tok-table + .tok-table { margin-top: 1.5rem; }
+.sw { display: inline-block; width: 1.5rem; height: 1.5rem; vertical-align: middle; border: 2px solid var(--ink); border-radius: 7px; }
+.ok, .low { margin-left: .4rem; font: 600 .75rem/1 var(--font-mono); }
+.ok { color: var(--muted); }
+.low { padding: .15rem .3rem; border-radius: 4px; background: var(--ink); color: var(--paper); }
+.spec { padding-block: 1rem; border-top: var(--hair) solid var(--line); }
+.spec:last-child { border-bottom: var(--hair) solid var(--line); }
+.spec small { display: block; margin-bottom: .55rem; font: 500 .8125rem/1.5 var(--font-body); color: var(--muted); }
+.spec .hero-sample { font: italic 800 var(--text-display)/1.05 var(--font-display); letter-spacing: -.02em; }
+.spec .row-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; padding-bottom: .35rem; }
+.swatch { padding: .55rem 1rem; font: 600 var(--text-small)/1.3 var(--font-body); }
+.focus-sample { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+.sfx-sample { display: inline-block; width: 5.5rem; height: 3.1rem; vertical-align: middle; }
+.sfx-sample canvas { width: 100%; height: 100%; object-fit: contain; }
+.rules li { padding-block: .5rem; border-top: var(--hair) solid var(--line); font-size: .9375rem; color: var(--ink-2); }
+.rules li:last-child { border-bottom: var(--hair) solid var(--line); }
+
+/* ---- Wider layouts ---- */
+@container site (min-width: 34rem) {
+  .site-header { top: var(--ref-h, 0px); }
+  .nav { order: 0; flex-basis: auto; gap: .4rem; }
+  .nav rx-link { flex: none; }
+  .nav .pill { width: auto; padding-inline: .9rem; }
+  .sheet { padding: 2.5rem 2.75rem; }
+  sakuga-tabs::part(tab) { padding: 10px 15px; font-size: 15px; }
+  .sec-title span { display: inline; margin: 0 0 0 .5rem; }
+  .entries li, .tag-group { grid-template-columns: 5.1rem minmax(0, 1fr); }
+  .kv > div { grid-template-columns: 6.25rem minmax(0, 1fr); }
+  .path.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; }
+  .path.row .cut-btn svg { rotate: -90deg; }
+}
+@container site (min-width: 46rem) {
+  .site { --text-display: 3.375rem; --text-page: 2.5rem; }
+  .hero { padding-block: 3rem 2rem; }
+  .rel { grid-template-columns: 9.75rem minmax(0, 46rem); column-gap: 1.25rem; align-items: start; }
+  .rel-key { flex-direction: column; align-items: flex-start; gap: .65rem; padding-top: 1.1rem; }
+  .release { padding: 1.35rem 1.5rem 1rem; }
+  .card.pre.release { padding-bottom: 1.35rem; }
+  .project { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+  .p-main, .p-side { padding: 1.6rem 1.75rem 1.75rem; }
+  .p-side { border-top: 0; border-left: var(--hair) solid var(--line); }
+  .sheet { padding: 3.25rem 3.5rem; }
+}
+@container site (min-width: 58rem) {
+  .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 3rem; align-items: center; }
+  .duo { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+
+/* Printing this file prints the résumé sheet only, on one A4 page. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body, .stage, .site { background: #fff !important; }
+  .ref-bar, .ref-note, .site-header, .site-footer, .resume-bar, canvas.sakuga-fx, .view:not([data-view="resume"]) { display: none !important; }
+  .view[data-view="resume"] { display: block !important; }
+  .stage { padding: 0 !important; }
+  .site { width: auto !important; min-height: 0 !important; box-shadow: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .sheet { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 9pt; line-height: 1.38; }
+  .sheet h2 { margin-top: 1.1em; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= REFERENCE CHROME ======================= -->
+<header class="ref-bar" aria-label="Reference controls, not part of the site">
+  <strong class="ref-title">Design reference <span>· Sakuga theme</span></strong>
+  <nav class="ref-group ref-tabs" aria-label="Screens">
+    <a href="#home" data-go="home" aria-pressed="true">Site (one page)</a>
+    <a href="#resume" data-go="resume" aria-pressed="false">Résumé</a>
+    <a href="#tokens" data-go="tokens" aria-pressed="false">Tokens</a>
+    <a href="#case" data-go="case" aria-pressed="false">Archived: case study</a>
+  </nav>
+  <div class="ref-settings">
+    <div class="ref-group" role="group" aria-label="Theme">
+      <span class="ref-label">Theme</span>
+      <button type="button" data-set="theme" data-value="light" aria-pressed="true">Light</button>
+      <button type="button" data-set="theme" data-value="dark" aria-pressed="false">Dark</button>
+    </div>
+    <div class="ref-group" role="group" aria-label="Accent colour">
+      <span class="ref-label">Accent</span>
+      <button type="button" data-set="accent" data-value="sakura" aria-pressed="true"><span class="ref-dot" style="background:#FF5FA8"></span>Sakura</button>
+      <button type="button" data-set="accent" data-value="tangerine" aria-pressed="false"><span class="ref-dot" style="background:#FF8A3D"></span>Tangerine</button>
+      <button type="button" data-set="accent" data-value="mint" aria-pressed="false"><span class="ref-dot" style="background:#22C7B5"></span>Mint</button>
+    </div>
+    <div class="ref-group" role="group" aria-label="Typeface">
+      <span class="ref-label">Type</span>
+      <button type="button" data-set="type" data-value="nunito" aria-pressed="true">Nunito</button>
+      <button type="button" data-set="type" data-value="figtree" aria-pressed="false">Figtree</button>
+      <button type="button" data-set="type" data-value="jakarta" aria-pressed="false">Jakarta</button>
+    </div>
+    <div class="ref-group" role="group" aria-label="Reactions">
+      <span class="ref-label">Reactions</span>
+      <button type="button" data-set="fx" data-value="on" aria-pressed="true">On</button>
+      <button type="button" data-set="fx" data-value="off" aria-pressed="false">Off</button>
+    </div>
+    <div class="ref-group" role="group" aria-label="Preview width">
+      <span class="ref-label">Width</span>
+      <button type="button" data-set="width" data-value="full" aria-pressed="true">Full</button>
+      <button type="button" data-set="width" data-value="phone" aria-pressed="false">Phone 360</button>
+    </div>
+  </div>
+</header>
+
+<details class="ref-note is-active" data-for="home">
+  <summary>About this screen: the site, one page</summary>
+  <ul>
+    <li>The whole site is one long page: hero, Projects, Experience, About, then Stack and Contact. The nav jumps to a section. The résumé is the only other page.</li>
+    <li>The header stays in view as you scroll and marks the section you are in. On a phone only the row of links stays.</li>
+    <li>Press things. "Email me" gets the full impact. Every other link, and the theme button, gets a small squash and three wedges. Nothing moves until you press it. Switch Reactions off above to see the page without them.</li>
+    <li>A dashed pill marks a project link I don't have. Send a URL for each, or say which don't exist. SRRV shows none because the client is not named.</li>
+    <li>Optional, and not in the brief: the tag filter above the roles. It is the Sakuga tabs component.</li>
+    <li>The site opens in the light theme every time, whatever the system setting. The half-moon button switches to dark.</li>
+    <li>The words are the ones already in the site (<code>src/content</code>) and in <code>docs/brief.md</code>. The build stamp shows example values.</li>
+  </ul>
+</details>
+<details class="ref-note" data-for="case">
+  <summary>About this screen: Case study (archived)</summary>
+  <ul>
+    <li>Archived for now. The five case studies are off the home page and the Projects page, and no page links here.</li>
+    <li>The design is kept so they can come back unchanged. The round arrow still plays the path line.</li>
+  </ul>
+</details>
+<details class="ref-note" data-for="resume">
+  <summary>About this screen: Résumé</summary>
+  <ul>
+    <li>The sheet stays light in the dark theme because it shows what prints, and nothing inside it reacts.</li>
+    <li>"Save as PDF" is a real Sakuga button. It opens the print dialog, and printing this file prints only the sheet, on one A4 page.</li>
+    <li>No phone number and no street address.</li>
+    <li>This is the only page besides the main one. The nav's other links lead back to sections of the main page.</li>
+  </ul>
+</details>
+<details class="ref-note" data-for="tokens">
+  <summary>About this screen: Tokens</summary>
+  <ul>
+    <li>The colour tables are read from this file's CSS, and the contrast ratios are computed in your browser for the theme and accent you have selected.</li>
+    <li>The accent and the typeface are yours to choose. The switches above show the options.</li>
+  </ul>
+</details>
+
+<!-- ============================ THE SITE ============================ -->
+<div class="stage" data-width="full">
+<div class="site" data-theme="light" data-accent="sakura" data-type="nunito" data-fx="on" data-active="home">
+
+  <header class="site-header">
+    <div class="wrap"><div class="bar">
+      <a class="brand" href="#home" data-go="home">Lemnuel Lumaban</a>
+      <nav class="nav" aria-label="Main">
+        <rx-link><a class="pill" href="#projects" data-go="projects">Projects</a></rx-link>
+        <rx-link><a class="pill" href="#experience" data-go="experience">Experience</a></rx-link>
+        <rx-link><a class="pill" href="#about" data-go="about">About</a></rx-link>
+        <rx-link><a class="pill" href="#resume" data-go="resume">Résumé</a></rx-link>
+      </nav>
+      <rx-link><button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg></button></rx-link>
+    </div></div>
+  </header>
+
+  <!-- ............................ HOME ............................ -->
+  <!-- One long page: hero, Projects, Experience, About, then Stack and Contact.
+       The nav jumps to a section. Only the résumé is a page of its own. -->
+  <section class="view is-active" data-view="home" id="home" aria-label="The site, one page">
+    <div class="wrap">
+
+      <div class="hero">
+        <div>
+          <h1>Full-stack developer who owns the parts that <mark>have to work.</mark></h1>
+          <p class="lede">I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.</p>
+          <p class="where">Manila, PH · UTC+8</p>
+          <p class="actions">
+            <rx-link primary><a class="sk-btn primary" href="mailto:lumaban.lemnuel.1@gmail.com">Email me</a></rx-link>
+            <rx-link><a class="sk-btn" href="#resume" data-go="resume">Résumé</a></rx-link>
+          </p>
+        </div>
+
+        <section aria-labelledby="h-role">
+          <h2 class="sec-title" id="h-role">Current role</h2>
+          <article class="card major release">
+            <p class="release-top"><span class="stamp">Now</span><span class="dates">Aug 2025 – now</span></p>
+            <h3 class="release-title">Junior <span class="nb">Full-Stack</span> Developer</h3>
+            <p class="org">Lifesaver Medicords · a healthcare platform</p>
+            <ul class="chips"><li>Next.js</li><li>Go</li><li>MySQL</li><li>Redis</li><li>AWS</li></ul>
+            <ul class="entries">
+              <li><span class="tag added">Added</span><span>Teleconsultation over WebRTC (co-developed)</span></li>
+              <li><span class="tag security">Security</span><span>Idempotent, server-enforced subscription billing</span></li>
+              <li><span class="tag changed">Changed</span><span>Zero-downtime deploys, one-command rollback</span></li>
+              <li><span class="tag fixed">Fixed</span><span>Production timeouts</span></li>
+            </ul>
+            <p class="acts"><rx-link><a class="pill" href="#experience" data-go="experience">Full experience <span aria-hidden="true">↓</span></a></rx-link></p>
+          </article>
+        </section>
+      </div>
+
+
+      <section class="band" id="projects" aria-labelledby="h-proj">
+        <h2 class="band-title" id="h-proj">Projects</h2>
+        <p class="band-intro">Things I built on my own time, and one for a client. Newest first.</p>
+        <div class="projects">
+
+        <article class="card major project">
+          <div class="p-main">
+            <p class="release-top"><span class="kind">personal</span><span class="dates">Nov 2026</span></p>
+            <h3 class="project-title">Duewise</h3>
+            <p class="p-sum">An offline bill and due-date tracker for Android.</p>
+            <p class="p-desc">Duewise tracks bills, subscriptions and recurring payments, with a dashboard, a calendar and data backup. It sends local reminders with quick payment actions, and it works fully without a connection.</p>
+            <h4 class="p-label">Links</h4>
+            <ul class="p-links">
+              <li><span class="pill need">Repository <b>link needed</b></span></li>
+              <li><span class="pill need">Download <b>link needed</b></span></li>
+            </ul>
+          </div>
+          <div class="p-side">
+            <h4 class="p-label">How it's built</h4>
+            <ul class="p-points">
+              <li>A layered MVVM design that keeps business logic apart from the UI and data layers.</li>
+              <li>Versioned database migrations.</li>
+              <li>Automated tests with xUnit, CI on GitHub Actions and a signed release pipeline for Android builds.</li>
+              <li>Built spec-first with AI assistance: acceptance criteria, decision records and tests first.</li>
+            </ul>
+            <h4 class="p-label">Stack</h4>
+            <ul class="chips"><li>C#</li><li>.NET 10 MAUI</li><li>SQLite</li><li>xUnit</li><li>GitHub Actions</li></ul>
+          </div>
+        </article>
+
+        <article class="card major project">
+          <div class="p-main">
+            <p class="release-top"><span class="kind">freelance</span><span class="dates">Jun – Jul 2026</span></p>
+            <h3 class="project-title">SRRV visa platform</h3>
+            <p class="p-sum">A visa management platform, built for a client.</p>
+            <p class="p-desc">The platform serves applicants, admins and super admins. SRRV is the Special Resident Retiree's Visa, a Philippine visa for retirees. Its admin side has live KPI dashboards, split-view application review, document review with zoom and signed URLs, and payment analytics with CSV export. The central admin dashboard cut processing time.</p>
+            <h4 class="p-label">Links</h4>
+            <p class="p-none">Client work, so there is no public link.</p>
+          </div>
+          <div class="p-side">
+            <h4 class="p-label">How it's built</h4>
+            <ul class="p-points">
+              <li>Layered role-based access: three-tier role resolution, route gating in middleware, and Server Action wrappers with structured error handling.</li>
+              <li>Optimistic updates for document status and plan toggles, rolled back automatically on failure.</li>
+            </ul>
+            <h4 class="p-label">Stack</h4>
+            <ul class="chips"><li>Next.js</li><li>Supabase</li></ul>
+          </div>
+        </article>
+
+        <article class="card major project">
+          <div class="p-main">
+            <p class="release-top"><span class="kind">personal</span><span class="dates">May 2026</span></p>
+            <h3 class="project-title">Inventory Management PWA</h3>
+            <p class="p-sum">A Progressive Web App for household inventory.</p>
+            <p class="p-desc">It tracks stock levels, alerts you when something runs low and generates the shopping list. A conversational assistant streams answers from your live inventory data, such as "what can I cook?" and "what should I buy?"</p>
+            <h4 class="p-label">Links</h4>
+            <ul class="p-links">
+              <li><span class="pill need">Repository <b>link needed</b></span></li>
+              <li><span class="pill need">Live demo <b>link needed</b></span></li>
+            </ul>
+          </div>
+          <div class="p-side">
+            <h4 class="p-label">How it's built</h4>
+            <ul class="p-points">
+              <li>Server-side authentication, with session refresh in middleware and role-based route protection.</li>
+              <li>Tests with Jest 30 and React Testing Library, plus a custom automated QA agent for reporting.</li>
+            </ul>
+            <h4 class="p-label">Stack</h4>
+            <ul class="chips"><li>Next.js</li><li>Supabase</li><li>Gemini</li></ul>
+          </div>
+        </article>
+
+        </div>
+      </section>
+
+      <section class="band" id="experience" aria-labelledby="h-exp">
+        <h2 class="band-title" id="h-exp">Experience</h2>
+        <p class="band-intro">Newest first. Each entry is tagged the way software changelogs are: Added, Changed, Fixed or Security.</p>
+        <div class="filter">
+          <sakuga-tabs label="Filter entries by tag"><option>All</option><option>Added</option><option>Changed</option><option>Fixed</option><option>Security</option></sakuga-tabs>
+          <p class="said" id="filter-said" aria-live="polite"></p>
+        </div>
+
+      <div class="log">
+
+        <article class="rel">
+          <p class="rel-key"><span class="stamp sm">Now</span><span class="dates">Aug 2025 – present</span></p>
+          <div class="card release">
+            <h3 class="release-title">Junior <span class="nb">Full-Stack</span> Developer · Lifesaver Medicords</h3>
+            <p class="org">A healthcare platform. Quezon City.</p>
+            <ul class="chips"><li>Next.js</li><li>Go</li><li>MySQL</li><li>Redis</li><li>AWS</li></ul>
+            <p class="scope">I lead technical decisions on my team, define feature requirements and plan our Scrum sprints.</p>
+            <div class="tag-groups">
+              <section class="tag-group" data-tag="added">
+                <h4><span class="tag added">Added</span></h4>
+                <ul>
+                  <li>Teleconsultation over WebRTC, with WebSocket signalling and a TURN relay. Co-developed.</li>
+                  <li>Dropped-call recovery, and live doctor availability over Redis Pub/Sub and Server-Sent Events. Co-developed.</li>
+                  <li>Integration with the national health insurer's primary-care programme.</li>
+                  <li>Digital prescriptions with QR verification.</li>
+                  <li>Google and Apple sign-in.</li>
+                  <li>Unit, integration and end-to-end tests across the stack, with Go's testing package, Vitest and Playwright.</li>
+                  <li>Continuous integration with GitHub Actions.</li>
+                  <li>Technical documentation: system design, decision records, product requirements, and API integration guides for the mobile and admin teams.</li>
+                </ul>
+              </section>
+              <section class="tag-group" data-tag="changed">
+                <h4><span class="tag changed">Changed</span></h4>
+                <ul>
+                  <li>A layered architecture standard for the Go backend, with consistent error handling and structured logging. I moved features onto it.</li>
+                  <li>Zero-downtime deploys to AWS EC2, with one-command rollback. I own the release process.</li>
+                  <li>A smaller frontend bundle.</li>
+                  <li>Hardened background jobs.</li>
+                </ul>
+              </section>
+              <section class="tag-group" data-tag="fixed">
+                <h4><span class="tag fixed">Fixed</span></h4>
+                <ul>
+                  <li>Production timeouts.</li>
+                </ul>
+              </section>
+              <section class="tag-group" data-tag="security">
+                <h4><span class="tag security">Security</span></h4>
+                <ul>
+                  <li>Subscription billing on a payment provider's card vault. Payments and renewals are idempotent and enforced on the server.</li>
+                  <li>HIPAA-aligned access control, with protection for secrets and patient data.</li>
+                  <li>Rate limiting and dependency vulnerability management.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <article class="rel">
+          <p class="rel-key"><span class="dates">Dec 2024 – Aug 2025</span></p>
+          <div class="card release">
+            <h3 class="release-title">Intern and <span class="nb">Part-Time</span> · Sunshine Multi Plus Corporation</h3>
+            <p class="org">A desktop ERP system. Quezon City.</p>
+            <ul class="chips"><li>WinForms</li><li>Go</li><li>SQL Server</li><li>Redis</li></ul>
+            <p class="scope">I worked through the full Scrum cycle, and mentored and onboarded new interns.</p>
+            <div class="tag-groups">
+              <section class="tag-group" data-tag="added">
+                <h4><span class="tag added">Added</span></h4>
+                <ul>
+                  <li>Inventory, Sales and Purchasing modules.</li>
+                  <li>The Dispatching module, which I led. It streamlined dispatch and internal coordination.</li>
+                  <li>The Item Entry module, end to end: validation rules, auto-generated item codes and image upload.</li>
+                  <li>A Canvass Sheet module for comparing supplier prices, with order-quantity and price-validity checks. Its cost computation generates purchase orders.</li>
+                  <li>Multi-version quotation templates and real-time collaboration over WebSocket in the Sales Quotation module.</li>
+                </ul>
+              </section>
+              <section class="tag-group" data-tag="changed">
+                <h4><span class="tag changed">Changed</span></h4>
+                <ul>
+                  <li>SQL Server views and stored procedures, redesigned for reliable queries and data integrity.</li>
+                  <li>Backend services and REST APIs restructured around MVC, with database migrations.</li>
+                  <li>Redis caching on high-frequency operations, to reduce database load.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <section class="group" aria-labelledby="g-edu">
+          <h3 class="sec-title" id="g-edu">Education</h3>
+
+          <article class="rel">
+            <p class="rel-key"><span class="dates">Apr 2023 – Jun 2025</span></p>
+            <div class="card pre release">
+              <h4 class="release-title">BS Information Technology, major in Mobile and Web Applications</h4>
+              <p class="org">National University Manila · Dean's Lister</p>
+            </div>
+          </article>
+
+          <article class="rel">
+            <p class="rel-key"><span class="dates">Jun 2019 – Oct 2022</span></p>
+            <div class="card pre release">
+              <h4 class="release-title">Diploma in Information and Communications Technology</h4>
+              <p class="org">Polytechnic University of the Philippines · President's Lister and Dean's Lister</p>
+            </div>
+          </article>
+        </section>
+
+      </div>
+
+      </section>
+
+      <section class="band" id="about" aria-labelledby="h-about">
+        <h2 class="band-title" id="h-about">About</h2>
+        <div class="prose">
+          <div class="todo"><b>TODO(content)</b>This section has no text yet: a few sentences in my own voice. A dashed box like this one marks anything still missing. It never reaches the published site.</div>
+        </div>
+      </section>
+
+      <div class="duo band">
+        <section class="sec" aria-labelledby="h-stack">
+          <h2 class="sec-title" id="h-stack">Stack</h2>
+          <dl class="card kv">
+            <div><dt>Languages</dt><dd>TypeScript · JavaScript · Go · C# · SQL</dd></div>
+            <div><dt>Frontend</dt><dd>React · Next.js · .NET Framework · Material UI · Tailwind CSS · React Query</dd></div>
+            <div><dt>Backend</dt><dd>Gin · GORM · Node.js · Express.js · RESTful APIs · WebSocket · WebRTC · Server-Sent Events</dd></div>
+            <div><dt>Database</dt><dd>SQL Server · MySQL · Supabase · Redis</dd></div>
+            <div><dt>Tools</dt><dd>Git · GitHub · GitHub Actions · Postman · Trello · Vitest · Playwright · nginx · pm2 · Agile/Scrum · AWS (EC2, S3, RDS)</dd></div>
+          </dl>
+        </section>
+
+        <section class="sec" id="contact" aria-labelledby="h-contact">
+          <h2 class="sec-title" id="h-contact">Contact</h2>
+          <div class="card contact-card">
+            <p>Email is the fastest way to reach me.</p>
+            <p class="contact-mail"><a href="mailto:lumaban.lemnuel.1@gmail.com">lumaban.lemnuel.1@gmail.com</a></p>
+            <p class="acts">
+              <rx-link><a class="pill" href="https://linkedin.com/in/lemnuel-lumaban-046212253">LinkedIn <span aria-hidden="true">↗</span></a></rx-link>
+              <rx-link><a class="pill" href="https://github.com/XjorLml">GitHub <span aria-hidden="true">↗</span></a></rx-link>
+            </p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- .......................... CASE STUDY .......................... -->
+  <section class="view" data-view="case" id="case" aria-label="Case study page">
+    <div class="wrap narrow">
+
+      <p class="crumb"><rx-link><a class="pill" href="#projects" data-go="projects"><span aria-hidden="true">←</span> Projects</a></rx-link></p>
+      <h1 class="page-title">Subscription billing</h1>
+      <p class="case-path">
+        <rx-path class="path row" word="kachi">
+          <span class="from">payment retried</span>
+          <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15L12 19.5z"/></svg></button>
+          <span class="sr">then</span>
+          <span class="to"><span>charged once</span></span>
+        </rx-path>
+      </p>
+      <dl class="card kv facts">
+        <div><dt>Where</dt><dd>Lifesaver Medicords</dd></div>
+        <div><dt>When</dt><dd>Aug 2025 – present</dd></div>
+        <div><dt>Stack</dt><dd>Next.js · Go · MySQL · Redis · AWS</dd></div>
+        <div><dt>Note</dt><dd>Details are generalised, and third parties are not named.</dd></div>
+      </dl>
+
+      <section class="cs" aria-labelledby="cs-what">
+        <h2 class="sec-title" id="cs-what">What it is</h2>
+        <div class="prose">
+          <p>The platform sells subscriptions. Payments go through a payment provider's card vault. The provider stores the card, and the platform charges it when a subscription renews.</p>
+        </div>
+      </section>
+
+      <section class="cs" aria-labelledby="cs-did">
+        <h2 class="sec-title" id="cs-did">What I did</h2>
+        <div class="prose">
+          <p>I secured the subscription billing. Payments and renewals are idempotent: if a request is retried, the customer is charged once. The server enforces the billing rules, so the browser never decides what someone has paid for.</p>
+        </div>
+      </section>
+
+      <section class="cs" aria-labelledby="cs-how">
+        <h2 class="sec-title" id="cs-how">How it works</h2>
+        <figure class="card flow">
+          <figcaption>A renewal, including a retried one</figcaption>
+          <ol>
+            <li><span class="step">A renewal is requested, or retried</span></li>
+            <li><span class="step">The server checks whether this renewal is already paid</span></li>
+            <li><span class="step">If not, it charges the stored card once</span></li>
+            <li><span class="step">The result is recorded on the server</span></li>
+            <li><span class="step">Plan access follows the server's record</span></li>
+          </ol>
+        </figure>
+      </section>
+
+      <section class="cs" aria-labelledby="cs-result">
+        <h2 class="sec-title" id="cs-result">Result</h2>
+        <div class="prose">
+          <p>Payments and renewals are reliable. A retried payment is charged once, and plan access always matches what the server recorded.</p>
+        </div>
+      </section>
+
+      <p class="pager">
+        <rx-link><a class="pill" href="#projects" data-go="projects"><span aria-hidden="true">←</span> Projects</a></rx-link>
+        <rx-link><a class="pill" href="#case" data-go="case">Next: Release process <span aria-hidden="true">→</span></a></rx-link>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ............................ RESUME ............................ -->
+  <section class="view" data-view="resume" id="resume" aria-label="Résumé page">
+    <div class="wrap">
+      <div class="resume-bar">
+        <p>One page, rendered from the same data as the rest of the site.</p>
+        <sakuga-button variant="secondary" data-print>Save as PDF</sakuga-button>
+      </div>
+
+      <article class="sheet">
+        <h1>Lemnuel Lumaban</h1>
+        <p class="r-title">Full-Stack Software Developer</p>
+        <p class="r-contact">
+          <span>Manila, Philippines</span>
+          <span>lumaban.lemnuel.1@gmail.com</span>
+          <span>github.com/XjorLml</span>
+          <span>linkedin.com/in/lemnuel-lumaban-046212253</span>
+        </p>
+        <p class="r-summary">I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.</p>
+
+        <h2>Experience</h2>
+        <div class="r-item">
+          <p class="r-head"><b>Junior Full-Stack Developer · Lifesaver Medicords</b><span>Aug 2025 – present</span></p>
+          <p class="r-sub">Quezon City · Next.js, Go, MySQL, Redis, AWS</p>
+          <ul class="bul">
+            <li>Lead technical decisions on my team, define feature requirements and plan our Scrum sprints.</li>
+            <li>Co-developed teleconsultation over WebRTC: WebSocket signalling, a TURN relay, dropped-call recovery, and live doctor availability over Redis Pub/Sub and Server-Sent Events.</li>
+            <li>Secured subscription billing on a payment provider's card vault. Payments and renewals are idempotent and enforced on the server.</li>
+            <li>HIPAA-aligned access control, protection for secrets and patient data, rate limiting and dependency vulnerability management.</li>
+            <li>Set a layered architecture standard for the Go backend and moved features onto it.</li>
+            <li>Own the release process: zero-downtime deploys to AWS EC2, one-command rollback, and CI on GitHub Actions.</li>
+            <li>Tests across the stack with Go's testing package, Vitest and Playwright, and the technical documentation.</li>
+          </ul>
+        </div>
+        <div class="r-item">
+          <p class="r-head"><b>Intern and Part-Time · Sunshine Multi Plus Corporation</b><span>Dec 2024 – Aug 2025</span></p>
+          <p class="r-sub">Quezon City · WinForms, Go, SQL Server, Redis</p>
+          <ul class="bul">
+            <li>Built Inventory, Sales and Purchasing modules for a desktop ERP system, and led the Dispatching module.</li>
+            <li>Built a Canvass Sheet module for comparing supplier prices. Its cost computation generates purchase orders.</li>
+            <li>Added multi-version quotation templates and real-time collaboration over WebSocket to Sales Quotation.</li>
+            <li>Redesigned SQL Server views and stored procedures, and added Redis caching on high-frequency operations.</li>
+            <li>Mentored and onboarded new interns.</li>
+          </ul>
+        </div>
+
+        <h2>Projects</h2>
+        <div class="r-item">
+          <p class="r-head"><b>Duewise · personal</b><span>Nov 2026</span></p>
+          <p>An offline bill and due-date tracker for Android in C# and .NET 10 MAUI. Layered MVVM, versioned migrations, xUnit tests and a signed release pipeline.</p>
+        </div>
+        <div class="r-item">
+          <p class="r-head"><b>SRRV visa platform · freelance</b><span>Jun – Jul 2026</span></p>
+          <p>A visa management platform in Next.js and Supabase. Layered role-based access, admin dashboards, and optimistic updates that roll back on failure.</p>
+        </div>
+        <div class="r-item">
+          <p class="r-head"><b>Inventory Management PWA · personal</b><span>May 2026</span></p>
+          <p>A household inventory app in Next.js and Supabase, with a conversational assistant that streams answers from live inventory data.</p>
+        </div>
+
+        <h2>Skills</h2>
+        <dl class="r-skills">
+          <dt>Languages</dt><dd>TypeScript, JavaScript, Go, C#, SQL</dd>
+          <dt>Frontend</dt><dd>React, Next.js, .NET Framework, Material UI, Tailwind CSS, React Query</dd>
+          <dt>Backend</dt><dd>Gin, GORM, Node.js, Express.js, RESTful APIs, WebSocket, WebRTC, Server-Sent Events</dd>
+          <dt>Database</dt><dd>SQL Server, MySQL, Supabase, Redis</dd>
+          <dt>Tools</dt><dd>Git, GitHub Actions, Postman, Vitest, Playwright, nginx, pm2, AWS (EC2, S3, RDS)</dd>
+        </dl>
+
+        <h2>Education</h2>
+        <div class="r-item">
+          <p class="r-head"><b>BS Information Technology, major in Mobile and Web Applications</b><span>2023 – 2025</span></p>
+          <p class="r-sub">National University Manila · Dean's Lister</p>
+        </div>
+        <div class="r-item">
+          <p class="r-head"><b>Diploma in Information and Communications Technology</b><span>2019 – 2022</span></p>
+          <p class="r-sub">Polytechnic University of the Philippines · President's Lister and Dean's Lister</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ............................ TOKENS ............................ -->
+  <section class="view" data-view="tokens" id="tokens" aria-label="Design tokens">
+    <div class="wrap narrow" style="--measure: 52rem">
+
+      <div class="page-head">
+        <h1 class="page-title">Design tokens</h1>
+        <p class="page-intro">The values behind every screen: white paper, indigo ink, one flat shadow tone, one accent, and reactions that wait until something is pressed.</p>
+      </div>
+
+      <section class="sec" aria-labelledby="tk-colour">
+        <h2 class="sec-title" id="tk-colour">Colour <span>ratios are against the page</span></h2>
+        <div class="tok-scroll">
+          <table class="tok-table">
+            <thead><tr><th></th><th>Token</th><th>Light</th><th>Dark</th><th>Used for</th></tr></thead>
+            <tbody id="tok-body"><tr><td colspan="5">The values are in the <code>.site</code> block at the top of this file's CSS.</td></tr></tbody>
+          </table>
+          <table class="tok-table">
+            <thead><tr><th></th><th>Text on fill</th><th>Light</th><th>Dark</th><th>Used for</th></tr></thead>
+            <tbody id="pair-body"><tr><td colspan="5">Computed when scripting is on.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="tk-type">
+        <h2 class="sec-title" id="tk-type">Type</h2>
+        <div>
+          <div class="spec"><small><span data-font="display">Nunito</span> · display · 800 italic · 3.375rem wide, 2.25rem on phones · -0.02em</small><p class="hero-sample">Owns the parts that have to work.</p></div>
+          <div class="spec"><small><span data-font="display">Nunito</span> · title · 800 italic · 1.375rem</small><p class="release-title">Junior Full-Stack Developer</p></div>
+          <div class="spec"><small><span data-font="body">Inter</span> · lead · 500 · 1.125rem / 1.5</small><p class="lede" style="margin-top:0">I build for the moment things go wrong.</p></div>
+          <div class="spec"><small><span data-font="body">Inter</span> · body · 500 · 1rem / 1.55. Case-study prose is 400 · 1.0625rem / 1.65.</small><p>Zero-downtime deploys to AWS EC2, with one-command rollback.</p></div>
+          <div class="spec"><small><span data-font="body">Inter</span> · meta · 600 · 0.875rem · tabular figures</small><p class="dates">Aug 2025 – present · Quezon City</p></div>
+          <div class="spec"><small>System monospace · code only</small><p><code>/resume.json</code></p></div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="tk-parts">
+        <h2 class="sec-title" id="tk-parts">Parts</h2>
+        <div>
+          <div class="spec"><small>Buttons · 3px ink outline · 15px radius · shadow 6px 7px 0, no blur</small><p class="row-sample"><a class="sk-btn primary" href="#tokens">Email me</a><a class="sk-btn" href="#tokens">Résumé</a></p></div>
+          <div class="spec"><small>Pills and the theme button · 1.5px line · the section you are in gets an ink line and a small shadow</small><p class="row-sample"><a class="pill" href="#tokens">Projects</a><a class="pill" href="#tokens" aria-current="page">Experience</a><a class="pill" href="#tokens">GitHub <span aria-hidden="true">↗</span></a><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg></span></p></div>
+          <div class="spec"><small>Stamps · tilted 2 degrees · only for "Now" and the 404</small><p class="row-sample"><span class="stamp">Now</span><span class="stamp sm">Now</span></p></div>
+          <div class="spec"><small>Tags · solid, outline, shadow tone, accent</small><p class="row-sample"><span class="tag added">Added</span><span class="tag changed">Changed</span><span class="tag fixed">Fixed</span><span class="tag security">Security</span></p></div>
+          <div class="spec"><small>Cards · thick outline and shadow for the current role and each project, thin line for everything else, dashed for education</small><p class="row-sample"><span class="card major swatch">Current role or project</span><span class="card swatch">Everything else</span><span class="card pre swatch">Education</span></p></div>
+          <div class="spec"><small>A project's links · a pill when there is a URL, a dashed pill while one is missing. The dashed pill is never published.</small><p class="row-sample"><a class="pill" href="#tokens">Repository <span aria-hidden="true">↗</span></a><span class="pill need">Live demo <b>link needed</b></span></p></div>
+          <div class="spec"><small>Path line · archived with the case studies · grey, the arrow button, extra-bold italic</small><p><span class="path row"><span class="from">bad deploy</span><span class="cut-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15L12 19.5z"/></svg></span><span class="to"><span>one-command rollback</span></span></span></p></div>
+          <div class="spec"><small>Link and focus ring · 3px violet, 3px offset</small><p class="row-sample"><a href="#tokens">A text link</a><a class="focus-sample" href="#tokens">A focused link</a></p></div>
+          <div class="spec"><small>Not found</small><p class="row-sample"><span class="stamp">404</span><span>This page doesn't exist. <a href="#home" data-go="home">Back to the start</a></span></p></div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="tk-react">
+        <h2 class="sec-title" id="tk-react">Reactions <span>plain at rest, one word at most</span></h2>
+        <div class="tok-scroll">
+          <table class="tok-table">
+            <thead><tr><th>Control</th><th>Word</th><th>What happens</th></tr></thead>
+            <tbody>
+              <tr><td>Email me</td><td><span lang="ja">ドン</span></td><td>Squashes flat while held. On release it inverts for one frame, a burst goes off behind it and four clouds roll off the corners.</td></tr>
+              <tr><td>Path-line arrow (archived)</td><td>one of five</td><td>A slash crosses the problem and strikes it through. The outcome pops with a burst behind it. It returns with the case studies.</td></tr>
+              <tr><td>Save as PDF</td><td>none</td><td>The Sakuga secondary button: a small squash and three wedges.</td></tr>
+              <tr><td>Theme button</td><td>none</td><td>A small squash, three wedges and a glint. The theme changes at once.</td></tr>
+              <tr><td>Nav links</td><td>none</td><td>A small squash and three wedges, then the page scrolls to the section. The header stays in view and marks the section you are in.</td></tr>
+              <tr><td>Every other link</td><td>none</td><td>A small squash and three wedges at the corner.</td></tr>
+              <tr><td>Experience filter (optional)</td><td>none</td><td>The Sakuga tabs: the raised tab slides to the one you pick and lands with wedges and a puff.</td></tr>
+            </tbody>
+          </table>
+          <table class="tok-table">
+            <thead><tr><th>Lettering</th><th>Word</th><th>Sound</th><th>Used for</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sfx-sample" data-word="don"></span></td><td><span lang="ja">ドン</span> · don</td><td>a heavy impact</td><td>"Email me". Archived: "one response shape, logged"</td></tr>
+              <tr><td><span class="sfx-sample" data-word="kachi"></span></td><td><span lang="ja">カチッ</span> · kachi</td><td>a click</td><td>Archived: "charged once"</td></tr>
+              <tr><td><span class="sfx-sample" data-word="zuza" data-style="dotted"></span></td><td><span lang="ja">ズザッ</span> · zuza</td><td>a skid</td><td>Archived: "one-command rollback"</td></tr>
+              <tr><td><span class="sfx-sample" data-word="shu"></span></td><td><span lang="ja">シュッ</span> · shu</td><td>a swish</td><td>Archived: "the change undoes itself"</td></tr>
+              <tr><td><span class="sfx-sample" data-word="pon" data-style="hollow"></span></td><td><span lang="ja">ポン</span> · pon</td><td>a pop</td><td>Archived: "the call recovers"</td></tr>
+              <tr><td><span class="sfx-sample" data-word="gogo"></span></td><td><span lang="ja">ゴゴゴゴ</span> · gogogogo</td><td>a rumble</td><td>Not used</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="tk-rules">
+        <h2 class="sec-title" id="tk-rules">Rules</h2>
+        <ul class="rules">
+          <li>Plain at rest. Nothing animates on load, on scroll or while idle.</li>
+          <li>The state changes at once and the effect decorates it. Nothing you need to read depends on an effect.</li>
+          <li>At most one sound-effect word in a reaction, on the hit. The words are decoration and are hidden from screen readers.</li>
+          <li>Two tones and a line: flat fills, one flat shadow tone, an ink outline. No gradients, blur or fades.</li>
+          <li>The accent is for wedges, the arrow and the Security tag. It is never a text colour.</li>
+          <li>A tag always shows its word, so fill is never the only signal.</li>
+          <li>No characters, mascots, screenshots from shows or fan art.</li>
+          <li>With reduced motion set, every effect is dropped and every state still changes.</li>
+        </ul>
+      </section>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap"><div class="bar">
+      <span>Deployed 4 Dec 2026 · <code>a1b2c3d</code></span>
+      <span><code>/resume.json</code></span>
+      <span>Reactions: <a href="https://github.com/finktheartist/sakuga-vfx">Sakuga VFX</a>, MIT</span>
+      <span><a href="#home" data-go="home">Back to top <span aria-hidden="true">↑</span></a></span>
+    </div></div>
+  </footer>
+
+</div>
+</div>
+
+<!-- The real Sakuga VFX components (MIT). Each is one file and defines one element. -->
+<script src="vendor/sakuga-vfx/button.js"></script>
+<script src="vendor/sakuga-vfx/tabs.js"></script>
+<script>
+(() => {
+  const site = document.querySelector('.site');
+  const stage = document.querySelector('.stage');
+  const FX = window.SakugaFX || null;            // absent if the vendor folder is missing
+  const VIEWS = ['home', 'resume', 'tokens', 'case'];                 // case: archived, kept for reference
+  const SECTIONS = ['projects', 'experience', 'about', 'contact'];    // parts of the one page
+  const SETTINGS = ['theme', 'accent', 'type', 'fx', 'width'];
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const fxOn = () => site.dataset.fx !== 'off';
+  const isDark = () => site.dataset.theme === 'dark';   // light unless the reader switched; the system setting is not read
+
+  /* ------------------------------------------------------------------
+     Site-specific reactions, built on the Sakuga core. Sketches: the real
+     site writes these as small client components.
+     ------------------------------------------------------------------ */
+  if (FX) {
+    // <rx-link>: wraps a real link or button, so it works with scripting off.
+    // Plain: a small squash and three wedges. With the primary attribute: the
+    // Sakuga button's own impact, applied to a link.
+    class RxLink extends FX.Base {
+      render() { return '<slot></slot>'; }
+      setup() {
+        const el = this.el = this.querySelector('a, button'); if (!el) return;
+        this.seq = 0;
+        if (!this.hasAttribute('primary')) {
+          this.sq = FX.squashy(el, { low: 0.72, wide: 0.3 });
+          el.addEventListener('click', () => this.tap());
+          return;
+        }
+        this.sq = FX.squashy(el, { low: 0.5, wide: 0.24 }); this.back = this.backLayer();
+        el.addEventListener('pointerdown', () => {
+          if (!fxOn()) return; const c = FX.at(el);
+          FX.ticks(c.x, c.y - c.h / 2 - 6, { dir: -Math.PI / 2, n: 3, r: 4, len: 14, fan: 0.5 });
+          FX.wob(c.x - c.w / 2 - 6, c.y, { dir: -1, r: 10, life: 0.3 }); FX.wob(c.x + c.w / 2 + 6, c.y, { dir: 1, r: 10, life: 0.3 });
+        });
+        el.addEventListener('click', () => this.impact());
+      }
+      tap() {
+        if (!fxOn()) return; const sq = this.sq, c = FX.at(this.el, 1, 0);
+        sq.s.x = Math.min(sq.s.x, 0.8); sq.s.v += 4;
+        FX.ticks(c.x - 8, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 });
+        if (this.el.matches('[data-theme-toggle]')) FX.kira(c.x + 12, c.y + 30, { r: 11, life: 0.7 });   // the theme button adds a glint
+      }
+      impact() {
+        if (!fxOn()) return; const b = this.el, sq = this.sq, c = FX.at(b), n = ++this.seq;
+        if (!FX.calm) { sq.s.x = Math.min(sq.s.x, 0.6); sq.pop.x = 1.24; sq.tilt.x = -5; }
+        b.classList.add('inv'); FX.later(190, () => b.classList.remove('inv'));
+        FX.burst(c.x, c.y, { r: 98, spikes: 17, life: 0.48, layer: this.back });
+        FX.shards(c.x, c.y, { n: 11, speed: 260, size: 9, life: 0.95, arc: 6.28, grav: 300 });
+        for (const [dx, dy] of [[-1, -0.5], [1, -1], [-1, 0.9], [1, 1]]) FX.puff(c.x + dx * (c.w / 2 + 6), c.y + dy * 26, { size: FX.rnd(12, 16), n: 5, vx: dx * 46, vy: dy * 30 - 6, life: FX.rnd(0.75, 1.05) });
+        FX.sfx('don', c.x + 14, c.y - 82, { size: 150, rot: -0.12, life: 1.05 });
+        FX.ticks(c.x - 96, c.y - 70, { dir: -2.4, n: 2, r: 4, len: 22, life: 0.45 }); FX.ticks(c.x + 110, c.y - 60, { dir: -0.7, n: 2, r: 4, len: 22, life: 0.45 });
+        FX.later(200, () => {
+          if (n !== this.seq) return; if (!FX.calm) sq.s.x = 1.22;
+          FX.wob(c.x - c.w / 2 - 8, c.y, { dir: -1 }); FX.wob(c.x + c.w / 2 + 8, c.y, { dir: 1 });
+          FX.donut(c.x + 6, c.y - 44, { r: 30, vx: 22, vy: -52, life: 1.25 }); FX.later(90, () => FX.donut(c.x + 54, c.y - 50, { r: 18, vx: 34, vy: -40, life: 1.1 }));
+        });
+      }
+      frame(dt) { if (this.sq) this.sq.step(dt); }
+    }
+    FX.define('rx-link', RxLink);
+
+    // <rx-path>: a path line. Its arrow plays the line as a short cut:
+    // the problem is slashed, then the outcome lands with one word.
+    const LETTERING = { pon: FX.hollow(), kachi: {}, zuza: FX.dotted(), shu: {}, don: {}, gogo: {} };
+    class RxPath extends FX.Base {
+      render() { return '<slot></slot>'; }
+      setup() {
+        this.btn = this.querySelector('.cut-btn'); this.from = this.querySelector('.from'); this.to = this.querySelector('.to');
+        if (!this.btn || !this.from || !this.to) return;
+        this.sq = FX.squashy(this.btn, { low: 0.6, wide: 0.3 });
+        this.pop = new FX.Spring(1, 300, 12); this.tilt = new FX.Spring(0, 260, 10); this.seq = 0; this.back = this.backLayer();
+        this.btn.addEventListener('click', () => this.play());
+      }
+      play() {
+        const n = ++this.seq, word = this.getAttribute('word') || 'pon';
+        const head = this.classList.contains('row'), row = head && getComputedStyle(this).flexDirection === 'row';
+        this.classList.add('is-playing');                      // the state: struck through, then highlighted
+        FX.later(1600, () => { if (n === this.seq) this.classList.remove('is-playing'); });
+        if (!fxOn()) return;
+        const a = FX.at(this.from), k = FX.at(this.btn, 1, 0);
+        FX.ticks(k.x - 4, k.y + 2, { dir: -0.9, n: 3, r: 4, len: 13, fan: 0.4, life: 0.4 });
+        FX.slash(a.x, a.y, { len: a.w + 56, ang: -0.16, life: 0.4, thick: 12 });
+        FX.later(170, () => {
+          if (n !== this.seq) return; const b = FX.at(this.to.querySelector('span') || this.to);
+          if (!FX.calm) { this.pop.x = 1.3; this.tilt.x = -4; }
+          FX.burst(b.x, b.y, { r: row ? 54 : Math.min(84, Math.max(56, b.w * 0.4)), spikes: 15, life: 0.44, layer: this.back });
+          if (row) FX.puff(b.x - b.w / 4, b.y + b.h / 2 + 10, { size: 9, n: 4, vx: -20, vy: 10, life: 0.8 });
+          else FX.puff(b.x - b.w / 2 - 6, b.y + 10, { size: 9, n: 4, vx: -34, vy: -6, life: 0.8 });
+          FX.puff(b.x + b.w / 2 + 6, b.y + 8, { size: 10, n: 4, vx: 36, vy: -10, life: 0.9 });
+          FX.kira(b.x + b.w / 2 + 12, b.y - b.h / 2 - 6, { r: 12, life: 0.8 });
+          // The word lands clear of the text. In a row (a wide page header): right of the outcome.
+          // Stacked in a page header on a phone: right of the arrow. In a card: left of the arrow.
+          if (row) FX.sfx(word, b.x + b.w / 2 + 66, b.y + 12, { size: 96, rot: -0.1, life: 1, ...LETTERING[word] });
+          else if (head) FX.sfx(word, k.x + 84, k.y + 14, { size: 92, rot: -0.1, life: 1, ...LETTERING[word] });
+          else FX.sfx(word, k.x - 44 - 78, k.y + 16, { size: 96, rot: -0.14, life: 1, ...LETTERING[word] });
+        });
+      }
+      frame(dt) {
+        if (!this.sq) return; this.sq.step(dt);
+        const p = this.pop.step(dt), r = this.tilt.step(dt), still = Math.abs(p - 1) < 0.001 && Math.abs(this.pop.v) < 0.01 && Math.abs(r) < 0.02;
+        this.to.style.transform = still ? '' : `rotate(${r}deg) scale(${p})`;
+      }
+    }
+    FX.define('rx-path', RxPath);
+  }
+
+  /* ------------------------------------------------------------------
+     Reference chrome: screens, switches and the token tables.
+     ------------------------------------------------------------------ */
+  // Show one screen and keep the tabs, the site nav and the notes in step.
+  function show(name) {
+    if (!VIEWS.includes(name)) name = 'home';
+    site.dataset.active = name;
+    $$('.view').forEach((v) => v.classList.toggle('is-active', v.dataset.view === name));
+    $$('.ref-note').forEach((n) => n.classList.toggle('is-active', n.dataset.for === name));
+    $$('[data-go]').forEach((el) => {
+      if (el.closest('.ref-tabs')) el.setAttribute('aria-pressed', String(el.dataset.go === name));
+      else if (el.closest('.nav')) { if (el.dataset.go === name) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }
+    });
+  }
+
+  // One way in for screens and for sections of the one page. A section link
+  // shows the main page, then scrolls to the section.
+  function go(target, instant) {
+    const sec = SECTIONS.includes(target) ? document.getElementById(target) : null;
+    const stay = site.dataset.active === 'home' && (sec || target === 'home');   // moving within the one page
+    show(sec ? 'home' : target);
+    const name = sec ? target : site.dataset.active;
+    if (location.hash !== '#' + name) history.replaceState(null, '', location.search + '#' + name);
+    const behavior = stay && !instant ? 'auto' : 'instant';                      // 'auto' follows the CSS, so it is smooth unless motion is reduced
+    if (sec) sec.scrollIntoView({ block: 'start', behavior }); else window.scrollTo({ top: 0, behavior });
+    queueSpy();
+  }
+
+  // The header marks the section you are in: the last one whose top has passed
+  // under the header. This is a state, not an animation.
+  const header = document.querySelector('.site-header');
+  const spied = $$('.nav [data-go]').filter((a) => SECTIONS.includes(a.dataset.go));
+  let spyQueued = false;
+  function spy() {
+    spyQueued = false;
+    const line = header.getBoundingClientRect().bottom + 64;
+    const here = site.dataset.active === 'home'
+      ? [...SECTIONS].reverse().find((id) => { const sec = document.getElementById(id); return sec && sec.getBoundingClientRect().top <= line; })
+      : null;
+    spied.forEach((a) => {
+      if (a.dataset.go === here) a.setAttribute('aria-current', 'location');
+      else if (a.getAttribute('aria-current') === 'location') a.removeAttribute('aria-current');
+    });
+  }
+  const queueSpy = () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } };
+  window.addEventListener('scroll', queueSpy, { passive: true });
+  window.addEventListener('resize', queueSpy);
+
+  // The site header sticks below this file's reference bar, so it needs the bar's height.
+  const refBar = document.querySelector('.ref-bar');
+  const setRefH = () => document.documentElement.style.setProperty('--ref-h', refBar.offsetHeight + 'px');
+  setRefH(); if ('ResizeObserver' in window) new ResizeObserver(setRefH).observe(refBar);
+
+  function set(name, value) {
+    (name === 'width' ? stage : site).dataset[name] = value;
+    $$(`[data-set="${name}"]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+    document.body.classList.toggle('fx-off', !fxOn());
+    syncFx(); renderTokens();
+  }
+
+  // The colour tables read the tokens from the CSS, so they cannot drift from them.
+  const TOKENS = [
+    ['paper', 'Page background', 0], ['card', 'Cards and controls', 0], ['chip', 'Chips, code and the scope line', 0],
+    ['line', 'Thin lines on cards and lists', 0], ['ink', 'Text and thick outlines', 4.5], ['ink-2', 'Secondary text', 4.5],
+    ['muted', 'Meta text and labels', 4.5], ['violet', 'Focus ring, TODO boxes', 3],
+    ['soft', 'Hard shadows, highlights, the Fixed tag', 0], ['pri', 'The main button', 0],
+    ['accent', 'Wedges, the arrow, the Security tag. Never text.', 0]
+  ];
+  const PAIRS = [
+    ['paper', 'ink', 'Added tag'], ['ink', 'soft', 'Fixed tag and highlighted words'], ['on-accent', 'accent', 'Security tag'],
+    ['on-pri', 'pri', 'Main button label'], ['ink-2', 'chip', 'Chips and the scope line'], ['muted', 'card', 'Labels inside cards']
+  ];
+  function pair(name) {
+    const m = getComputedStyle(site).getPropertyValue('--' + name).match(/light-dark\(\s*(#[0-9a-f]{6})\s*,\s*(#[0-9a-f]{6})\s*\)/i);
+    return m ? [m[1].toUpperCase(), m[2].toUpperCase()] : null;
+  }
+  function lum(hex) {
+    const c = [1, 3, 5].map((i) => { const v = parseInt(hex.substr(i, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function mark(r, need) { return `<span class="${r >= need ? 'ok' : 'low'}">${r.toFixed(1)}:1${r >= need ? '' : ' low'}</span>`; }
+  function renderTokens() {
+    const body = document.getElementById('tok-body'), pairs = document.getElementById('pair-body'), paper = pair('paper');
+    if (body && paper) {
+      body.innerHTML = TOKENS.map(([name, use, need]) => {
+        const p = pair(name); if (!p) return '';
+        const cell = (i) => `<td><code>${p[i]}</code>${need ? mark(ratio(p[i], paper[i]), need) : ''}</td>`;
+        return `<tr><td><span class="sw" style="background:var(--${name})"></span></td><td><code>--${name}</code></td>${cell(0)}${cell(1)}<td>${use}</td></tr>`;
+      }).join('');
+    }
+    if (pairs) {
+      pairs.innerHTML = PAIRS.map(([fg, bg, use]) => {
+        const f = pair(fg), b = pair(bg); if (!f || !b) return '';
+        const cell = (i) => `<td>${mark(ratio(f[i], b[i]), 4.5)}</td>`;
+        return `<tr><td><span class="sw" style="background:var(--${bg})"></span></td><td><code>--${fg}</code> on <code>--${bg}</code></td>${cell(0)}${cell(1)}<td>${use}</td></tr>`;
+      }).join('');
+    }
+    $$('[data-font]').forEach((el) => {
+      const family = getComputedStyle(site).getPropertyValue('--font-' + el.dataset.font).split(',')[0].replace(/["']/g, '').trim();
+      if (family) el.textContent = family;
+    });
+  }
+
+  // The effects are drawn on a canvas, so their colours are set in script, not CSS.
+  function syncFx() {
+    if (!FX) return;
+    const dark = isDark(), i = dark ? 1 : 0, hex = (name) => (pair(name) || [])[i];
+    // Light: Sakuga's own paper, lavender and violet. Dark: a dark fill, so light text stays readable on a burst.
+    FX.P.fill = hex(dark ? 'chip' : 'paper') || FX.P.fill;
+    FX.P.shade = hex('soft') || FX.P.shade;
+    FX.P.line = hex('violet') || FX.P.line;
+    FX.P.accent = hex('accent') || FX.P.accent;
+    FX.P.sfx = dark ? ['#FFFFFF', '#14122B'] : ['#1D1A4A', '#FFFFFF'];
+  }
+
+  /* ------------------------------------------------------------------
+     What the controls do.
+     ------------------------------------------------------------------ */
+  // The optional Experience filter. The tabs only draw themselves; this shows the matching groups.
+  const tabs = document.querySelector('sakuga-tabs'), log = document.querySelector('.log'), said = document.getElementById('filter-said');
+  function filter(label) {
+    const tag = label.toLowerCase(), all = tag === 'all';
+    $$('.tag-group', log).forEach((g) => { g.hidden = !all && g.dataset.tag !== tag; });
+    $$('.rel', log).forEach((r) => { r.hidden = !all && !r.querySelector('.tag-group:not([hidden])'); });
+    $$('.group', log).forEach((g) => { g.hidden = !all; });
+    const n = $$('.tag-group:not([hidden]) li', log).length;
+    said.textContent = all ? `${n} entries` : `${n} tagged ${label}`;
+  }
+  if (tabs && log && FX) { tabs.addEventListener('change', (e) => filter(e.detail.label)); filter('All'); }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-go], [data-set], [data-theme-toggle], [data-print]');
+    if (!t) return;
+    if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); }
+    else if (t.dataset.set) set(t.dataset.set, t.dataset.value);
+    else if (t.matches('[data-theme-toggle]')) set('theme', isDark() ? 'light' : 'dark');   // the theme changes at once
+    else { show('resume'); window.print(); }
+  });
+  window.addEventListener('hashchange', () => go(location.hash.slice(1), true));
+
+  // The lettering samples on the Tokens screen are painted by the core.
+  if (FX) $$('.sfx-sample').forEach((el) => {
+    const style = el.dataset.style === 'hollow' ? FX.hollow() : el.dataset.style === 'dotted' ? FX.dotted() : {};
+    const src = FX.paint(el.dataset.word, style); if (!src) return;
+    const c = Object.assign(document.createElement('canvas'), { width: src.width, height: src.height });
+    c.getContext('2d').drawImage(src, 0, 0); c.setAttribute('aria-hidden', 'true'); el.append(c);
+  });
+
+  // With scripting on, the tabs switch screens, so drop the ids. Otherwise a
+  // "#home" in the address makes the browser scroll the site header under the bar.
+  $$('.view').forEach((v) => v.removeAttribute('id'));
+
+  const query = new URLSearchParams(location.search);
+  query.forEach((value, name) => { if (SETTINGS.includes(name)) set(name, value); });
+  syncFx(); renderTokens();
+  go(location.hash.slice(1) || 'home', true);
+
+  // For screenshots: ?fire=hero|cut|tabs|tap|theme&n=0&at=0.15 plays one reaction on
+  // the screen that is showing and stops the clock that many seconds in.
+  if (FX && query.get('fire')) setTimeout(() => {
+    const what = query.get('fire'), secs = parseFloat(query.get('at') || '0.15'), view = document.querySelector('.view.is-active');
+    const nth = (sel) => $$(sel, view)[+(query.get('n') || 0)];
+    if (query.get('scroll')) nth(query.get('scroll'))?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (what === 'hero') nth('rx-link[primary]')?.impact();
+    else if (what === 'tap') nth('rx-link:not([primary])')?.tap();
+    else if (what === 'cut') nth('rx-path')?.play();
+    else if (what === 'theme') document.querySelector('[data-theme-toggle]')?.click();
+    else if (what === 'tabs') tabs?.go(+(query.get('n') || 2));
+    FX.paused = true;
+    for (let i = 0; i < Math.round(secs * 60); i++) FX.advance(1 / 60);
+    // A resize clears the effects canvas, and a screenshot resizes the window, so draw the stopped frame again.
+    window.addEventListener('resize', () => FX.advance(0));
+  }, 600);
+})();
+</script>
+</body>
+</html>

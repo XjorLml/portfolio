@@ -1,14 +1,16 @@
 # Build my portfolio site
 
-You are going to build my personal portfolio site with me. I'm Lemnuel Lumaban, a full-stack developer in Manila. The site has one job: get me interviews for full-stack and backend-leaning roles. It has two readers. A recruiter gives it 30 seconds on a phone and needs to know who I am, what I do and how to reach me. An engineer gives it three minutes and wants to see how I make decisions.
+You are going to build my personal portfolio site with me. I'm Lemnuel Lumaban, a full-stack developer in Manila. The site has one job: show people who hire for full-stack and backend-leaning roles what I can do. It has two readers. A recruiter gives it 30 seconds on a phone and needs to know who I am, what I do and how to reach me. An engineer gives it three minutes and wants to see how I make decisions.
 
 Work in this order. Each step ends with me, so don't run ahead.
 
 1. Read this whole file, then tell me in a few lines what you understood and anything that looks contradictory.
 2. Interview me (section 6). No site code yet.
 3. Write the brief to `docs/brief.md` and wait for my approval.
-4. Scaffold the project and build the home page only. Show it to me and wait for feedback.
+4. Scaffold the project and build the top of the page only: the header, the hero and the current role. Show it to me and wait for feedback.
 5. Build the rest in milestones, verify it and hand over (sections 8 and 9).
+
+If `docs/brief.md` already exists, it holds my answers. Read it, don't repeat the questions it answers, and pick up at the first step that isn't finished.
 
 If you have a dedicated tool for asking me questions, use it. If you can't run commands or edit files, give me the commands and file contents to apply myself.
 
@@ -16,7 +18,7 @@ If you have a dedicated tool for asking me questions, use it. If you can't run c
 
 I'm a backend-leaning full-stack developer who takes features from requirements to release. The thread through my work is what happens when things go wrong: a dropped call recovers, a retried payment is charged once, a bad deploy rolls back with one command, a failed save undoes itself, an app keeps working offline. Around that sits the work that makes a team dependable: tests, the release process, an architecture standard and the documentation. My title is junior, and I already lead technical decisions on my team.
 
-I am not a visual or creative-coding developer. The site should win on clarity and engineering judgment. It should also be a work sample in itself: typed content, tests, CI and a short decision log, because that is how I work.
+I am not a visual or creative-coding developer. The site should win on clarity and engineering judgment. The theme in section 3 gives it character, and it must never get in the way of either. The site should also be a work sample in itself: typed content, tests, CI and a short decision log, because that is how I work.
 
 ## 2. Facts you can use
 
@@ -42,13 +44,13 @@ Everything on the site comes from this section or from my answers in the intervi
 **Junior Full-Stack Developer, Lifesaver Medicords Inc., Quezon City. August 2025 to present.**
 A healthcare platform. Stack: Next.js, Go, MySQL, Redis, AWS.
 
-- As the longest-tenured developer on the team, took on senior-level responsibilities: led technical decisions, defined feature requirements and planned work in Scrum sprints.
+- Led technical decisions on my team, defined feature requirements and planned work in Scrum sprints.
 - Owned the technical documentation: system design, architecture decision records, product requirement documents, and API integration guides for the mobile and admin teams.
-- Built and extended core features, including the PhilHealth Konsulta/YAKAP integration, digital prescriptions with QR verification, and Google and Apple sign-in.
+- Built and extended core features, including an integration with the national health insurer's primary-care programme, digital prescriptions with QR verification, and Google and Apple sign-in.
 - Co-developed teleconsultation using WebRTC with WebSocket signalling, TURN relay support, dropped-call recovery, and real-time doctor availability over Redis Pub/Sub and Server-Sent Events.
-- Secured Maya card-vault subscription billing so that payments and renewals are reliable, idempotent and enforced on the server.
+- Secured subscription billing on a payment provider's card vault, so that payments and renewals are reliable, idempotent and enforced on the server.
 - Improved reliability and performance: fixed production timeouts, hardened background jobs and reduced frontend bundle size.
-- Drove HIPAA-aligned security improvements: closed access-control gaps, protected secrets and patient data, and added rate limiting and dependency vulnerability management.
+- Drove HIPAA-aligned security work: access control, protection for secrets and patient data, rate limiting and dependency vulnerability management.
 - Set a layered architecture standard for the Go Gin backend and moved features onto it, with consistent error handling and structured logging.
 - Introduced automated unit, integration and end-to-end tests across the stack with Go's testing package, Vitest and Playwright.
 - Owned the release process: zero-downtime deployments to AWS EC2 with one-command rollback, and continuous integration with GitHub Actions.
@@ -93,50 +95,55 @@ A desktop ERP system. Stack: WinForms, Go, SQL Server, Redis.
 - BS Information Technology, major in Mobile and Web Applications. National University Manila. April 2023 to June 2025. Dean's Lister.
 - Diploma in Information and Communications Technology. Polytechnic University of the Philippines. June 2019 to October 2022. President's Lister and Dean's Lister.
 
-## 3. Design: Release Notes
+## 3. Design
 
-The site presents my career the way a well-kept project presents its releases. Each role is a release with a version number. Each thing I did is an entry tagged Added, Changed, Fixed or Security, the headings from [Keep a Changelog](https://keepachangelog.com). Case studies read like decision records.
+The design has two layers. The structure is how my career is organised. The theme is how it looks and reacts. `docs/design-reference.html` shows both: open it in a browser and press things. It is a picture of the design, not code to copy. Its Tokens screen lists every value, and the custom properties on `.site` in its CSS are the tokens.
 
-I chose this for two reasons. Releases, security fixes and decision records are what I own at work, so the form matches the content. And a changelog is still a dated timeline, so a recruiter who has never seen one can read it.
+Both layers serve the two readers. If a detail of either slows the 30-second reader down, drop the detail.
 
-Treat the concept as a flavour. If a concept detail slows the 30-second reader down, drop the detail.
+### Structure: Release Notes
 
-**Home page, roughly.** Names and wording in this sketch are placeholders until the interview settles them.
+The site presents my career the way a well-kept project presents its changes. Each role is a dated block. Each thing I did is an entry tagged Added, Changed, Fixed or Security, the headings from [Keep a Changelog](https://keepachangelog.com). There are no version numbers: dates are the key.
+
+I chose this for two reasons. Releases, security work and documentation are what I own at work, so the form matches the content. And a changelog is still a dated timeline, so a recruiter who has never seen one can read it.
+
+**The page, roughly.** The site is one long page. The sketch uses the wording I settled on.
 
 ```
-lemnuel lumaban        work  changelog  resume   v2.3
-──────────────────────────────────────────────────────
+Lemnuel Lumaban        Projects  Experience  About  Résumé   ◐
+─────────────────────────────────────────────────────────────
 Full-stack developer who owns the parts
 that have to work.
-Manila, PH · UTC+8                 [Email me] [Résumé]
 
-LATEST RELEASE
-v2.0 · Aug 2025 – now · Junior Full-Stack Developer
+I build for the moment things go wrong: the dropped
+call, the retried payment, the bad deploy.
+
+Manila, PH · UTC+8                    [Email me] [Résumé]
+
+CURRENT ROLE
+Aug 2025 – now · Junior Full-Stack Developer
 Lifesaver Medicords · Next.js, Go, MySQL, Redis, AWS
-  ADDED     Teleconsultation over WebRTC + WebSocket
-  SECURITY  Rate limiting, vulnerability management
-  FIXED     Production timeouts and background jobs
+  ADDED     Teleconsultation over WebRTC (co-developed)
+  SECURITY  Idempotent, server-enforced subscription billing
   CHANGED   Zero-downtime deploys, one-command rollback
-                                    Full changelog →
-SELECTED WORK
-Teleconsultation                                     →
-  call drops → the call recovers
-Subscription billing                                 →
-  payment retried → charged once
-Release process                                      →
-  bad deploy → one-command rollback
+  FIXED     Production timeouts
+                                       Full experience ↓
 
-STACK  five short rows by layer, most-used first
-──────────────────────────────────────────────────────
-Deployed 4 Dec 2026 · commit a1b2c3d · curl /resume.json
+PROJECTS                                          #projects
+One full preview per project, newest first:
+Duewise · SRRV visa platform · Inventory Management PWA
+
+EXPERIENCE                                      #experience
+Both roles with their tagged entries, then education
+
+ABOUT                                                #about
+A few sentences in my voice
+
+STACK      five rows from my résumé
+CONTACT    Email · LinkedIn · GitHub               #contact
+─────────────────────────────────────────────────────────────
+Deployed 4 Dec 2026 · a1b2c3d · /resume.json · Back to top ↑
 ```
-
-**Version numbers.** This is my proposal; confirm it with me in the interview.
-
-- A major version is a role: v1.0 Intern and Part-Time (December 2024), v2.0 Junior Full-Stack Developer (August 2025).
-- A minor version is a side project shipped during that role: v2.1 Inventory Management PWA (May 2026), v2.2 SRRV (June to July 2026), v2.3 Duewise (November 2026).
-- The header shows the latest version.
-- Education sits at the end of the changelog, either as pre-release entries (v0.1, v0.2) or as a plain block, whichever reads better.
 
 **Tags.** Use only these four. A résumé bullet that covers two things can become two entries.
 
@@ -145,47 +152,85 @@ Deployed 4 Dec 2026 · commit a1b2c3d · curl /resume.json
 - Fixed: a fault I removed.
 - Security: access control, secrets, rate limiting, payment safety.
 
-**Path lines.** Each item under Selected work, and each case-study header, carries one line in everyday words: what goes wrong, then what happens instead. Use one only where it is literally true, and describe designed behaviour, never an incident at an employer. Where none fits, write a plain one-line outcome. Set the line in mono, with the first half in grey, the arrow in the accent colour and the second half in full ink.
+**Project previews.** Projects are the focus of the site. Each one gets a preview card with five parts: a one-line summary, a description of the app (what it is and what it does, in two or three sentences), its links, how it is built, and the stack. A link shows only when I've given you a URL for it. Show nothing for a missing link, and never invent one. The previews sit in the Projects section of the page, newest first.
+
+**Path lines.** These belong to the case studies and are archived with them (see below). Each case-study header carries one line in everyday words: what goes wrong, then what happens instead. Use one only where it is literally true, and describe designed behaviour, never an incident at an employer. Where none fits, write a plain one-line outcome. Set the first half in grey and the second half in extra-bold italic, with a round arrow button between them. The button plays the line as a short reaction (see Reactions).
 
 **Pages**
 
+The site is one long page plus a résumé page. I asked for this on 5 December 2026: a visitor scrolls through everything, and the nav jumps to a section.
+
 | Route | What it does |
 |---|---|
-| `/` | Hero, latest release, selected work, stack by layer, contact. |
-| `/changelog` | Every release, newest first, with tagged entries. Education at the end. |
-| `/work` and `/work/[slug]` | Case studies, written in MDX. |
-| `/resume` | A one-page résumé rendered from the same data, with a print stylesheet and a "Save as PDF" button. |
+| `/` | The whole site, in this order: hero and current role, Projects, Experience, About, then Stack and Contact. |
+| `/resume` | A one-page résumé rendered from the same data, with a print stylesheet and a "Save as PDF" button. It stays a page of its own so it prints cleanly. |
 | `/resume.json` | The same data as JSON. |
 | Not found | A 404 that stays in voice. |
 
-Optional pages, decided in the interview: `/notes` (short MDX posts), `/about`, `/uses`.
+Optional pages, decided in the interview: `/notes` (short MDX posts) and `/uses`.
 
-**Case studies** all follow one structure, in 400 to 700 words:
+**How the one page works**
+
+- Each part is a `<section>` with its own id (`projects`, `experience`, `about`, `contact`) and an `h2`. The page has one `h1`, the headline.
+- Projects comes before Experience, because projects are the focus.
+- The nav links are real links to `/#projects`, `/#experience` and `/#about`, so they work with JavaScript off and from the résumé page. Résumé is the one nav link that opens another page. My name leads to the top, and so does "Back to top" in the footer.
+- The header stays in view while the page scrolls. On a phone only the row of links stays, and the row with my name scrolls away.
+- The header marks the link for the section in view (`aria-current="location"`), drawn the same way as the current page. This is a state, not an effect.
+- A jump lands the section's heading clear of the header. It scrolls smoothly, and at once under `prefers-reduced-motion`.
+- If `/projects`, `/experience` or `/about` has ever been published, redirect each to its section.
+
+**Case studies are archived for now.** Build no case-study page and link to none. Keep any that are already written as drafts. When I bring them back, each lives at `/work/[slug]`, is written in MDX, runs 150 to 250 words and follows one structure:
 
 1. Title and path line.
-2. Facts row: my role, the period, the stack, and a confidentiality note where details are generalised.
-3. Context: the situation and the constraint that made it hard.
-4. Decision: what I chose, the options I rejected, and why.
-5. How it works: one simple diagram and a few sentences.
-6. Trade-offs: what the choice cost.
-7. Result: measured if I gave you numbers, described if not.
-8. Next: what I would change or do next.
+2. Facts: where, when, the stack, and a note where details are generalised.
+3. What it is.
+4. What I did.
+5. How it works: one small step diagram.
+6. Result: measured if I gave you numbers, described if not.
+
+**Two small details that carry the structure**
+
+1. A build stamp in the footer: the deploy date and short commit hash, read at build time.
+2. `/resume.json`, linked from the footer. One typed source feeds the pages, the print résumé, the JSON and the social image.
+
+### Theme: anime-inspired, after Sakuga VFX
+
+The main reference is the Sakuga VFX gallery, https://sakuga-vfx.vercel.app/gallery/ (`finktheartist/sakuga-vfx`, MIT licence). It is a set of ordinary controls that are plain at rest and react like an anime cut when you use them: a press squashes the control on a spring, drawn effects fly off it, and one manga sound-effect word lands on the hit.
+
+It suits my work because the thread in section 1 is the moment something goes wrong, and these controls are built around the moment something happens. The path lines on my case studies play exactly that moment: the problem is struck through and the outcome lands. They are archived for now and come back with the case studies.
 
 **Visual system**
 
-- Layout: one column, 60 to 72 characters wide, left-aligned, with generous vertical spacing. On wide screens a narrow left margin holds version numbers and dates. On phones they sit above the entry.
-- Type: one sans for reading and one mono for versions, dates, tags, path lines and navigation. The default pairing is IBM Plex Sans with IBM Plex Mono, loaded through `next/font`.
-- Colour: paper-and-ink neutrals plus one accent. The four tags get four muted colours and always show their word, so colour is never the only signal. Light and dark themes follow the system setting. All text meets WCAG AA contrast in both.
-- Motion: nearly none. Hover and focus transitions under 200ms, and nothing animates on load or scroll. Everything stops under `prefers-reduced-motion`.
-- Images: none required. The design has to look finished with text alone, because I may have no screenshots I'm allowed to show. Draw case-study diagrams with HTML and CSS or inline SVG.
+- Colour: white paper, deep indigo ink, one flat lavender for shadows and highlights, violet for the focus ring, and one accent (sakura pink by default). Every shape is two flat tones and a line: no gradients, blur or glass. The dark theme is the same drawing on deep indigo paper. The site opens in the light theme every time, whatever the system setting, and has a toggle for dark.
+- Contrast: all text meets WCAG AA in both themes. The reference's grey-violet is too light for small text (3.7:1), so muted text is darker. The accent is never a text colour, because pink on white is about 2.8:1. For the same reason the focus ring is violet, not pink.
+- Shape: two outline weights. Controls, the current-role card in the hero and the project previews get a thick ink outline (3px) and a hard offset shadow (6px 7px, no blur). Every other card, the two roles in the Experience section included, gets a thin line (1.5px). Education gets a dashed line. Corners are rounded (15px on controls, 18px on cards), and quieter links are pills.
+- Type: an extra-bold italic display face for headings, buttons, tags and path-line outcomes, and a plain sans for reading. The default pairing is Nunito with Inter, loaded through `next/font`. Mono is for code only.
+- Tags: the four words are told apart by fill, not by four hues: solid ink, outline, lavender, and the accent for Security. A tag always shows its word, so fill is never the only signal.
+- Layout: phone first, one long page. The hero sits beside the current-role card when there is room. A project preview puts the app on the left and how it is built on the right on wide screens, and stacks them on phones. Experience hangs its dates in a left margin on wide screens and above the card on phones. Each section opens with a large heading and generous space above it, so the page reads as chapters. Case studies sit in one column 60 to 72 characters wide.
+- Images: none required. The design has to look finished with text alone, because I may have no screenshots I'm allowed to show. Draw each case-study diagram in HTML and CSS as numbered boxes joined by arrows, with an ordered list underneath.
+- The résumé page stays plain and light in both themes, and nothing in it reacts, so it prints cleanly.
 
-**Three small details that carry the concept**
+**Reactions.** The rules come from the reference:
 
-1. A version pill in the header that shows the current version and links to the changelog.
-2. A build stamp in the footer: the deploy date and short commit hash, read at build time.
-3. `/resume.json`, with a one-line `curl` hint in the footer. One typed source feeds the pages, the print résumé, the JSON and the social image.
+- Plain at rest. Nothing animates on load, on scroll or while idle. Scrolling to a section after a press is fine. Fading or sliding content in as it scrolls into view is not.
+- The state changes at once and the effect only decorates it. Nothing a reader needs depends on an effect, and the site is complete with JavaScript off.
+- At most one sound-effect word in a reaction, on the hit. The words are decoration: hide them from screen readers and never let one carry meaning.
+- Effects leave by shrinking, never by fading. Motion comes from springs, not easings.
+- No characters, mascots, screenshots from shows or fan art.
+- With `prefers-reduced-motion` set, every effect is dropped and every state still changes.
 
-**Leave out:** terminal emulators, IDE or desktop clones, 3D, particles, bento grids, typing effects, skill bars or percentages, logo walls, gradient blobs, glass effects, stock illustrations, carousels, scroll hijacking and loading screens.
+| Control | Reaction |
+|---|---|
+| "Email me" | The full impact. It squashes while held. On release it inverts for one frame, a burst goes off behind it and clouds roll off the corners, with ドン (a heavy impact). |
+| The arrow in a path line (archived with the case studies) | A slash strikes through the problem, then the outcome pops with a burst behind it and one word: カチッ (a click) for "charged once", ズザッ (a skid) for "one-command rollback", シュッ (a swish) for "the change undoes itself", ポン (a pop) for "the call recovers", ドン for "one response shape, logged". |
+| The theme button | A small squash, three wedges and a glint. The theme changes at once. |
+| "Save as PDF" | The Sakuga secondary button as it comes. |
+| A nav link | A small squash and three wedges at its corner. Then the page scrolls to the section. |
+| Every other link | A small squash and three wedges at its corner. |
+
+Nothing else reacts.
+
+**Leave out:** terminal emulators, IDE or desktop clones, 3D, anything that animates on its own, bento grids, typing effects, skill bars or percentages, logo walls, gradient blobs, glass effects, stock illustrations, anime characters or artwork from any show, sound, carousels, scroll hijacking and loading screens.
 
 ## 4. Templates to learn from
 
@@ -196,7 +241,7 @@ These are popular open-source portfolio templates worth learning from. Star coun
 | `leerob/next-mdx-blog` | 7.6k | The closest match to my stack (Next.js, `@next/mdx`, Tailwind, TypeScript). Content-first pages with almost no chrome. |
 | `BartoszJarocki/cv` | 9.7k | One typed data file drives a print-friendly CV. This is the model for `/resume`. |
 | `magicuidesign/portfolio` | 1.6k | A whole site editable from a single config file. |
-| `ncdai/chanhdai.com` | 2.4k | Thorough SEO and sharing: JSON-LD, sitemap, robots, generated social images, spam-protected email, `/llms.txt`. |
+| `ncdai/chanhdai.com` | 2.4k | Thorough SEO and sharing: JSON-LD, sitemap, robots, generated social images, `/llms.txt`. |
 | `once-ui-system/magic-portfolio` | 1.4k | MDX project pages and a deliberately calm design without heavy animation. |
 | `randifajar/developer-portfolio` | 450 | A backend engineer's portfolio. Content validated at build time, records marked public or sanitized, and one `check` command as the release gate. |
 | `timlrx/tailwind-nextjs-starter-blog` | 10.6k | MDX blog conventions: frontmatter, tags, code blocks. Only relevant if Notes is in scope. |
@@ -204,22 +249,36 @@ These are popular open-source portfolio templates worth learning from. Star coun
 
 For more examples, browse `emmabostian/developer-portfolios` (27.9k stars).
 
+The theme's reference is a component set, not a template: `finktheartist/sakuga-vfx` (MIT, about 1.5k stars on 5 December 2026). Its files are used as they come. Section 5 says how.
+
 ## 5. Stack and engineering rules
 
 **Stack:** Next.js (App Router), React, TypeScript, Tailwind CSS, and MDX through `@next/mdx`.
 
-- **Scaffold fresh.** Run `create-next-app@latest` in this folder, with pnpm if it is installed. It accepts a folder that contains only `docs/`. Check `--help` first, then choose TypeScript, Tailwind, the App Router, a `src/` directory, a linter and `AGENTS.md`.
+- **Scaffold fresh.** Run `create-next-app@latest` in this folder, with pnpm if it is installed. Check `--help` first, then choose TypeScript, Tailwind, the App Router, a `src/` directory, a linter and `AGENTS.md`. If the scaffolder refuses the folder, tell me which file is in the way and ask. Don't move or delete my files.
 - **Use the versions the scaffold installs.** On 4 December 2026 that meant Next.js 16.5, React 19.3 and Tailwind 4.3. Don't pin older versions from memory, and don't move to a newer TypeScript major than the scaffold chose.
-- **Read before you write.** The scaffold creates `AGENTS.md`, which points to version-matched docs in `node_modules/next/dist/docs/`. Read the guides for whatever you're about to touch: MDX, metadata, fonts, route handlers, static generation. The installed Next.js differs from what you remember.
+- **Read before you write.** The scaffold creates `AGENTS.md`, which points to version-matched docs in `node_modules/next/dist/docs/`. Read the guides for whatever you're about to touch: MDX, metadata, fonts, scripts, route handlers, static generation. The installed Next.js differs from what you remember.
 - **MDX.** Use `@next/mdx`. Don't use `next-mdx-remote`, whose repository is archived, or Contentlayer, which has not shipped since 2023.
-- **Content is data.** Structured content (profile, releases, skills, education) lives in typed modules under `src/content/` and is parsed with Zod on import, so a malformed entry fails the build. Long-form content (case studies, notes) is MDX with typed metadata. Every release entry and case study has a status (draft or published) and a visibility (public, sanitized or private), and only published, non-private items are built. Pages, the résumé, the JSON and the social image all read from this one source. Editing content should never mean editing a component.
+- **Content is data.** Structured content (profile, roles, projects, skills, education) lives in typed modules under `src/content/` and is parsed with Zod on import, so a malformed entry fails the build. A project carries its summary, its description, its "how it's built" points, its stack and optional links. Long-form content (case studies, notes) is MDX with typed metadata. Every entry and case study has a status (draft or published) and a visibility (public, sanitized or private), and only published, non-private items are built. One function decides what is public. Pages, the résumé, the JSON and the social image all read through it, and a unit test proves that a draft or private item reaches none of them. Editing content should never mean editing a component.
 - **Static by default.** Every page is statically generated. Use Server Components, with a Client Component only where the browser is needed.
-- **Few dependencies.** Start from the framework, Tailwind, `@next/mdx` and Zod. Add a component library, animation library or icon pack only if you can justify it in one line in the README.
-- **Tokens first.** Tailwind 4 is configured in CSS. Define colours, type scale and spacing as theme tokens before you build any component, and use them everywhere.
+- **Few dependencies.** Start from the framework, Tailwind, `@next/mdx` and Zod. The Sakuga VFX files are the one addition the design asks for. Add a component library, animation library or icon pack only if you can justify it in one line in the README.
+- **Tokens first.** Tailwind 4 is configured in CSS. Define colours, type scale, outline weights, radii and the shadow as theme tokens before you build any component, and use them everywhere. Take the values from the mockup.
 - **Accessible.** WCAG 2.2 AA: semantic HTML, a skip link, visible focus, labelled controls, checked contrast and reduced-motion support.
 - **Shareable.** Per-page metadata, canonical URLs from a `SITE_URL` variable, a generated social image in the site's style, a sitemap, robots rules and JSON-LD for a person. Add RSS only if Notes exists.
-- **One gate.** A single `check` script runs lint, type-check, content validation, unit tests and a production build. A Playwright smoke test opens every route against the production build, fails on console errors and runs an axe accessibility scan. GitHub Actions runs both on every push.
+- **One gate.** A single `check` script runs lint, type-check, content validation, unit tests and a production build. A Playwright smoke test opens every route against the production build, fails on console errors and runs an axe accessibility scan. GitHub Actions runs both on every push. Set the script and the CI up with the scaffold, so the home page is already checked when you show it to me.
 - **The repository is part of the portfolio.** Write a README (what this is, how to run it, how to edit content, what the checks are), short decision records in `docs/adr/` for the three to five real decisions you make, a `CHANGELOG.md` for the site itself, and small commits with clear messages.
+
+**Reactions: how to build them**
+
+- **Use the real files.** Each Sakuga component is one JavaScript file with no dependencies that defines a custom element. `npx shadcn add finktheartist/sakuga-vfx/button` puts it in `public/sakuga-vfx/`, or copy the file by hand. Read the repository's README and its `SKILL.md` before you start. Don't edit, split or bundle a component file, and keep its `LICENSE` beside it.
+- **Load it as a plain script,** after the page is usable, never as a module import. Every component file carries the shared core, which sets `window.SakugaFX`. Load only what the site uses. The mockup uses `button` (and `tabs` for the optional filter).
+- **No Sakuga toggle.** It carries 43 painted frames and weighs about 500 KB. The theme button is a plain button with the small reaction.
+- **Links stay links.** A Sakuga button is a button, and navigation needs real `<a>` elements that work with JavaScript off. Draw links and the main buttons in the same style with CSS, then add the reaction on top from the core. The mockup's `<rx-link>` and `<rx-path>` are sketches of the two site-specific reactions. Rewrite them as small client components; don't paste them.
+- **Use the core's clock.** Delays go through `SakugaFX.later`, not `setTimeout`, so a test can stop the clock and step a reaction frame by frame.
+- **Effects are drawn on a canvas,** so their colours are set in script (`SakugaFX.P`), not in CSS. Set the palette for each theme. In the dark theme give bursts a dark fill, or light text on a burst becomes unreadable for a moment.
+- **Measure the words, not the box,** when an effect is placed around text that can wrap.
+- **Ask before you install the Sakuga skill** (`npx skills add finktheartist/sakuga-vfx`) or anything else that changes how you work in this folder.
+- **Credit it.** Name Sakuga VFX and its licence in the footer and the README.
 
 ## 6. Interview
 
@@ -234,78 +293,81 @@ Ask before you build. The rules:
 
 **A. Goal and direction**
 
-1. ★ What should the site get me in the next six months: a full-time role, freelance clients, or both? (Default: a full-time role, open to freelance.)
+1. ★ What should the site get me in the next six months: a full-time role, freelance clients, or both? (Default: a full-time role.)
 2. ★ What do I want more of in my next role: backend and real-time systems, product-focused full-stack work, or leading a team's technical direction? (Default: backend-leaning full-stack.)
-3. Who is reading: Philippine companies, international remote teams, or both? This decides whether local terms such as PhilHealth and Maya need a few words of explanation. (Default: both, with local terms explained.)
+3. Who is reading: Philippine companies, international remote teams, or both? This decides whether local terms need a few words of explanation. (Default: both, with local terms explained.)
 4. What one action should a visitor take: email me, message me on LinkedIn, book a call, or open the résumé? (Default: email, with the résumé as the second button.)
 
 **B. Positioning and voice**
 
-1. ★ Give me your read of my profile and three headline options, then let me pick or edit. Include these two: "Full-stack developer who owns the parts that have to work: real-time calls, payments, access control and the release pipeline." and "I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy."
+1. ★ Give me your read of my profile and three headline options, then let me pick or edit. Include these two: "Full-stack developer who owns the parts that have to work." and "I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy."
 2. Voice: plain and direct, warm, or a little dry humour? (Default: plain and direct.)
-3. How should the site handle "junior"? (Default: show my exact title in the changelog, keep it out of the headline, and let the work show the scope.)
+3. How should the site handle "junior"? (Default: show my exact title on Experience, the résumé and the current-role card, keep it out of the headline, and let the work show the scope.)
 4. ★ I'm currently employed. May the site say I'm open to roles? (Default: no availability line.)
 
 **C. Naming and confidentiality**
 
-1. ★ May the site name my two employers and the freelance client? My résumé does, but the site is public. (Default: name the employers, and describe the work in general terms.)
-2. ★ What has to stay out for the healthcare platform and the ERP system: screenshots, internal system names, architecture details, third-party names such as PhilHealth and Maya, anything else? (Default: treat both as sanitized. No screenshots, internal names, or patient and customer data, and third parties described generically until I confirm they can be named.)
+1. ★ May the site name my two employers and the freelance client? My résumé does, but the site is public. (Default: name the employers, not the client, and describe the work in general terms.)
+2. ★ What has to stay out for the healthcare platform and the ERP system: screenshots, internal system names, architecture details, the names of third parties such as the insurer and the payment provider, anything else? (Default: treat both as sanitized. Sanitized means the employer may be named, the work is described in general terms, there are no screenshots, internal names, or patient and customer data, and a third party is described by what it is, not by name.)
 3. ★ Do I have real numbers I'm allowed to share, such as response times, bundle size before and after, deploy time, module counts, test counts or user counts? (Default: none. Describe outcomes in words.)
-4. Show me your proposed version numbers and tags for the changelog and let me correct them.
+4. Show me the tag you propose for each entry and let me correct them. (Default: your proposal.)
 
-**D. Case studies**
+**D. Projects and case studies**
 
-1. ★ Which three or four pieces of work could I talk about for twenty minutes in an interview? Candidates: teleconsultation with dropped-call recovery; idempotent subscription billing; zero-downtime releases with rollback; the layered architecture standard for the Go backend; security practices on a healthcare platform; real-time collaborative sales quotations; SRRV's three-tier RBAC and optimistic UI; the inventory PWA's AI assistant; Duewise's offline-first design. (Default: teleconsultation, billing, releases and one side project.)
-2. For each one I choose, ask me three things: the hardest decision, the option I rejected and why, and what changed afterwards. Draft the rest from section 2.
-3. Show me a drafted path line for each and let me confirm, fix or strike it.
-4. Which side projects have a public repository, a live demo or screenshots I can show? (Default: link nothing until I give you a URL.)
+1. ★ For each side project, show me your draft of its one-line summary and its description of the app, and let me fix them. (Default: your draft, kept as a draft until I've read it.)
+2. ★ Which links can each project show: a repository, a live demo, a download? Is there anything public for the client project? (Default: link nothing until I give you a URL.)
+3. Do I have screenshots I can show? One can sit at the top of a preview. (Default: none. The previews must look finished without them.)
+4. The case studies are archived. Do I want any back now? Candidates: teleconsultation with dropped-call recovery; idempotent subscription billing; zero-downtime releases with rollback; the layered architecture standard for the Go backend; SRRV's role-based access and optimistic UI. For each one I bring back, show me a drafted path line to confirm, fix or strike. (Default: none. Keep them archived.)
 
 **E. Design**
 
-1. Is there anything in section 3 I want changed before you start? (Default: build it as written.)
-2. Theme: follow the system setting with no toggle, add a toggle, light only, or dark only? (Default: follow the system with no toggle, which needs no client-side script.)
-3. Propose three accent colours with their light and dark values and contrast ratios, and let me pick. (Default: your first recommendation.)
-4. Type: IBM Plex Sans with IBM Plex Mono, Geist with Geist Mono, or a serif such as Newsreader with JetBrains Mono? (Default: IBM Plex.)
+Ask me to open `docs/design-reference.html` first. Its switches show the options in questions 2 and 3.
+
+1. Is there anything in section 3 or in the mockup I want changed before you start? (Default: build it as shown.)
+2. Theme: light every time with a toggle for dark, follow the system setting with a toggle, light only, or dark only? (Default: light every time with a toggle for dark. Don't read the system setting, and don't remember a switch to dark past the visit.)
+3. Accent and typeface. Accent: sakura pink, tangerine or mint. Typeface: Nunito with Inter, Figtree, or Plus Jakarta Sans. (Default: sakura pink, and Nunito with Inter.)
+4. How much reaction: as in the mockup, quiet (the small squash and wedges everywhere, with no bursts and no words), or none? (Default: as in the mockup.)
 
 **F. Pages and features**
 
-1. Pages beyond Home, Work, Changelog and Résumé: Notes, About, Uses? (Default: none at launch. Add Notes only if I commit to three posts, because an empty blog looks worse than no blog.)
-2. Contact: an email link, or a form with server-side validation and rate limiting? (Default: an email link protected from scrapers, plus LinkedIn and GitHub.)
-3. Small extras, any of: the build stamp, `/resume.json`, `/llms.txt`, a command palette. (Default: the build stamp and `/resume.json`.)
+1. Pages beyond the main page and the Résumé: Notes, Uses? (Default: none. About is a section of the main page. Add Notes only if I commit to three posts, because an empty blog looks worse than no blog.)
+2. Contact: an email link, or a form with server-side validation and rate limiting? (Default: a plain `mailto:` link, plus LinkedIn and GitHub.)
+3. Small extras, any of: the build stamp, `/resume.json`, `/llms.txt`, a command palette, a tag filter on Experience (the Sakuga tabs, shown in the mockup). (Default: the build stamp and `/resume.json`.)
 4. Analytics: none, or a privacy-friendly counter that needs no cookie banner? (Default: none at launch.)
 
 **G. Delivery**
 
 1. ★ Hosting: Vercel, Cloudflare, or my own AWS EC2 behind nginx? (Default: Vercel's free tier. Self-hosting would show off my deployment work, but it costs money and upkeep.)
 2. Do I have a domain? (Default: no. Read the site URL from `SITE_URL` so a domain can be added later.)
-3. ★ Should the repository be public? (Default: yes, because the code, tests, CI and decision records are part of the portfolio.)
-4. Should the README say the site was built with an AI coding agent from a written brief? (Default: yes. Spec-driven, AI-assisted work is on my résumé, and this file and the brief sit in `docs/`.)
+3. ★ Should the repository be public? (Default: yes, because the code, tests, CI and decision records are part of the portfolio. Section 8 says what happens before the first push.)
+4. Should the README say the site was built with an AI coding agent from a written brief? (Default: yes. Spec-driven, AI-assisted work is on my résumé.)
 
 **H. Assets and launch**
 
-1. Which of these can I give you: a headshot, a monogram preference, screenshots of side projects, a PDF résumé without my phone number? (Default: none. Generate a monogram favicon and a typographic social image.)
-2. Résumé: the print-friendly `/resume` page only, or a PDF download as well? (Default: `/resume` with a "Save as PDF" button, and no file download until I supply one.)
-3. Is there anything that must never appear on the site? (Default: my phone number, my street address and anything marked private.)
+1. Which of these can I give you: a headshot, screenshots of side projects, a PDF résumé without my phone number? (Default: none. Make a typographic favicon and social image, and offer `/resume` with a "Save as PDF" button in place of a file download.)
+2. Is there anything that must never appear on the site? (Default: my phone number, my street address and anything marked private.)
 
 ## 7. Content rules
+
+These apply to every file in the repository, not only to pages. The repository may be public.
 
 - **Only true things.** Don't invent employers, dates, numbers, testimonials, links, screenshots or blog posts. Where a page needs something I haven't given you, write `TODO(content): what is needed`, mark that item as a draft so it stays out of the build, and keep a list.
 - **No number without a source.** Use a figure only if it is in section 2 or I gave it to you. Otherwise describe the outcome in words.
 - **Plain voice.** First person, plain verbs, one fact per sentence. Leave out words like passionate, seasoned and results-driven. Rewrite résumé bullets instead of pasting them. Explain a local term in a few words the first time it appears, and ask me if you aren't sure what one means.
-- **Exact seniority.** My title stays what it is, and my experience is never rounded up. Keep the phrase "longest-tenured" off the site, because it reads as a comment on my employer's turnover. Show the scope as facts.
+- **Exact seniority.** My title stays what it is, and my experience is never rounded up. Never compare my tenure or seniority with my teammates'. Show the scope as facts.
 - **Credit honestly.** Where section 2 says "co-developed", the site says so too.
-- **Security wording.** Describe practices I introduced, never gaps found at an employer. Keep "HIPAA-aligned" exactly as written, and never say compliant or certified. Don't imply that a third party endorses me.
-- **Confidentiality.** Apply my answers from interview area C. Employer work defaults to sanitized. Private items never reach the built site, including the JSON.
+- **Security wording.** Describe practices I introduced, never weaknesses at an employer. Keep "HIPAA-aligned" exactly as written, and never say compliant or certified. Don't imply that a third party endorses me.
+- **Confidentiality.** Apply my answers from interview area C. Employer work defaults to sanitized, as area C defines it. Private items never reach the built site, including the JSON.
 - **Privacy.** Publish my email, GitHub and LinkedIn. Never publish my phone number or street address.
 
 ## 8. How to work
 
-- **Brief first.** After the interview, write `docs/brief.md`: my answers, every default you applied, the changelog mapping, the chosen case studies with their path lines, and the open `TODO(content)` list. Wait for my approval.
-- **One page before the rest.** Build the home page with real content, run it and show me: screenshots at 360px and 1280px in light and dark if you can take them, otherwise the local URL. Then wait. This is the cheapest moment to change direction.
-- **Then milestones,** with a commit after each: changelog, case studies, résumé page and JSON, SEO and sharing, tests and CI, README and decision records.
-- **Look at your own work.** Open each page in a browser at phone and desktop widths, in both themes, before you call it done.
+- **Brief first.** After the interview, write `docs/brief.md`: my answers, every default you applied, the tag for each entry, each project's summary, description and links, and the open `TODO(content)` list. Wait for my approval.
+- **The top of the page before the rest.** Build the header with its jump links, the hero and the current role, with real content and their reactions, run it and show me: screenshots at 360px and 1280px in light and dark if you can take them, otherwise the local URL. Then wait. This is the cheapest moment to change direction.
+- **Then milestones,** with a commit after each: the Projects section, the Experience section, About with Stack and Contact, the résumé page and JSON, SEO and sharing, tests and CI, README and decision records.
+- **Look at your own work.** Open each page in a browser at phone and desktop widths, in both themes, before you call it done. For a reaction, stop the clock and read the frames: the hit is clear, nothing stays on top of text, and each effect leaves by shrinking.
 - **Ask when the choice is mine:** content, taste, money, or anything public. Otherwise take the simpler option and note it in the brief.
-- **Nothing public without asking.** Don't push, deploy, create accounts or buy anything until I say so.
+- **Nothing public without asking.** Don't push, deploy, create accounts or buy anything until I say so. Before the first push, list every file that would become public, including this file, the brief and everything else in `docs/`, and wait for my go-ahead. They are working files and may hold things I don't want published.
 - **Say what happened.** If a check fails, or you skipped or could not verify something, tell me plainly.
 
 ## 9. Done means
@@ -313,8 +375,11 @@ Ask before you build. The rules:
 - The `check` script passes: lint, type-check, content validation, unit tests and production build.
 - The Playwright smoke test passes on every route, with no console errors and no serious accessibility violations.
 - Every page works at 360px and 1280px, in both themes, by keyboard alone, with focus always visible.
-- Every page is readable with JavaScript turned off, and every link resolves.
-- `/resume` prints to one clean page, two at most.
+- Every page is complete with JavaScript turned off, and every link resolves. Controls that need JavaScript, such as the theme button, are hidden when it is off.
+- Every reaction has been pressed for real, by pointer and by keyboard, and read frame by frame in both themes at phone and desktop widths. Say which of these you did.
+- With `prefers-reduced-motion` set, no effect plays and every state still changes.
+- Each nav link lands its section's heading clear of the header at 360px and 1280px, and the header marks the section in view. The same links work from `/resume` and with JavaScript off.
+- `/resume` prints to one A4 page.
 - No `TODO(content)` appears on a published page. Anything still open is listed in your report.
 - Lighthouse on mobile scores 95 or more in all four categories, or you tell me you couldn't measure it.
-- You give me a hand-over note: what you built, the decisions you made and where they are recorded, what still needs my input, how I add a release or a case study, and how to deploy.
+- You give me a hand-over note: what you built, the decisions you made and where they are recorded, what still needs my input, how I add a role, a project or a case study, and how to deploy.

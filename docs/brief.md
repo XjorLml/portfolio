@@ -2,24 +2,28 @@
 
 Status: **draft, waiting for approval** · 4 Dec 2026
 Source: `docs/portfolio-prompt.md` plus the interview. Where they disagree, the interview wins.
+Amended 5 Dec 2026: the look changed. See the Look line in section 3, and section 8.
+Amended 5 Dec 2026: projects come first and the case studies are archived for now. See section 9.
+Amended 5 Dec 2026: the site opens in the light theme every time. See the themes line in section 1.
+Amended 5 Dec 2026: the site becomes one long page plus a résumé page. See section 10.
 
 ## 1. Baseline: what ships first
 
 **Pages**
 
-- `/`: hero, current role, three selected works, stack, contact
-- `/experience`: both roles with tagged entries, then education
-- `/work`: five short case studies, then the side projects
-- `/work/[slug]`: one case study each
+- `/`: hero, current role, three projects, stack, contact (was "three selected works", see section 9). Since 5 Dec 2026 `/` holds the whole site, see section 10.
+- `/experience`: both roles with tagged entries, then education (now a section of `/`, see section 10)
+- `/projects`: one preview per side project (was `/work`: "five short case studies, then the side projects", see section 9; now a section of `/`, see section 10)
+- `/work/[slug]`: one case study each (archived for now, see section 9)
 - `/resume`: one printable page with a "Save as PDF" button
 - `/resume.json`: the same data as JSON
-- `/about`: a short page in your voice
+- `/about`: a short page in your voice (now a section of `/`, see section 10)
 - A 404 page
 
 **Basics**
 
 - Static pages, readable on phone and desktop.
-- Light and dark themes. The site follows your system and adds a toggle.
+- Light and dark themes. The site opens in light every time, whatever the system setting, and a toggle switches to dark. A switch to dark lasts for that visit only. (Changed 5 Dec 2026 from "The site follows your system and adds a toggle.")
 - WCAG AA accessibility, page metadata, sitemap, robots and a social image.
 - A footer build stamp (date and commit hash).
 
@@ -37,7 +41,7 @@ You've already chosen these. I'll build them once the baseline is approved and w
 - Command palette (⌘K / Ctrl+K)
 - `/llms.txt`
 - Notes, hidden until three posts exist
-- Subtle scroll fade-in
+- Subtle scroll fade-in (open question since 5 Dec 2026, see section 8)
 - Headshot and project screenshots, once you send them
 
 ## 3. Decisions
@@ -50,11 +54,13 @@ You've already chosen these. I'll build them once the baseline is approved and w
 - **Title:** "Junior Full-Stack Developer" appears exactly, but only in the timeline, résumé and the Current role block. Never in the headline.
 - **Naming:** the employers are named. The SRRV client is not. Third parties are described generically (no PhilHealth or Maya by name). No numbers anywhere.
 - **Concept:** a dated timeline with four tags: Added, Changed, Fixed, Security. No version numbers.
-- **Look:** one text column, IBM Plex Sans + Mono, vermilion accent. Every colour passes AA in both themes.
+- **Look:** anime-inspired, after Sakuga VFX: white paper, indigo ink, hard lavender shadows, one pink accent, and controls that react when you press them. All text passes AA in both themes. Changed on 5 Dec 2026 from "one text column, IBM Plex Sans + Mono, vermilion accent". See section 8.
 - **Hosting:** Vercel free tier, public repository, no domain yet (`SITE_URL`), no analytics.
 - **README:** says the site was built with an AI coding agent from a written brief.
 
 ## 4. Home page
+
+Replaced on 5 Dec 2026 by the one-page layout in section 10. The sketch below is the earlier home page, kept as a record.
 
 ```
 Lemnuel Lumaban          Work  Experience  Résumé  About   ◐
@@ -124,3 +130,80 @@ Deployed 4 Dec 2026 · a1b2c3d · /resume.json
 - WSL has no Node. Only Windows Node v24 is installed. I'll ask how you want to run it.
 - I'll remove the one-line `README.md`, because the scaffolder likely refuses a folder that contains it.
 - I'll add `.gitattributes` to stop the line-ending noise.
+
+## 8. Theme change · 5 Dec 2026
+
+You asked for an anime-inspired theme, with the Sakuga VFX gallery (https://sakuga-vfx.vercel.app/gallery/) as the main reference. It replaces the Look line in section 3. Nothing else in this brief changes: the pages, the wording, the content and the tagged timeline stay as they are.
+
+**See it.** Open `docs/design-reference.html` in a browser and press things. It shows every page in the new theme with the site's real wording, and its Tokens screen lists the values. `docs/portfolio-prompt.md` has the rules (section 3) and how to build the reactions (section 5).
+
+**What changes in the site**
+
+- Tokens: the colours, outline weights, radii and the hard shadow in `src/app/globals.css`, in both themes.
+- Type: Nunito for headings, buttons and tags, and Inter for reading, in place of IBM Plex. Mono stays for code only.
+- Tags: told apart by fill (solid, outline, lavender, pink) in place of four colours. The word always shows.
+- Cards: a thick outline and shadow for the two roles, a thin line for everything else, a dashed line for education.
+- Path lines: a round arrow button sits between the two halves and plays the line as a short reaction. Archived with the case studies (section 9).
+- Reactions: "Email me" gets the full impact. Every other link, and the theme button, gets a small squash and three wedges. Nothing moves until it is pressed, the site works with JavaScript off, and every effect is dropped under reduced motion.
+- One new dependency: the Sakuga VFX button file (MIT), copied into `public/sakuga-vfx/` and credited in the footer and the README.
+- The résumé page stays plain and light so it prints cleanly.
+
+**Still yours to decide**
+
+1. Scroll fade-in (section 2). The new theme's rule is that nothing animates on load or on scroll. Recommended: drop it.
+2. A tag filter on the Experience page. It is in the mockup, marked optional, and it adds the Sakuga tabs file. Recommended: decide after you've tried it.
+3. Accent and typeface. The mockup's switches show sakura pink, tangerine and mint, and Nunito, Figtree and Plus Jakarta Sans. Default: sakura pink, and Nunito with Inter.
+
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` is still in the earlier look.
+
+## 9. Projects first · 5 Dec 2026
+
+You asked for the site to focus on your projects, with a preview of each (its links, a summary and a description of the app), and for the case studies to be archived for now.
+
+**Archived, not deleted**
+
+- The five case studies in section 5. Their content stays in `src/content/work/`, marked as drafts, so no case-study page is built and nothing links to one.
+- The path lines, and the reaction that plays them, go with the case studies.
+- The mockup keeps one case-study screen, labelled archived, so they can come back unchanged.
+
+**What changes in the site**
+
+- The Work page becomes Projects, at `/projects`, and the nav says Projects.
+- Each project gets one preview card: a one-line summary, a description of the app, its links, how it is built, and the stack. Newest first.
+- On the home page, "Selected work" becomes "Projects": three short cards that lead to the Projects page. (Replaced by section 10: the full previews sit on the main page.)
+- A project can carry links (a repository, a demo or a download). A link shows only when there is a URL for it.
+- The wording is rearranged from the entries already in `src/content/projects.ts`. Nothing new is claimed.
+
+This replaces the SELECTED WORK block in section 4 and the case-study table in section 5 for now.
+
+**Needed from you**
+
+1. The links. For Duewise: a repository, and a download if there is one. For the Inventory PWA: a repository, and a live demo if there is one. For SRRV: whether anything public can be linked. The mockup assumes not, because the client is not named.
+2. Screenshots, if you want one at the top of each preview. The cards are designed to work without them.
+
+**Where it stands.** The mockup is updated. The site in `src/` is not.
+
+## 10. One page · 5 Dec 2026
+
+You asked for the site as one long scrolling page, with the nav jumping to sections.
+
+**See it.** Open `docs/design-reference.html`. The first screen is the whole site. Press a nav link, or scroll and watch the header.
+
+**What changes in the site**
+
+- `/` holds everything, in this order: hero and current role, Projects, Experience, About, then Stack and Contact.
+- `/projects`, `/experience` and `/about` stop being pages. Each becomes a section of `/` with its own address: `/#projects`, `/#experience` and `/#about`. If any of the old addresses has been published, it redirects to its section.
+- `/resume` stays a page of its own, so it still prints to one A4 page. `/resume.json` and the 404 page stay too.
+- The nav reads Projects, Experience, About, Résumé. The first three jump to a section. Your name leads to the top, and so does "Back to top" in the footer.
+- The header stays in view as you scroll and marks the section you are in. On a phone only the row of links stays.
+- The three short project cards on the home page go. The full previews from section 9 take their place.
+- Card weights: the thick outline and shadow go to the current-role card in the hero and to each project preview. The two roles in the Experience section drop to a thin line, so the projects stand out. (Section 8 gave the thick outline to the two roles.)
+- A jump scrolls smoothly, and at once under reduced motion. Nothing else moves on scroll, so the rule in section 8 holds.
+
+This replaces the page list in section 1 and the sketch in section 4.
+
+**Still yours to decide**
+
+1. Whether Contact gets its own nav link. Four links fill a phone's width, so a fifth would wrap to a second row. The mockup leaves it out, because "Email me" is at the top of the page.
+
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not.
