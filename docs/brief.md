@@ -7,6 +7,8 @@ Amended 5 Dec 2026: projects come first and the case studies are archived for no
 Amended 5 Dec 2026: the site opens in the light theme every time. See the themes line in section 1.
 Amended 5 Dec 2026: the site becomes one long page plus a résumé page. See section 10.
 Amended 7 Dec 2026: the site in `src/` now follows the mockup. See section 11.
+Amended 7 Dec 2026: the résumé moves onto the one page. See section 12.
+Amended 7 Dec 2026: the Stack becomes a carousel of icons. See section 13.
 
 ## 1. Baseline: what ships first
 
@@ -236,3 +238,54 @@ You asked for what the mockup shows to be built into the site. Sections 8, 9 and
 4. The items left open in sections 8 and 10: scroll fade-in, accent and typeface, and a Contact link in the nav.
 
 **Not built.** Tests and CI. The repository had neither before this change.
+
+## 12. The résumé joins the page · 7 Dec 2026
+
+You asked for the résumé to move onto the long page, so every nav link behaves the same way, and for the mockup to change first.
+
+**See it.** Open `docs/design-reference.html` and press Résumé in the nav.
+
+**What changes**
+
+- The résumé is the last section of `/`, after Stack and Contact. Its address is `/#resume`. It was a page of its own.
+- Every nav link now jumps to a section. No link opens another page.
+- The section has a heading, one line, the "Save as PDF" button and the sheet. The sheet itself is unchanged: plain, light in both themes, no phone number and no street address.
+- Printing the page prints only the sheet, on one A4 page. So "Save as PDF" still gives the one-page résumé.
+- `/resume` redirects to `/#resume`. `/resume.json` stays.
+
+This replaces the `/resume` line in section 10 and in section 11.
+
+**Why it sits last.** The sheet repeats the experience, projects and skills that are already on the page. At the end it reads as the one-sheet summary, and the nav order still matches the page order. Placed after About, it would sit right above the Stack table and repeat it.
+
+**Still yours to decide**
+
+1. Where the section sits: last (the mockup), or straight after About.
+
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not: it still has `/resume` as a page.
+
+## 13. The Stack becomes a carousel · 7 Dec 2026
+
+You asked for a carousel of the stack, using each item's icon.
+
+**See it.** Open `docs/design-reference.html#stack`. Press the arrows, or swipe.
+
+**What changes**
+
+- The Stack table goes. In its place is one strip of icons in the résumé's five groups: Languages, Frontend, Backend, Database, Tools. The name sits under every icon.
+- Stack takes the full width, and Contact moves below it. They used to sit side by side.
+- It moves when you move it: two arrow buttons, a swipe, or the arrow keys once the strip has focus. With scripting off it is a plain strip you can scroll.
+- Icons are drawn in the ink colour, not in brand colours. Several brand colours are black or near it and would vanish in the dark theme, and the theme has one accent.
+- The grouped text list is still on the page, in the résumé sheet.
+
+**Where the icons come from.** Simple Icons, which is CC0. 24 of the 34 items have an icon there. The other ten are lettered tiles:
+
+- C#, SQL Server, Playwright and AWS were withdrawn from that set at their owners' request.
+- SQL, GORM, RESTful APIs, WebSocket, Server-Sent Events and Agile/Scrum are not brands.
+
+**Still yours to decide**
+
+1. Pressed or Auto. The mockup has a Carousel switch. Auto makes the strip drift on its own, with a pause button, and it waits while hovered or focused. It breaks the rule in section 8 that nothing moves until it is pressed, so Pressed is the default. Under reduced motion it never drifts.
+2. The four withdrawn brands. Lettered tiles are the safe choice. Another icon set has them, if you would rather use it.
+3. Brand colours instead of ink.
+
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not.

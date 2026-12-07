@@ -139,8 +139,13 @@ Both roles with their tagged entries, then education
 ABOUT                                                #about
 A few sentences in my voice
 
-STACK      five rows from my résumé
+STACK                                               #stack
+A carousel of icons, in the five groups from my résumé   ‹ ›
+
 CONTACT    Email · LinkedIn · GitHub               #contact
+
+RÉSUMÉ                                              #resume
+One plain sheet from the same data        [Save as PDF]
 ─────────────────────────────────────────────────────────────
 Deployed 4 Dec 2026 · a1b2c3d · /resume.json · Back to top ↑
 ```
@@ -158,12 +163,11 @@ Deployed 4 Dec 2026 · a1b2c3d · /resume.json · Back to top ↑
 
 **Pages**
 
-The site is one long page plus a résumé page. I asked for this on 5 December 2026: a visitor scrolls through everything, and the nav jumps to a section.
+The site is one long page. I asked for this on 5 December 2026: a visitor scrolls through everything, and the nav jumps to a section. On 7 December I asked for the résumé to move onto the page too, so every nav link behaves the same way.
 
 | Route | What it does |
 |---|---|
-| `/` | The whole site, in this order: hero and current role, Projects, Experience, About, then Stack and Contact. |
-| `/resume` | A one-page résumé rendered from the same data, with a print stylesheet and a "Save as PDF" button. It stays a page of its own so it prints cleanly. |
+| `/` | The whole site, in this order: hero and current role, Projects, Experience, About, Stack and Contact, then the Résumé. |
 | `/resume.json` | The same data as JSON. |
 | Not found | A 404 that stays in voice. |
 
@@ -171,13 +175,15 @@ Optional pages, decided in the interview: `/notes` (short MDX posts) and `/uses`
 
 **How the one page works**
 
-- Each part is a `<section>` with its own id (`projects`, `experience`, `about`, `contact`) and an `h2`. The page has one `h1`, the headline.
+- Each part is a `<section>` with its own id (`projects`, `experience`, `about`, `stack`, `contact`, `resume`) and an `h2`. The page has one `h1`, the headline.
 - Projects comes before Experience, because projects are the focus.
-- The nav links are real links to `/#projects`, `/#experience` and `/#about`, so they work with JavaScript off and from the résumé page. Résumé is the one nav link that opens another page. My name leads to the top, and so does "Back to top" in the footer.
+- The nav links are real links to `/#projects`, `/#experience`, `/#about` and `/#resume`, so they work with JavaScript off. Every nav link jumps to a section, and none opens another page. My name leads to the top, and so does "Back to top" in the footer.
+- The Stack is a carousel of icons, in the five groups from my résumé, with each item's name under its icon. I asked for this on 7 December 2026. It is a plain sideways scroller with two arrow buttons, so a swipe, the arrow keys and JavaScript-off all work. It moves only when the reader moves it. Icons come from Simple Icons (CC0) and are drawn in the ink colour. An item with no icon there is lettered, never left out.
+- The Résumé is the last section: a heading, a "Save as PDF" button, and one plain sheet rendered from the same data. It comes last because it repeats the page above it. Printing the page prints only the sheet, on one A4 page.
 - The header stays in view while the page scrolls. On a phone only the row of links stays, and the row with my name scrolls away.
 - The header marks the link for the section in view (`aria-current="location"`), drawn the same way as the current page. This is a state, not an effect. A pressed link is marked at once, before the scroll finishes. At the end of the page the last link is marked, because on a tall window the last section never reaches the header.
 - A jump lands the section's heading clear of the header. It scrolls smoothly, and at once under `prefers-reduced-motion`.
-- If `/projects`, `/experience` or `/about` has ever been published, redirect each to its section.
+- If `/projects`, `/experience`, `/about` or `/resume` has ever been published, redirect each to its section.
 
 **Case studies are archived for now.** Build no case-study page and link to none. Keep any that are already written as drafts. When I bring them back, each lives at `/work/[slug]`, is written in MDX, runs 150 to 250 words and follows one structure:
 
@@ -208,7 +214,7 @@ It suits my work because the thread in section 1 is the moment something goes wr
 - Tags: the four words are told apart by fill, not by four hues: solid ink, outline, lavender, and the accent for Security. A tag always shows its word, so fill is never the only signal.
 - Layout: phone first, one long page. The hero sits beside the current-role card when there is room. A project preview puts the app on the left and how it is built on the right on wide screens, and stacks them on phones. Experience hangs its dates in a left margin on wide screens and above the card on phones. Each section opens with a large heading and generous space above it, so the page reads as chapters. Case studies sit in one column 60 to 72 characters wide.
 - Images: none required. The design has to look finished with text alone, because I may have no screenshots I'm allowed to show. Draw each case-study diagram in HTML and CSS as numbered boxes joined by arrows, with an ordered list underneath.
-- The résumé page stays plain and light in both themes, and nothing in it reacts, so it prints cleanly.
+- The résumé sheet stays plain and light in both themes, and nothing in it reacts, so it prints cleanly.
 
 **Reactions.** The rules come from the reference:
 
@@ -239,7 +245,7 @@ These are popular open-source portfolio templates worth learning from. Star coun
 | Repository | Stars | Borrow |
 |---|---|---|
 | `leerob/next-mdx-blog` | 7.6k | The closest match to my stack (Next.js, `@next/mdx`, Tailwind, TypeScript). Content-first pages with almost no chrome. |
-| `BartoszJarocki/cv` | 9.7k | One typed data file drives a print-friendly CV. This is the model for `/resume`. |
+| `BartoszJarocki/cv` | 9.7k | One typed data file drives a print-friendly CV. This is the model for the Résumé section. |
 | `magicuidesign/portfolio` | 1.6k | A whole site editable from a single config file. |
 | `ncdai/chanhdai.com` | 2.4k | Thorough SEO and sharing: JSON-LD, sitemap, robots, generated social images, `/llms.txt`. |
 | `once-ui-system/magic-portfolio` | 1.4k | MDX project pages and a deliberately calm design without heavy animation. |
@@ -330,7 +336,7 @@ Ask me to open `docs/design-reference.html` first. Its switches show the options
 
 **F. Pages and features**
 
-1. Pages beyond the main page and the Résumé: Notes, Uses? (Default: none. About is a section of the main page. Add Notes only if I commit to three posts, because an empty blog looks worse than no blog.)
+1. Pages beyond the main page: Notes, Uses? (Default: none. About is a section of the main page. Add Notes only if I commit to three posts, because an empty blog looks worse than no blog.)
 2. Contact: an email link, or a form with server-side validation and rate limiting? (Default: a plain `mailto:` link, plus LinkedIn and GitHub.)
 3. Small extras, any of: the build stamp, `/resume.json`, `/llms.txt`, a command palette, a tag filter on Experience (the Sakuga tabs, shown in the mockup). (Default: the build stamp and `/resume.json`.)
 4. Analytics: none, or a privacy-friendly counter that needs no cookie banner? (Default: none at launch.)
@@ -344,7 +350,7 @@ Ask me to open `docs/design-reference.html` first. Its switches show the options
 
 **H. Assets and launch**
 
-1. Which of these can I give you: a headshot, screenshots of side projects, a PDF résumé without my phone number? (Default: none. Make a typographic favicon and social image, and offer `/resume` with a "Save as PDF" button in place of a file download.)
+1. Which of these can I give you: a headshot, screenshots of side projects, a PDF résumé without my phone number? (Default: none. Make a typographic favicon and social image, and offer the Résumé section with a "Save as PDF" button in place of a file download.)
 2. Is there anything that must never appear on the site? (Default: my phone number, my street address and anything marked private.)
 
 ## 7. Content rules
@@ -364,7 +370,7 @@ These apply to every file in the repository, not only to pages. The repository m
 
 - **Brief first.** After the interview, write `docs/brief.md`: my answers, every default you applied, the tag for each entry, each project's summary, description and links, and the open `TODO(content)` list. Wait for my approval.
 - **The top of the page before the rest.** Build the header with its jump links, the hero and the current role, with real content and their reactions, run it and show me: screenshots at 360px and 1280px in light and dark if you can take them, otherwise the local URL. Then wait. This is the cheapest moment to change direction.
-- **Then milestones,** with a commit after each: the Projects section, the Experience section, About with Stack and Contact, the résumé page and JSON, SEO and sharing, tests and CI, README and decision records.
+- **Then milestones,** with a commit after each: the Projects section, the Experience section, About with Stack and Contact, the Résumé section and JSON, SEO and sharing, tests and CI, README and decision records.
 - **Look at your own work.** Open each page in a browser at phone and desktop widths, in both themes, before you call it done. For a reaction, stop the clock and read the frames: the hit is clear, nothing stays on top of text, and each effect leaves by shrinking.
 - **Ask when the choice is mine:** content, taste, money, or anything public. Otherwise take the simpler option and note it in the brief.
 - **Nothing public without asking.** Don't push, deploy, create accounts or buy anything until I say so. Before the first push, list every file that would become public, including this file, the brief and everything else in `docs/`, and wait for my go-ahead. They are working files and may hold things I don't want published.
@@ -378,8 +384,8 @@ These apply to every file in the repository, not only to pages. The repository m
 - Every page is complete with JavaScript turned off, and every link resolves. Controls that need JavaScript, such as the theme button, are hidden when it is off.
 - Every reaction has been pressed for real, by pointer and by keyboard, and read frame by frame in both themes at phone and desktop widths. Say which of these you did.
 - With `prefers-reduced-motion` set, no effect plays and every state still changes.
-- Each nav link lands its section's heading clear of the header at 360px and 1280px, and the header marks the section in view. The same links work from `/resume` and with JavaScript off.
-- `/resume` prints to one A4 page.
+- Each nav link lands its section's heading clear of the header at 360px and 1280px, and the header marks the section in view. The same links work with JavaScript off.
+- Printing the page gives the résumé sheet alone, on one A4 page.
 - No `TODO(content)` appears on a published page. Anything still open is listed in your report.
 - Lighthouse on mobile scores 95 or more in all four categories, or you tell me you couldn't measure it.
 - You give me a hand-over note: what you built, the decisions you made and where they are recorded, what still needs my input, how I add a role, a project or a case study, and how to deploy.
