@@ -22,6 +22,21 @@ const nextConfig: NextConfig = {
     BUILD_SHA: commitSha(),
     BUILD_DATE: new Date().toISOString(),
   },
+  /**
+   * The site is one page now. The addresses it used to have, and the ones a
+   * reader might guess, lead to the matching section. They are temporary
+   * redirects because the case studies are meant to come back at /work.
+   */
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/#projects", permanent: false },
+      { source: "/experience", destination: "/#experience", permanent: false },
+      { source: "/about", destination: "/#about", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
+      { source: "/work", destination: "/#projects", permanent: false },
+      { source: "/work/:slug", destination: "/#projects", permanent: false },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -32,7 +47,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-/** MDX is imported by the case-study route, not used for file-based pages. */
+/** MDX is for the case-study bodies, which are archived for now (src/content/work.ts). */
 const withMDX = createMDX({});
 
 export default withMDX(nextConfig);

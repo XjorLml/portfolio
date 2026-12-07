@@ -1,143 +1,100 @@
 import type { Metadata } from "next";
 import { PrintButton } from "@/components/print-button";
 import { education, getProjects, getRoles, profile, skills } from "@/content";
-import { formatMonth, formatPeriod } from "@/lib/site";
+import { formatPeriod, formatYears } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Résumé",
   description: `${profile.name}, ${profile.title}. A one-page résumé you can print or save as PDF.`,
 };
 
-/** "https://github.com/XjorLml" → "github.com/XjorLml" */
+/** "https://github.com/someone" → "github.com/someone" */
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-10 print:mt-5" aria-label={title}>
-      <h2 className="border-b border-rule pb-1 font-mono text-meta font-medium tracking-wide text-muted uppercase">
-        {title}
-      </h2>
-      <div className="mt-4 space-y-6 print:mt-2.5 print:space-y-3.5">{children}</div>
-    </section>
-  );
-}
-
-function Heading({ title, period }: { title: React.ReactNode; period: string }) {
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-      <h3 className="font-semibold">{title}</h3>
-      <p className="font-mono text-meta text-muted">{period}</p>
-    </div>
-  );
-}
-
+/**
+ * One plain sheet, rendered from the same data as the rest of the site and
+ * sized to print on one A4 page. Roles use their condensed résumé bullets,
+ * and projects their one-paragraph version.
+ */
 export default function ResumePage() {
   return (
-    <article className="pt-section print:pt-0 print:leading-[1.4]">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
+    <div className="wrap">
+      <div className="resume-bar">
+        <p>One page, rendered from the same data as the rest of the site.</p>
         <PrintButton />
-        <a href="/resume.json" className="font-mono text-meta text-accent underline">
-          resume.json
-        </a>
       </div>
 
-      <header>
-        <h1 className="text-hero font-semibold print:text-[18pt]">{profile.name}</h1>
-        <p className="mt-1 text-lead">{profile.title}</p>
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-meta text-muted">
-          <li>{profile.location}</li>
-          <li>
-            <a href={`mailto:${profile.email}`} className="text-ink">
-              {profile.email}
-            </a>
-          </li>
-          <li>
-            <a href={profile.links.github} className="text-ink">
-              {bare(profile.links.github)}
-            </a>
-          </li>
-          <li>
-            <a href={profile.links.linkedin} className="text-ink">
-              {bare(profile.links.linkedin)}
-            </a>
-          </li>
-        </ul>
-        <p className="mt-4 max-w-[64ch]">
-          {profile.headline} {profile.subline}
+      <article className="sheet">
+        <h1>{profile.name}</h1>
+        <p className="r-title">{profile.title}</p>
+        <p className="r-contact">
+          <span>{profile.location}</span>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.links.github}>{bare(profile.links.github)}</a>
+          <a href={profile.links.linkedin}>{bare(profile.links.linkedin)}</a>
         </p>
-      </header>
+        <p className="r-summary">{profile.subline}</p>
 
-      <Section title="Experience">
-        {getRoles().map((role) => (
-          <div key={`${role.company}-${role.start}`}>
-            <Heading
-              title={
-                <>
+        <h2>Experience</h2>
+        {getRoles().map((role) => {
+          const bullets = role.resume.length > 0 ? role.resume : role.entries.map((entry) => entry.text);
+          return (
+            <div key={`${role.company}-${role.start}`} className="r-item">
+              <div className="r-head">
+                <h3>
                   {role.title} · {role.company}
-                </>
-              }
-              period={formatPeriod(role.start, role.end)}
-            />
-            <p className="text-muted">
-              {role.about} {role.place}. {role.stack.join(", ")}.
-            </p>
-            <p className="mt-1">{role.summary}</p>
-            <ul className="mt-2 list-disc space-y-0.5 pl-5 marker:text-muted">
-              {role.entries.map((entry) => (
-                <li key={entry.text}>{entry.text}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </Section>
+                </h3>
+                <span>{formatPeriod(role.start, role.end, "present")}</span>
+              </div>
+              <p className="r-sub">
+                {role.place} · {role.stack.join(", ")}
+              </p>
+              <ul className="bul">
+                {bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
 
-      <Section title="Projects">
+        <h2>Projects</h2>
         {getProjects().map((project) => (
-          <div key={project.name} className="break-inside-avoid">
-            <Heading
-              title={
-                <>
-                  {project.name} <span className="font-normal text-muted">· {project.kind}</span>
-                </>
-              }
-              period={formatPeriod(project.start, project.end)}
-            />
-            <p className="text-muted">{project.stack.join(", ")}</p>
-            <p className="mt-1">{project.summary}</p>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5 marker:text-muted">
-              {project.entries.map((entry) => (
-                <li key={entry.text}>{entry.text}</li>
-              ))}
-            </ul>
+          <div key={project.name} className="r-item">
+            <div className="r-head">
+              <h3>
+                {project.name} · {project.kind}
+              </h3>
+              <span>{formatPeriod(project.start, project.end)}</span>
+            </div>
+            <p>{project.resume}</p>
           </div>
         ))}
-      </Section>
 
-      <Section title="Skills">
-        <dl className="space-y-1">
+        <h2>Skills</h2>
+        <dl className="r-skills">
           {skills.map((row) => (
-            <div key={row.layer} className="grid grid-cols-[6.5rem_1fr] gap-x-3">
-              <dt className="font-mono text-meta text-muted">{row.layer}</dt>
+            <div key={row.layer} className="contents">
+              <dt>{row.layer}</dt>
               <dd>{row.items.join(", ")}</dd>
             </div>
           ))}
         </dl>
-      </Section>
 
-      <Section title="Education">
+        <h2>Education</h2>
         {education.map((item) => (
-          <div key={item.school} className="break-inside-avoid">
-            <Heading
-              title={item.qualification}
-              period={`${formatMonth(item.start)} – ${formatMonth(item.end)}`}
-            />
-            <p className="text-muted">
+          <div key={item.school} className="r-item">
+            <div className="r-head">
+              <h3>{item.qualification}</h3>
+              <span>{formatYears(item.start, item.end)}</span>
+            </div>
+            <p className="r-sub">
               {item.school}
               {item.honours && <> · {item.honours}</>}
             </p>
           </div>
         ))}
-      </Section>
-    </article>
+      </article>
+    </div>
   );
 }

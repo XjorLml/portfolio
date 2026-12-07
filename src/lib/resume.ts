@@ -1,4 +1,4 @@
-import { education, getProjects, getRoles, profile, skills } from "@/content";
+import { education, getLiveLinks, getProjects, getRoles, profile, skills } from "@/content";
 import { getSiteUrl } from "@/lib/site";
 
 /**
@@ -35,12 +35,13 @@ export function buildResume() {
     })),
     projects: getProjects().map((project) => ({
       name: project.name,
-      description: project.summary,
+      description: `${project.summary} ${project.description}`,
       startDate: project.start,
       endDate: project.end,
       keywords: project.stack,
-      highlights: project.entries.map((entry) => entry.text),
+      highlights: project.built,
       type: project.kind,
+      ...(getLiveLinks(project)[0] ? { url: getLiveLinks(project)[0].url } : {}),
     })),
     education: education.map((item) => ({
       institution: item.school,

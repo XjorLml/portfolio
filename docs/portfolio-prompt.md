@@ -175,7 +175,7 @@ Optional pages, decided in the interview: `/notes` (short MDX posts) and `/uses`
 - Projects comes before Experience, because projects are the focus.
 - The nav links are real links to `/#projects`, `/#experience` and `/#about`, so they work with JavaScript off and from the résumé page. Résumé is the one nav link that opens another page. My name leads to the top, and so does "Back to top" in the footer.
 - The header stays in view while the page scrolls. On a phone only the row of links stays, and the row with my name scrolls away.
-- The header marks the link for the section in view (`aria-current="location"`), drawn the same way as the current page. This is a state, not an effect.
+- The header marks the link for the section in view (`aria-current="location"`), drawn the same way as the current page. This is a state, not an effect. A pressed link is marked at once, before the scroll finishes. At the end of the page the last link is marked, because on a tall window the last section never reaches the header.
 - A jump lands the section's heading clear of the header. It scrolls smoothly, and at once under `prefers-reduced-motion`.
 - If `/projects`, `/experience` or `/about` has ever been published, redirect each to its section.
 

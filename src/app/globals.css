@@ -1,69 +1,116 @@
-@import "tailwindcss";
+/* Tailwind reads class names from src/ only, not from the docs or the vendored scripts. */
+@import "tailwindcss" source("..");
 
 /*
- * Design tokens. Every colour pair meets WCAG AA for normal text in both themes
- * (ratios in docs/brief.md). Themes follow the system unless the toggle has saved
- * a choice in data-theme on <html>.
+ * The look is anime-inspired, after Sakuga VFX (docs/brief.md, section 8).
+ * docs/design-reference.html is the drawn reference; its Tokens screen lists
+ * these values.
+ *
+ * 1. Tokens          the values everything else uses
+ * 2. Base            the page, links, focus
+ * 3. Parts           buttons, pills, stamps, tags, cards
+ * 4. Header, footer
+ * 5. The one page    hero, projects, experience, about, stack, contact
+ * 6. Résumé          the plain sheet
+ * 7. Archived        case-study parts, kept for when they return
+ * 8. Wider layouts
+ * 9. No script, print
  */
+
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
 :root {
-  color-scheme: light dark;
-
-  --paper: light-dark(#faf9f6, #131312);
-  --ink: light-dark(#1b1b19, #edebe6);
-  --muted: light-dark(#5f5e59, #a3a19a);
-  --rule: light-dark(#e3e1db, #2b2b28);
-  --accent: light-dark(#b03a13, #ff8b5e);
-  --on-accent: light-dark(#ffffff, #131312);
-
-  --tag-added: light-dark(#2f6b3a, #7cc98a);
-  --tag-changed: light-dark(#2b5c8a, #8db8e8);
-  --tag-fixed: light-dark(#7f5400, #e0b25c);
-  --tag-security: light-dark(#7a3b78, #d49ad2);
-}
-
-:root[data-theme="light"] {
+  /* Light on every visit, whatever the system setting. data-theme="dark" is
+     only ever the reader's own switch (see components/theme-toggle.tsx). */
   color-scheme: light;
+
+  /* Colour: light-dark(light, dark). The light values are Sakuga's own,
+     except --muted and --ink-2, which are darker so small text reaches 4.5:1,
+     and the focus ring, which is violet because pink is under 3:1 on white. */
+  --paper: light-dark(#ffffff, #14122b); /* page background */
+  --card: light-dark(#ffffff, #1b1938); /* cards and controls */
+  --chip: light-dark(#f4f3fc, #252250); /* chips, code, the scope line */
+  --line: light-dark(#dcdaf0, #37336b); /* thin lines */
+  --ink: light-dark(#1d1a4a, #f1f0ff); /* text and thick outlines */
+  --ink-2: light-dark(#4a4680, #cdcaf0); /* secondary text */
+  --muted: light-dark(#6a6599, #a5a0d6); /* meta text and labels */
+  --violet: light-dark(#5a4fd8, #aaa5ff); /* focus ring, TODO boxes */
+  --soft: light-dark(#b8b3ff, #4f48c4); /* hard shadows, highlights */
+  --pri: light-dark(#8f8df7, #8f8df7); /* the main button */
+  --accent: light-dark(#ff5fa8, #ff74b4); /* wedges, the arrow. Never text. */
+  --on-pri: light-dark(#1d1a4a, #1d1a4a); /* label on --pri */
+  --on-accent: light-dark(#1d1a4a, #1d1a4a); /* label on --accent */
+
+  /* Type: an extra-bold italic for display, a plain sans for reading. */
+  --font-display: var(--font-nunito), "Avenir Next", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-display: 2.25rem; /* the headline; larger when wide */
+  --text-page: 2.125rem; /* section and page titles; larger when wide */
+  --text-title: 1.375rem; /* card and block titles */
+  --text-lead: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Shape: two outline weights and one hard shadow. No blur anywhere. */
+  --bw: 3px; /* thick ink outline: controls, the big cards */
+  --hair: 1.5px; /* thin line: every other card and list */
+  --r-control: 15px;
+  --r-card: 18px;
+  --shadow: 6px 7px 0 var(--soft);
+  --shadow-sm: 4px 5px 0 var(--soft);
+
+  /* Layout */
+  --wrap: 66rem;
+  --measure: 42rem; /* a reading column */
+  --pad: 1.25rem;
+
+  /* Sakuga's own variables, pointed at the tokens above. */
+  --sk-card: var(--card);
+  --sk-ink: var(--ink);
+  --sk-dim: var(--muted);
+  --sk-soft: var(--soft);
+  --sk-pri: var(--pri);
+  --sk-pri-ink: var(--on-pri);
+  --sk-acc: var(--accent);
+  --sk-track: var(--line);
+  --sk-r: var(--r-control);
+  --sk-bw: var(--bw);
+  --sk-sh: var(--shadow);
+  --sk-btn-sh: var(--shadow);
+  --sk-alt-sh: var(--shadow);
+  --sk-btn-line: var(--ink);
+  --sk-alt-line: var(--ink);
+  --sk-tick: var(--ink);
+  --sk-fill: var(--accent);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 }
 
+/* The colours as Tailwind utilities (bg-paper, text-muted, border-line …). */
 @theme inline {
   --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-chip: var(--chip);
+  --color-line: var(--line);
   --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
-  --color-rule: var(--rule);
+  --color-violet: var(--violet);
+  --color-soft: var(--soft);
+  --color-pri: var(--pri);
   --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --color-tag-added: var(--tag-added);
-  --color-tag-changed: var(--tag-changed);
-  --color-tag-fixed: var(--tag-fixed);
-  --color-tag-security: var(--tag-security);
 
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
 }
 
-@theme {
-  /* Type scale */
-  --text-meta: 0.8125rem;
-  --text-meta--line-height: 1.5;
-  --text-body: 1rem;
-  --text-body--line-height: 1.65;
-  --text-lead: 1.125rem;
-  --text-lead--line-height: 1.6;
-  --text-hero: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
-  --text-hero--line-height: 1.2;
-
-  /* Layout */
-  --container-measure: 42rem;
-
-  /* Spacing between page sections */
-  --spacing-section: 4rem;
-  --spacing-block: 1.5rem;
-}
-
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
 @layer base {
   html {
     background-color: var(--paper);
@@ -71,39 +118,1298 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* A press on a nav link scrolls to its section. <html> carries
+     data-scroll-behavior="smooth" so the router can switch this off while it
+     changes page. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    font-family: var(--font-sans);
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    background-color: var(--paper);
+    color: var(--ink);
+    font: 500 var(--text-body) / 1.55 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Its own layer, so printed decoration (z-index -1) sits on the paper, not
+     under it. The clip is here and not on <body>, where it would pass to the
+     window and stop clipping: an effect's back layer reaches past the edge of
+     a phone, and the page must not grow sideways to hold it. */
+  main {
+    flex: 1;
+    isolation: isolate;
+    overflow-x: clip;
   }
 
   a {
+    color: inherit;
+    text-decoration: underline 2px var(--soft);
     text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    text-decoration-color: var(--violet);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--violet);
     outline-offset: 3px;
-    border-radius: 2px;
   }
 
   ::selection {
-    background-color: var(--accent);
-    color: var(--on-accent);
+    background-color: var(--soft);
+    color: var(--ink);
+  }
+
+  code {
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+    background: var(--chip);
+    font: 500 0.8125em/1.4 var(--font-code);
   }
 }
+
+@layer components {
+  .wrap {
+    max-width: calc(var(--wrap) + 2 * var(--pad));
+    margin-inline: auto;
+    padding-inline: var(--pad);
+  }
+
+  .skip-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 30;
+  }
+
+  /* Out of sight until the keyboard reaches it. */
+  .skip-link:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    box-shadow: none;
+  }
+
+  /* ========================================================================
+     3. Parts
+     ======================================================================== */
+
+  /* Button: a real link or button drawn like a Sakuga control. */
+  .sk-btn,
+  sakuga-button:not(:defined) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 1.75rem;
+    border: var(--bw) solid var(--ink);
+    border-radius: var(--r-control);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    font: italic 800 1.1875rem/1.1 var(--font-display);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .sk-btn.primary {
+    background: var(--pri);
+    color: var(--on-pri);
+  }
+
+  /* The impact frame: one inverted frame on the hit. */
+  .sk-btn.inv {
+    background: var(--ink);
+    color: var(--card);
+    box-shadow: none;
+  }
+
+  sakuga-button::part(button) {
+    font-family: var(--font-display);
+  }
+
+  /* Pill: every quieter link. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0 0.9rem;
+    border: var(--hair) solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font: 600 var(--text-small) / 1 var(--font-body);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .pill:hover,
+  .pill[aria-current] {
+    border-color: var(--ink);
+  }
+
+  /* The page, or the section, you are on. */
+  .pill[aria-current] {
+    box-shadow: 3px 3px 0 var(--soft);
+  }
+
+  /* A link that is still missing. Shown in development only, like a TODO box. */
+  .pill.need {
+    border: 2px dashed var(--violet);
+    color: var(--ink-2);
+    cursor: default;
+  }
+
+  .pill.need b {
+    font: 600 0.75rem/1 var(--font-code);
+    color: var(--violet);
+  }
+
+  /* The theme button: a pill with a drawn half-moon and no words. */
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: var(--hair) solid var(--line);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .icon-btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  /* Stamp: a tilted sticker. Only for "Now" and the 404. */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.7rem;
+    border: var(--bw) solid var(--ink);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    rotate: -2deg;
+    font: italic 800 1.125rem/1 var(--font-display);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .stamp.sm {
+    padding: 0.25rem 0.55rem;
+    border-width: 2.4px;
+    box-shadow: 3px 4px 0 var(--soft);
+    font-size: 0.9375rem;
+  }
+
+  /* Tags: told apart by fill, and the word is always there. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    height: 1.5rem;
+    padding: 0 0.55rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font: italic 800 0.78rem/1 var(--font-display);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  /* Named tag-…, because a bare "fixed" is Tailwind's position utility. */
+  .tag-added {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .tag-changed {
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  .tag-fixed {
+    background: var(--soft);
+    color: var(--ink);
+  }
+
+  .tag-security {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* Cards: a thick outline for the current role and each project, a thin
+     line for the rest, dashed for education. */
+  .card {
+    border: var(--hair) solid var(--line);
+    border-radius: var(--r-card);
+    background: var(--card);
+  }
+
+  /* Screentone: the big cards' hard shadow is printed as dots, the way manga
+     is shaded. Buttons keep the solid shadow, so a solid shadow still means
+     "press this". Flat dots in one tone: a pattern, not a fade. */
+  .card.major {
+    position: relative;
+    border: var(--bw) solid var(--ink);
+  }
+
+  .card.major::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--bw));
+    translate: 8px 9px;
+    border-radius: var(--r-card);
+    pointer-events: none;
+    background:
+      radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 0 0 / 5px 5px,
+      radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 2.5px 2.5px / 5px 5px;
+  }
+
+  .card.pre {
+    border: 2px dashed var(--line);
+  }
+
+  .sec {
+    padding-block: 1.5rem;
+  }
+
+  .sec-title {
+    font: italic 800 var(--text-title) / 1.2 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .sec-title + * {
+    margin-top: 0.9rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .chips li {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--ink-2);
+    font: 600 0.8125rem/1.4 var(--font-body);
+  }
+
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* Keeps a hyphenated word such as "Full-Stack" on one line. */
+  .nb {
+    white-space: nowrap;
+  }
+
+  /* Anything still missing. Shown in development only: it never reaches the published site. */
+  .todo {
+    padding: 0.75rem 0.9rem;
+    border: 2px dashed var(--violet);
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .todo b {
+    display: block;
+    margin-bottom: 0.15rem;
+    font: 600 0.75rem/1.6 var(--font-code);
+    color: var(--violet);
+  }
+
+  /* The reaction wrappers hold a real link or button, so they lay out the
+     same before and after the Sakuga script defines them. */
+  rx-link,
+  rx-copy {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* ========================================================================
+     4. Header and footer
+     ======================================================================== */
+
+  /* The header stays in view on the one long page. On a phone only the row
+     of links stays: the name row slides out first, which is the negative top
+     (the name row's 3.9rem, less half a rem of air above the links). */
+  .site-header {
+    position: sticky;
+    top: -3.4rem;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: var(--hair) solid var(--line);
+  }
+
+  .site-header .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding-block: 0.9rem 0.7rem;
+  }
+
+  .brand {
+    margin-right: auto;
+    font: italic 800 1.3125rem/1.1 var(--font-display);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  /* On a phone the four links share one row. */
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    order: 3;
+    gap: 0.25rem;
+  }
+
+  .nav rx-link {
+    flex: 1 1 auto;
+  }
+
+  .nav .pill {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 0.45rem;
+  }
+
+  .site-footer .bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    margin-top: 2rem;
+    padding-block: 1.25rem 2.5rem;
+    border-top: var(--hair) solid var(--line);
+    color: var(--muted);
+    font: 500 0.8125rem/1.7 var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========================================================================
+     5. The one page
+     ======================================================================== */
+
+  /* ---- Hero ---- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    padding-block: 1.75rem 1.5rem;
+  }
+
+  .hero h1 {
+    max-width: 17ch;
+    font: italic 800 var(--text-display) / 1.05 var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* A flat band behind the words, not a fade. On a wrapped line each row gets its own. */
+  .hero mark,
+  .path.is-playing .to span {
+    background: linear-gradient(transparent 56%, var(--soft) 56% 92%, transparent 92%);
+    color: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .hero mark {
+    margin-inline: -0.06em;
+    padding-inline: 0.06em;
+  }
+
+  .lede {
+    max-width: 34rem;
+    margin-top: 1.1rem;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .where {
+    margin-top: 0.8rem;
+    font: 600 var(--text-small) / 1.4 var(--font-body);
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  /* ---- A role or a project: dates, title, where, stack, then its entries ---- */
+  .release {
+    padding: 1.15rem 1.15rem 0.9rem;
+  }
+
+  .release-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+  }
+
+  .dates {
+    font: 600 var(--text-small) / 1.3 var(--font-body);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kind {
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--ink-2);
+    font: 600 0.8125rem/1.4 var(--font-body);
+  }
+
+  .release-title {
+    font: italic 800 var(--text-title) / 1.2 var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .release-top + .release-title {
+    margin-top: 0.8rem;
+  }
+
+  .org {
+    margin-top: 0.2rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .release .chips {
+    margin-top: 0.7rem;
+  }
+
+  .scope {
+    margin-top: 0.9rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    background: var(--chip);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  .entries {
+    margin-top: 1rem;
+  }
+
+  .entries li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0.35rem 0.7rem;
+    padding-block: 0.65rem;
+    border-top: var(--hair) solid var(--line);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .release > .acts {
+    padding-top: 0.8rem;
+    border-top: var(--hair) solid var(--line);
+  }
+
+  .card.pre.release {
+    padding-bottom: 1.15rem;
+  }
+
+  /* ---- The sections of the one page ---- */
+  .band {
+    padding-top: 3.5rem;
+  }
+
+  /* A jump lands clear of the header. */
+  .band,
+  #contact {
+    scroll-margin-top: 3.75rem;
+  }
+
+  /* Title cards: each section opens like an anime episode title, paper words
+     on a slanted ink band with the hard shadow. */
+  .band-title {
+    position: relative;
+    z-index: 0;
+    width: fit-content;
+    margin-left: 0.22em;
+    padding: 0.08em 0.55em 0.16em 0.42em;
+    color: var(--paper);
+    font: italic 800 var(--text-page) / 1.1 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .band-title::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 6px;
+    background: var(--ink);
+    box-shadow: var(--shadow);
+    transform: skewX(-12deg);
+  }
+
+  .band-intro {
+    max-width: 36rem;
+    margin-top: 0.7rem;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .band > .projects,
+  .band > .log {
+    padding-top: 1.6rem;
+  }
+
+  .band > .log-filter {
+    margin-top: 1.5rem;
+  }
+
+  .band > .log-filter + .log {
+    padding-top: 1.25rem;
+  }
+
+  .band > .prose {
+    max-width: var(--measure);
+    margin-top: 1.25rem;
+  }
+
+  .band.duo {
+    padding-top: 2.25rem;
+  }
+
+  /* ---- Projects: one preview per project. Its summary, the description of
+     the app and its links on one side; how it is built and the stack on the
+     other. ---- */
+  .projects {
+    display: grid;
+    gap: 1.9rem;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p-main,
+  .p-side {
+    padding: 1.25rem 1.15rem 1.35rem;
+  }
+
+  .p-side {
+    border-top: var(--hair) solid var(--line);
+  }
+
+  .project-title {
+    margin-top: 0.8rem;
+    font: italic 800 1.75rem/1.15 var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .p-sum {
+    margin-top: 0.4rem;
+    font: 600 var(--text-lead) / 1.4 var(--font-body);
+    text-wrap: pretty;
+  }
+
+  .p-path {
+    margin-top: 1.15rem;
+  }
+
+  .p-desc {
+    max-width: 36rem;
+    margin-top: 0.7rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .p-path + .p-desc {
+    margin-top: 1.15rem;
+  }
+
+  .p-label {
+    margin-top: 1.4rem;
+    font: 600 var(--text-small) / 1.4 var(--font-body);
+    color: var(--muted);
+  }
+
+  .p-side .p-label:first-child {
+    margin-top: 0;
+  }
+
+  .p-label + * {
+    margin-top: 0.55rem;
+  }
+
+  .p-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .p-none {
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .p-points li,
+  .tag-group li {
+    position: relative;
+    padding-left: 1.1em;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .p-points li::before,
+  .tag-group li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  .p-points li + li,
+  .tag-group li + li {
+    margin-top: 0.4rem;
+  }
+
+  /* ---- Path line: what goes wrong, the arrow, what happens instead. The
+     arrow is a button that plays the line as a short cut. ---- */
+  .path {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    text-align: center;
+  }
+
+  .path .from {
+    font: 600 1rem/1.3 var(--font-body);
+    color: var(--muted);
+  }
+
+  .path .to {
+    display: inline-block;
+    font: italic 800 1.5rem/1.15 var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .path.is-playing .from {
+    text-decoration: line-through 3px var(--ink);
+  }
+
+  /* On a project card: stacked and left-aligned, so the word lands in the
+     space right of the arrow. */
+  .path.stack {
+    align-items: flex-start;
+    gap: 0.5rem;
+    text-align: left;
+  }
+
+  .path.stack .to {
+    font-size: 1.3125rem;
+  }
+
+  /* In a page header: left-aligned, and a row when wide. */
+  .path.row {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cut-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: var(--bw) solid var(--ink);
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+
+  .cut-btn svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: var(--accent);
+    stroke: var(--ink);
+    stroke-width: 2.6;
+    stroke-linejoin: round;
+  }
+
+  /* ---- Experience ---- */
+  .log-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.25rem;
+  }
+
+  sakuga-tabs::part(tab) {
+    padding: 10px 9px;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+
+  /* Until the Sakuga script defines the tabs there is nothing to press. */
+  .log-filter:has(sakuga-tabs:not(:defined)) {
+    display: none;
+  }
+
+  .said {
+    min-height: 1.5em;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .rel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.8rem;
+  }
+
+  .rel + .rel {
+    margin-top: 1.9rem;
+  }
+
+  .rel-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+  }
+
+  /* A role's entries, grouped under their tag. */
+  .tag-groups {
+    margin-top: 1rem;
+  }
+
+  .tag-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0.45rem 0.7rem;
+    padding-block: 0.8rem;
+    border-top: var(--hair) solid var(--line);
+  }
+
+  .tag-group:last-child {
+    padding-bottom: 0.25rem;
+  }
+
+  .tag-group h4 {
+    display: flex;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .group {
+    padding-top: 2rem;
+  }
+
+  .group > .sec-title {
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.5rem;
+    border-bottom: var(--hair) solid var(--line);
+  }
+
+  /* The filter shows one tag at a time. The markup never changes: the chosen
+     tag is one attribute on the log, and these rules do the hiding. */
+  .log[data-filter="added"] .tag-group:not([data-tag="added"]),
+  .log[data-filter="changed"] .tag-group:not([data-tag="changed"]),
+  .log[data-filter="fixed"] .tag-group:not([data-tag="fixed"]),
+  .log[data-filter="security"] .tag-group:not([data-tag="security"]),
+  .log[data-filter="added"] .rel:not(:has(.tag-group[data-tag="added"])),
+  .log[data-filter="changed"] .rel:not(:has(.tag-group[data-tag="changed"])),
+  .log[data-filter="fixed"] .rel:not(:has(.tag-group[data-tag="fixed"])),
+  .log[data-filter="security"] .rel:not(:has(.tag-group[data-tag="security"])),
+  .log[data-filter]:not([data-filter="all"]) .group {
+    display: none;
+  }
+
+  /* ---- About ---- */
+  .prose {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .prose p + p,
+  .prose p + .todo,
+  .prose .todo + p {
+    margin-top: 1rem;
+  }
+
+  /* ---- Stack and Contact ---- */
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 1.5rem;
+  }
+
+  /* Key and value lists: the stack, the facts of a case study. */
+  .kv > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.1rem 0.75rem;
+    padding: 0.7rem 1rem;
+  }
+
+  .kv > div + div {
+    border-top: var(--hair) solid var(--line);
+  }
+
+  .kv dt {
+    font: 600 var(--text-small) / 1.4 var(--font-body);
+    color: var(--muted);
+  }
+
+  .kv dd {
+    font-size: 0.9375rem;
+  }
+
+  .contact-card {
+    padding: 1.15rem;
+  }
+
+  .contact-mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.8rem;
+    margin-top: 0.35rem;
+    font: italic 800 1.1875rem/1.3 var(--font-display);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .copy-btn {
+    min-width: 7.75rem;
+    justify-content: center;
+  }
+
+  .contact-card .acts {
+    margin-top: 1.4rem;
+  }
+
+  /* ---- Not found ---- */
+  .lost {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    padding-block: 3.5rem 2rem;
+  }
+
+  .lost > * {
+    margin: 0;
+  }
+
+  /* ========================================================================
+     6. Résumé: one plain sheet, sized in em so print can scale it. It stays
+     light in the dark theme because it shows what prints, and nothing in it
+     reacts.
+     ======================================================================== */
+  .resume-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 794px;
+    margin-inline: auto;
+    padding-block: 1.75rem 1.5rem;
+  }
+
+  .resume-bar p {
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+
+  .sheet {
+    max-width: 794px;
+    margin: 0 auto 3.5rem;
+    padding: 1.5rem 1.25rem;
+    border: var(--bw) solid var(--ink);
+    border-radius: var(--r-card);
+    background: #fff;
+    color: var(--ink);
+    color-scheme: light;
+    box-shadow: var(--shadow);
+    font: 400 0.8125rem/1.45 var(--font-body);
+  }
+
+  .sheet a {
+    text-decoration: none;
+  }
+
+  .sheet h1 {
+    font: italic 800 2.2em/1.1 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .r-title {
+    margin-top: 0.2em;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .r-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.2em;
+    margin-top: 0.35em;
+    font-size: 0.92em;
+    color: var(--ink-2);
+  }
+
+  .r-summary {
+    margin-top: 0.8em;
+  }
+
+  .sheet h2 {
+    margin: 1.3em 0 0.6em;
+    padding-bottom: 0.2em;
+    border-bottom: var(--hair) solid var(--line);
+    font: italic 800 1.12em/1.4 var(--font-display);
+  }
+
+  .r-item + .r-item {
+    margin-top: 0.8em;
+  }
+
+  .r-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1em;
+  }
+
+  .r-head h3 {
+    font-size: 1.05em;
+    font-weight: 700;
+  }
+
+  .r-head span {
+    font-size: 0.92em;
+    font-weight: 500;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .r-sub {
+    font-size: 0.92em;
+    color: var(--muted);
+  }
+
+  .sheet .bul {
+    margin-top: 0.3em;
+    padding-left: 1.1em;
+  }
+
+  .sheet .bul li {
+    position: relative;
+  }
+
+  .sheet .bul li::before {
+    content: "–";
+    position: absolute;
+    left: -1.1em;
+    color: var(--muted);
+  }
+
+  .r-skills {
+    display: grid;
+    grid-template-columns: 6em minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.15em 0.9em;
+  }
+
+  .r-skills dt {
+    font-size: 0.92em;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* ========================================================================
+     7. Archived: the case-study parts. No page uses them while the case
+     studies are drafts (docs/brief.md, section 9). They are kept so the
+     studies can come back in this look.
+     ======================================================================== */
+  .cs {
+    padding-top: 2rem;
+  }
+
+  /* The step diagram: numbered boxes joined by arrows, read as an ordered list. */
+  .flow {
+    padding: 1rem 1.1rem 1.25rem;
+  }
+
+  .flow figcaption {
+    font: 600 var(--text-small) / 1.4 var(--font-body);
+    color: var(--muted);
+  }
+
+  .flow ol {
+    margin-top: 0.9rem;
+    counter-reset: step;
+  }
+
+  .flow li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    counter-increment: step;
+  }
+
+  /* The arrow: one flat shape. */
+  .flow li + li::before {
+    content: "";
+    width: 14px;
+    height: 1.5rem;
+    margin: 9px 0 6px 1.45rem;
+    background: var(--ink);
+    clip-path: polygon(41% 0, 59% 0, 59% 58%, 100% 58%, 50% 100%, 0 58%, 41% 58%);
+  }
+
+  .step {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    max-width: 100%;
+    padding: 0.5rem 0.8rem;
+    border: 2.4px solid var(--ink);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: 3px 4px 0 var(--soft);
+    font: 600 0.9375rem/1.4 var(--font-body);
+  }
+
+  .step::before {
+    content: counter(step);
+    font: italic 800 1.0625rem/1 var(--font-display);
+    color: var(--muted);
+  }
+
+  /* ========================================================================
+     8. Wider layouts
+     ======================================================================== */
+  @media (min-width: 34rem) {
+    .site-header {
+      top: 0;
+    }
+
+    .nav {
+      flex-basis: auto;
+      order: 0;
+      gap: 0.4rem;
+    }
+
+    .nav rx-link {
+      flex: none;
+    }
+
+    .nav .pill {
+      width: auto;
+      padding-inline: 0.9rem;
+    }
+
+    .sheet {
+      padding: 2.5rem 2.75rem;
+    }
+
+    sakuga-tabs::part(tab) {
+      padding: 10px 15px;
+      font-size: 15px;
+    }
+
+    .entries li,
+    .tag-group {
+      grid-template-columns: 5.1rem minmax(0, 1fr);
+    }
+
+    .kv > div {
+      grid-template-columns: 6.25rem minmax(0, 1fr);
+    }
+
+    .path.row {
+      flex-flow: row wrap;
+      align-items: center;
+      gap: 0.6rem 0.9rem;
+    }
+
+    .path.row .cut-btn svg {
+      rotate: -90deg;
+    }
+  }
+
+  @media (min-width: 46rem) {
+    :root {
+      --text-display: 3.375rem;
+      --text-page: 2.5rem;
+    }
+
+    .hero {
+      padding-block: 3rem 2rem;
+    }
+
+    .rel {
+      grid-template-columns: 9.75rem minmax(0, 46rem);
+      align-items: start;
+      column-gap: 1.25rem;
+    }
+
+    .rel-key {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding-top: 1.1rem;
+    }
+
+    .release {
+      padding: 1.35rem 1.5rem 1rem;
+    }
+
+    .card.pre.release {
+      padding-bottom: 1.35rem;
+    }
+
+    .project {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    }
+
+    .p-main,
+    .p-side {
+      padding: 1.6rem 1.75rem 1.75rem;
+    }
+
+    .p-side {
+      border-top: 0;
+      border-left: var(--hair) solid var(--line);
+    }
+
+    .sheet {
+      padding: 3.25rem 3.5rem;
+    }
+  }
+
+  @media (min-width: 58rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .duo {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+
+    /* Speed lines: printed focus lines behind the current-role card, only
+       where the hero sits beside it. Wedges from two repeating cones, so the
+       spacing looks drawn, not ruled. Every line reaches the inner edge (the
+       content box) and the lines in some sectors carry on to the outer edge,
+       so the ends are ragged. They never move, and a paper box under the
+       "Current role" label keeps them off the words. --cx and --cy put the
+       centre of the cones on the card's centre. The field reaches 2.25rem
+       into the gap on the left, so it stays clear of the headline. */
+    .hero .card.major::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: -2.75rem -3rem -3rem -2.25rem;
+      padding: 1.5rem;
+      border-radius: 2.25rem;
+      pointer-events: none;
+      --cx: calc(2.25rem + (100% - 5.25rem) / 2);
+      --cy: calc(2.75rem + (100% - 5.75rem) / 2);
+      background:
+        repeating-conic-gradient(from 2deg at var(--cx) var(--cy), var(--soft) 0 0.4deg, transparent 0.4deg 6deg),
+        repeating-conic-gradient(from 0deg at var(--cx) var(--cy), var(--soft) 0 0.65deg, transparent 0.65deg 9.5deg);
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        repeating-conic-gradient(from 4deg at var(--cx) var(--cy), #000 0 8deg, transparent 8deg 19deg) border-box;
+    }
+
+    .hero .sec-title {
+      width: fit-content;
+      margin-left: -0.5rem;
+      padding-inline: 0.5rem;
+      background: var(--paper);
+    }
+  }
+}
+
+/* ==========================================================================
+   9. No script, and print
+   ========================================================================== */
 
 /* Controls that need JavaScript hide when scripting is off. */
 @media (scripting: none) {
-  [data-theme-toggle],
   [data-requires-js] {
-    display: none;
+    display: none !important;
   }
 }
 
-/* Print: always light, smaller base size, no link styling. Used by /resume. */
+/* Printing prints the résumé sheet only, on one A4 page. */
 @page {
   size: A4;
-  margin: 12mm 14mm;
+  margin: 14mm;
 }
 
 @media print {
@@ -112,22 +1418,36 @@
     color-scheme: light;
   }
 
-  html {
+  html,
+  body {
+    background: #fff;
+  }
+
+  .site-header,
+  .site-footer,
+  .resume-bar,
+  .skip-link,
+  canvas.sakuga-fx {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
     font-size: 9pt;
-    background: #ffffff;
+    line-height: 1.38;
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0s !important;
-    animation-duration: 0s !important;
+  .sheet h2 {
+    margin-top: 1.1em;
   }
 }

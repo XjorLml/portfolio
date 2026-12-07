@@ -1405,27 +1405,38 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     if (location.hash !== '#' + name) history.replaceState(null, '', location.search + '#' + name);
     const behavior = stay && !instant ? 'auto' : 'instant';                      // 'auto' follows the CSS, so it is smooth unless motion is reduced
     if (sec) sec.scrollIntoView({ block: 'start', behavior }); else window.scrollTo({ top: 0, behavior });
-    queueSpy();
+    held = null; clearTimeout(holdTimer);
+    if (sec && spied.some((a) => a.dataset.go === target)) hold(target); else queueSpy();
   }
 
   // The header marks the section you are in: the last one whose top has passed
-  // under the header. This is a state, not an animation.
+  // under the header. This is a state, not an animation. Two cases need more:
+  // - The last section is short, so on a tall window the page runs out before
+  //   its top reaches the header. At the end of the page the last link is marked.
+  // - A pressed link is marked at once and held until the scroll settles, so
+  //   the links in between don't light up on the way.
   const header = document.querySelector('.site-header');
   const spied = $$('.nav [data-go]').filter((a) => SECTIONS.includes(a.dataset.go));
-  let spyQueued = false;
+  let spyQueued = false, held = null, holdTimer = 0;
   function spy() {
     spyQueued = false;
-    const line = header.getBoundingClientRect().bottom + 64;
-    const here = site.dataset.active === 'home'
-      ? [...SECTIONS].reverse().find((id) => { const sec = document.getElementById(id); return sec && sec.getBoundingClientRect().top <= line; })
-      : null;
+    let here = null;
+    if (site.dataset.active === 'home') {
+      const line = header.getBoundingClientRect().bottom + 64;
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const passed = spied.map((a) => a.dataset.go).filter((id) => document.getElementById(id).getBoundingClientRect().top <= line);
+      here = held || (atEnd ? spied[spied.length - 1].dataset.go : passed[passed.length - 1]) || null;
+    }
     spied.forEach((a) => {
       if (a.dataset.go === here) a.setAttribute('aria-current', 'location');
       else if (a.getAttribute('aria-current') === 'location') a.removeAttribute('aria-current');
     });
   }
   const queueSpy = () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } };
+  const release = () => { if (held) { held = null; clearTimeout(holdTimer); queueSpy(); } };
+  function hold(id) { held = id; clearTimeout(holdTimer); holdTimer = setTimeout(release, 1500); spy(); }   // the timer covers browsers without scrollend
   window.addEventListener('scroll', queueSpy, { passive: true });
+  window.addEventListener('scrollend', release);
   window.addEventListener('resize', queueSpy);
 
   // The site header sticks below this file's reference bar, so it needs the bar's height.

@@ -18,10 +18,10 @@ const Text = z.string().trim().min(1);
 export const Entry = z.object({
   tag: Tag,
   text: Text,
-  /** Shorter wording for the home page. Falls back to text. */
+  /** Shorter wording for the Current role card. Falls back to text. */
   short: Text.optional(),
-  /** Shown in the home page's Current role block. */
-  featured: z.boolean().default(false),
+  /** Position in the Current role card. Omit to leave the entry off it. */
+  featured: z.number().int().positive().optional(),
   status: Status.default("published"),
 });
 export type Entry = z.infer<typeof Entry>;
@@ -38,16 +38,24 @@ export const Role = z.object({
   stack: z.array(Text).min(1),
   summary: Text,
   entries: z.array(Entry).min(1),
+  /** Shorter bullets for the one-page résumé. When empty, the résumé lists the entries. */
+  resume: z.array(Text).default([]),
   status: Status,
   visibility: Visibility,
 });
 export type Role = z.infer<typeof Role>;
 
+/** The sound-effect words the reactions can letter. Decoration only: never read out, never meaning. */
+export const SfxWord = z.enum(["don", "kachi", "zuza", "shu", "pon"]);
+export type SfxWord = z.infer<typeof SfxWord>;
+
 export const PathLine = z.object({
   /** What goes wrong. */
   from: Text,
-  /** What happens instead. */
+  /** What happens instead. It has to be literally true. */
   to: Text,
+  /** The word that lands when the line is played. */
+  word: SfxWord.default("pon"),
 });
 export type PathLine = z.infer<typeof PathLine>;
 
@@ -63,12 +71,20 @@ export const CaseStudy = z.object({
   stack: z.array(Text).min(1),
   /** Credit or confidentiality notes, e.g. "Co-developed." */
   notes: z.array(Text).default([]),
-  /** Position in the home page's Selected work. Omit to leave it off the home page. */
+  /** Position in a short list of selected work. Unused while the case studies are archived. */
   homeOrder: z.number().int().positive().optional(),
   status: Status,
   visibility: Visibility,
 });
 export type CaseStudy = z.infer<typeof CaseStudy>;
+
+export const ProjectLink = z.object({
+  /** "Repository", "Live demo", "Download". */
+  label: Text,
+  /** Leave out until there is one. A link without a URL is never published. */
+  url: z.url().optional(),
+});
+export type ProjectLink = z.infer<typeof ProjectLink>;
 
 export const Project = z.object({
   name: Text,
@@ -77,10 +93,20 @@ export const Project = z.object({
   /** Same as start for a one-month project. */
   end: Month,
   stack: z.array(Text).min(1),
+  /** One line: what it is. */
   summary: Text,
+  /** Two or three sentences: what the app does. */
+  description: Text,
+  pathLine: PathLine.optional(),
+  links: z.array(ProjectLink).default([]),
+  /** Shown in place of links when there can be none, e.g. client work. */
+  linksNote: Text.optional(),
+  /** "How it's built" points. */
+  built: z.array(Text).min(1),
+  /** One short paragraph for the one-page résumé. */
+  resume: Text,
   /** Slug of a case study about this project. */
   caseStudy: z.string().optional(),
-  entries: z.array(Entry).min(1),
   status: Status,
   visibility: Visibility,
 });
@@ -104,6 +130,8 @@ export const Profile = z.object({
   name: Text,
   title: Text,
   headline: Text,
+  /** The closing words of the headline that get the highlight band. */
+  headlineMark: Text.optional(),
   subline: Text,
   location: Text,
   locationShort: Text,

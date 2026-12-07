@@ -4,6 +4,7 @@ export const profile = Profile.parse({
   name: "Lemnuel Lumaban",
   title: "Full-Stack Software Developer",
   headline: "Full-stack developer who owns the parts that have to work.",
+  headlineMark: "have to work.",
   subline:
     "I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.",
   location: "Manila, Philippines",

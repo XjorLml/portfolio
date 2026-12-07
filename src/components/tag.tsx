@@ -1,17 +1,15 @@
 import type { Tag as TagName } from "@/content";
 
-const colour: Record<TagName, string> = {
-  added: "text-tag-added",
-  changed: "text-tag-changed",
-  fixed: "text-tag-fixed",
-  security: "text-tag-security",
+const word: Record<TagName, string> = {
+  added: "Added",
+  changed: "Changed",
+  fixed: "Fixed",
+  security: "Security",
 };
 
-/** A changelog tag. Always shows its word, so colour is never the only signal. */
+/** A changelog tag. Tags are told apart by fill, and the word always shows, so fill is never the only signal. */
 export function Tag({ name }: { name: TagName }) {
-  return (
-    <span className={`font-mono text-meta font-medium uppercase tracking-wide ${colour[name]}`}>
-      {name}
-    </span>
-  );
+  return <span className={`tag tag-${name}`}>{word[name]}</span>;
 }
+
+export const tagWord = word;

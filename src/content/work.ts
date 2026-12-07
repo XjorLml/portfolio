@@ -4,13 +4,16 @@ const lifesaver = {
   where: "Lifesaver Medicords",
   start: "2025-08",
   notes: ["Details are generalised, and third parties are not named."],
-  status: "published",
+  status: "draft",
   visibility: "sanitized",
 } as const;
 
 /**
  * Case-study metadata. Each body lives in src/content/work/<slug>.mdx.
- * Order here is the order on /work.
+ *
+ * Archived since 5 Dec 2026 (docs/brief.md, section 9): every study is a draft,
+ * so none is built and nothing links to one. To bring one back, set its status
+ * to "published" and restore the /work routes from git history.
  */
 export const caseStudies = CaseStudy.array().parse([
   {
@@ -44,7 +47,7 @@ export const caseStudies = CaseStudy.array().parse([
     stack: ["Next.js", "Supabase"],
     notes: ["Built for a client, who is not named."],
     homeOrder: 3,
-    status: "published",
+    status: "draft",
     visibility: "sanitized",
   },
   {

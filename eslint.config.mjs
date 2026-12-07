@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Sakuga VFX, copied unedited (see public/sakuga-vfx/LICENSE):
+    "public/sakuga-vfx/**",
+    "docs/vendor/**",
   ]),
 ]);
 

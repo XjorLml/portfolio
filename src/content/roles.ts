@@ -11,6 +11,15 @@ export const roles = Role.array().parse([
     stack: ["Next.js", "Go", "MySQL", "Redis", "AWS"],
     summary:
       "I lead technical decisions on my team, define feature requirements and plan our Scrum sprints.",
+    resume: [
+      "Lead technical decisions on my team, define feature requirements and plan our Scrum sprints.",
+      "Co-developed teleconsultation over WebRTC: WebSocket signalling, a TURN relay, dropped-call recovery, and live doctor availability over Redis Pub/Sub and Server-Sent Events.",
+      "Secured subscription billing on a payment provider's card vault. Payments and renewals are idempotent and enforced on the server.",
+      "HIPAA-aligned access control, protection for secrets and patient data, rate limiting and dependency vulnerability management.",
+      "Set a layered architecture standard for the Go backend and moved features onto it.",
+      "Own the release process: zero-downtime deploys to AWS EC2, one-command rollback, and CI on GitHub Actions.",
+      "Tests across the stack with Go's testing package, Vitest and Playwright, and the technical documentation.",
+    ],
     status: "published",
     visibility: "sanitized",
     entries: [
@@ -18,7 +27,7 @@ export const roles = Role.array().parse([
         tag: "added",
         text: "Teleconsultation over WebRTC, with WebSocket signalling and a TURN relay. Co-developed.",
         short: "Teleconsultation over WebRTC (co-developed)",
-        featured: true,
+        featured: 1,
       },
       {
         tag: "added",
@@ -47,16 +56,16 @@ export const roles = Role.array().parse([
         tag: "changed",
         text: "Zero-downtime deploys to AWS EC2, with one-command rollback. I own the release process.",
         short: "Zero-downtime deploys, one-command rollback",
-        featured: true,
+        featured: 3,
       },
       { tag: "changed", text: "A smaller frontend bundle." },
       { tag: "changed", text: "Hardened background jobs." },
-      { tag: "fixed", text: "Production timeouts.", short: "Production timeouts", featured: true },
+      { tag: "fixed", text: "Production timeouts.", short: "Production timeouts", featured: 4 },
       {
         tag: "security",
         text: "Subscription billing on a payment provider's card vault. Payments and renewals are idempotent and enforced on the server.",
         short: "Idempotent, server-enforced subscription billing",
-        featured: true,
+        featured: 2,
       },
       {
         tag: "security",
@@ -66,7 +75,7 @@ export const roles = Role.array().parse([
     ],
   },
   {
-    title: "Intern and Part-Time",
+    title: "Intern and Part-Time .NET Developer",
     company: "Sunshine Multi Plus Corporation",
     place: "Quezon City",
     about: "A desktop ERP system.",
@@ -74,6 +83,13 @@ export const roles = Role.array().parse([
     end: "2025-08",
     stack: ["WinForms", "Go", "SQL Server", "Redis"],
     summary: "I worked through the full Scrum cycle, and mentored and onboarded new interns.",
+    resume: [
+      "Built Inventory, Sales and Purchasing modules for a desktop ERP system, and led the Dispatching module.",
+      "Built a Canvass Sheet module for comparing supplier prices. Its cost computation generates purchase orders.",
+      "Added multi-version quotation templates and real-time collaboration over WebSocket to Sales Quotation.",
+      "Redesigned SQL Server views and stored procedures, and added Redis caching on high-frequency operations.",
+      "Mentored and onboarded new interns.",
+    ],
     status: "published",
     visibility: "sanitized",
     entries: [

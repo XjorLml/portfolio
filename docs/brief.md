@@ -6,6 +6,7 @@ Amended 5 Dec 2026: the look changed. See the Look line in section 3, and sectio
 Amended 5 Dec 2026: projects come first and the case studies are archived for now. See section 9.
 Amended 5 Dec 2026: the site opens in the light theme every time. See the themes line in section 1.
 Amended 5 Dec 2026: the site becomes one long page plus a résumé page. See section 10.
+Amended 7 Dec 2026: the site in `src/` now follows the mockup. See section 11.
 
 ## 1. Baseline: what ships first
 
@@ -154,7 +155,7 @@ You asked for an anime-inspired theme, with the Sakuga VFX gallery (https://saku
 2. A tag filter on the Experience page. It is in the mockup, marked optional, and it adds the Sakuga tabs file. Recommended: decide after you've tried it.
 3. Accent and typeface. The mockup's switches show sakura pink, tangerine and mint, and Nunito, Figtree and Plus Jakarta Sans. Default: sakura pink, and Nunito with Inter.
 
-**Where it stands.** The mockup and the prompt are updated. The site in `src/` is still in the earlier look.
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` followed on 7 Dec 2026 (section 11).
 
 ## 9. Projects first · 5 Dec 2026
 
@@ -181,7 +182,7 @@ This replaces the SELECTED WORK block in section 4 and the case-study table in s
 1. The links. For Duewise: a repository, and a download if there is one. For the Inventory PWA: a repository, and a live demo if there is one. For SRRV: whether anything public can be linked. The mockup assumes not, because the client is not named.
 2. Screenshots, if you want one at the top of each preview. The cards are designed to work without them.
 
-**Where it stands.** The mockup is updated. The site in `src/` is not.
+**Where it stands.** The mockup is updated. The site in `src/` followed on 7 Dec 2026 (section 11).
 
 ## 10. One page · 5 Dec 2026
 
@@ -206,4 +207,32 @@ This replaces the page list in section 1 and the sketch in section 4.
 
 1. Whether Contact gets its own nav link. Four links fill a phone's width, so a fifth would wrap to a second row. The mockup leaves it out, because "Email me" is at the top of the page.
 
-**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not.
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` followed on 7 Dec 2026 (section 11).
+
+## 11. The site follows the mockup · 7 Dec 2026
+
+You asked for what the mockup shows to be built into the site. Sections 8, 9 and 10 are now in `src/`.
+
+**What was built**
+
+- `/` is the one page: hero and current role, Projects, Experience, About, then Stack and Contact. `/resume` is the only other page.
+- The look from section 8, in light and dark. The site opens light on every visit, and a switch to dark lasts for that visit.
+- The six additions from the mockup are all on: a path line on each project, dotted shadows on the big cards, speed lines behind the current-role card, the tag filter in Experience, the Copy address button, and the title cards on section headings.
+- The reactions. "Email me" gets the full impact. Every other link, the theme button, the path lines and the copy button get the small ones. All of them are dropped under reduced motion, and the page works with scripting off.
+- The résumé page uses shorter bullets for each role and one paragraph for each project, so it prints on one A4 page.
+- `/projects`, `/experience`, `/about`, `/contact`, `/work` and `/work/…` redirect to their sections. The redirects are temporary, because the case studies are meant to return at `/work`.
+- The `/experience` and `/work` pages are removed. They are in git history. The case-study texts stay in `src/content/work/`, as drafts.
+
+**What is missing shows only in development**
+
+- A project link without an address shows as a dashed "link needed" pill when you run the site locally. The published site leaves it out.
+- About has no text yet. Locally it shows a dashed TODO box. The published site leaves out the section and its nav link until `src/content/about.ts` has text.
+
+**Still yours to decide**
+
+1. The project links (section 9, item 1).
+2. The three path lines on the projects. I wrote them, and each must be literally true of the app: "no signal → the reminder still fires", "a save fails → the change undoes itself", "stock runs low → it's on the list".
+3. The About text.
+4. The items left open in sections 8 and 10: scroll fade-in, accent and typeface, and a Contact link in the nav.
+
+**Not built.** Tests and CI. The repository had neither before this change.

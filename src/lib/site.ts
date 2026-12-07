@@ -21,10 +21,22 @@ export function formatMonth(month: string): string {
   return `${MONTHS[Number(m) - 1]} ${year}`;
 }
 
-/** "Aug 2025 – now", "Dec 2024 – Aug 2025", or "Nov 2026" when start and end match. */
-export function formatPeriod(start: string, end?: string): string {
+/**
+ * "Aug 2025 – now", "Dec 2024 – Aug 2025", "Jun – Jul 2026" within one year,
+ * or "Nov 2026" when start and end match. `open` is the word for a period
+ * with no end.
+ */
+export function formatPeriod(start: string, end?: string, open = "now"): string {
   if (end === start) return formatMonth(start);
-  return `${formatMonth(start)} – ${end ? formatMonth(end) : "now"}`;
+  if (!end) return `${formatMonth(start)} – ${open}`;
+  const sameYear = start.slice(0, 4) === end.slice(0, 4);
+  return `${sameYear ? MONTHS[Number(start.slice(5)) - 1] : formatMonth(start)} – ${formatMonth(end)}`;
+}
+
+/** "2023-04", "2025-06" → "2023 – 2025". For the résumé, where months are noise. */
+export function formatYears(start: string, end: string): string {
+  const [from, to] = [start.slice(0, 4), end.slice(0, 4)];
+  return from === to ? from : `${from} – ${to}`;
 }
 
 /** ISO timestamp → "4 Dec 2026", in Manila time. */

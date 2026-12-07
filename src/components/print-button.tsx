@@ -1,15 +1,14 @@
 "use client";
 
-/** Opens the print dialog, where "Save as PDF" is a destination. Hidden in print and with JS off. */
+/**
+ * "Save as PDF": the Sakuga secondary button as it comes. It opens the print
+ * dialog, where saving as PDF is a destination. Hidden in print and with
+ * scripting off.
+ */
 export function PrintButton() {
   return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      data-requires-js
-      className="rounded-md bg-accent px-4 py-2.5 font-medium text-on-accent transition-opacity duration-150 hover:opacity-90 print:hidden"
-    >
+    <sakuga-button variant="secondary" onClick={() => window.print()} data-requires-js>
       Save as PDF
-    </button>
+    </sakuga-button>
   );
 }

@@ -1,21 +1,31 @@
-import { build, formatDay, getSiteUrl } from "@/lib/site";
+import { build, formatDay } from "@/lib/site";
 
 export function SiteFooter() {
   const deployed = formatDay(build.date);
-  const host = getSiteUrl().replace(/^https?:\/\//, "");
 
   return (
-    <footer className="mt-section border-t border-rule print:hidden">
-      <div className="mx-auto flex max-w-measure flex-wrap justify-between gap-x-6 gap-y-1 px-5 py-6 font-mono text-meta text-muted">
-        <p>
-          {deployed && <>Deployed {deployed} · </>}
-          commit {build.sha}
-        </p>
-        <p>
-          <span aria-hidden="true">$ </span>
-          <span className="sr-only">Get my résumé as JSON: </span>
-          <code>curl {host}/resume.json</code>
-        </p>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="bar">
+          <span>
+            {deployed && <>Deployed {deployed} · </>}
+            <code>{build.sha}</code>
+          </span>
+          <span>
+            <a href="/resume.json">
+              <span className="sr-only">My résumé as JSON: </span>
+              <code>/resume.json</code>
+            </a>
+          </span>
+          <span>
+            Reactions: <a href="https://github.com/finktheartist/sakuga-vfx">Sakuga VFX</a>, MIT
+          </span>
+          <span>
+            <a href="#top">
+              Back to top <span aria-hidden="true">↑</span>
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   );
