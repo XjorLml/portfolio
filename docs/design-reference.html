@@ -30,11 +30,11 @@
     Copy button for the email address, and title cards on section headings.
 
   URL options, useful for screenshots:
-    #home | #tokens | #case (archived)                  the screens
-    #projects | #experience | #about | #stack | #contact | #resume   sections of the one page
+    #home | #tokens | #pdf | #case (archived)           the screens
+    #projects | #experience | #about | #stack | #contact   sections of the one page
     ?theme=light|dark          &accent=sakura|tangerine|mint
     &type=nunito|figtree|jakarta   &fx=on|off   &width=full|phone
-    &carousel=press|auto       how the stack carousel moves
+    &carousel=auto|press       how the stack carousel moves
     &extras=path,tone,lines,filter,copy,titles|none   the six additions (all on)
     &fire=hero|cut|tabs|tap|theme|copy &n=0 &at=0.15   plays one reaction and stops
                                                   the clock that many seconds in
@@ -209,6 +209,7 @@ body.fx-off canvas.sakuga-fx { visibility: hidden; }
   text-decoration: none; cursor: pointer; user-select: none; touch-action: manipulation;
 }
 .sk-btn.primary { background: var(--pri); color: var(--on-pri); }
+.sk-btn .dl-icon { flex: none; width: 1.15rem; height: 1.15rem; margin-right: .5rem; }   /* the down icon, before the word */
 .sk-btn.inv { background: var(--ink); color: var(--card); box-shadow: none; }  /* the impact frame */
 sakuga-button::part(button) { font-family: var(--font-display); }
 
@@ -277,7 +278,7 @@ html:not(.js) .site-header { position: static; }
 .site-header .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding-block: .9rem .7rem; }
 .site .brand { margin-right: auto; font: italic 800 1.3125rem/1.1 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
 .nav { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .25rem; }
-.nav rx-link { flex: 1 1 auto; }                       /* on a phone the four links share one row */
+.nav rx-link { flex: 1 1 auto; }                       /* on a phone the three links share one row */
 .nav .pill { width: 100%; justify-content: center; padding-inline: .45rem; }
 .site-footer .bar {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem;
@@ -320,6 +321,16 @@ html:not(.js) .site-header { position: static; }
 }
 .release > .acts { padding-top: .8rem; border-top: var(--hair) solid var(--line); }
 .card.pre.release { padding-bottom: 1.15rem; }
+/* A school's seal sits left of its card's text, in full colour on a white tile in
+   both themes, so the navy and maroon hold on the dark page. The name is beside it,
+   so the image is decorative. */
+.school { display: flex; align-items: flex-start; gap: .9rem; }
+.school-seal {
+  flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem;
+  border: var(--hair) solid var(--line); border-radius: 14px; background: #FFFFFF;
+}
+.school-seal img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
+.school .release-title { margin: 0; }   /* as in the site, where the reset zeroes every heading */
 
 /* Experience: a role's entries, grouped under their tag. */
 .tag-groups { margin-top: 1rem; }
@@ -375,7 +386,7 @@ html:not(.js) .site-header { position: static; }
 .contact-card { padding: 1.15rem; max-width: 34rem; }
 .band.contact { padding-top: 2.5rem; }
 
-/* ---- Stack: a carousel of icons, in the résumé's five groups. The strip is
+/* ---- Stack: a carousel of icons, in seven groups. The strip is
    a plain sideways scroller, so a swipe, the arrow keys and scripting-off all
    work. The arrows move it a screen at a time. Icons are flat ink, like the
    rest of the page; the name is always under the icon. ---- */
@@ -467,16 +478,10 @@ sakuga-tabs:not(:defined) { display: none; }
 .step::before { content: counter(step); font: italic 800 1.0625rem/1 var(--font-display); color: var(--muted); }
 .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 2.5rem; }
 
-/* ---- Résumé: the last section. One plain sheet, sized in em so print can
-   scale it. It stays light in the dark theme because it shows what prints,
-   and nothing in it reacts. The sheet and the line above it share one width,
-   so the button sits over the sheet's right edge. ---- */
-.resume-bar {
-  max-width: 794px; padding-bottom: 1.6rem;
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem;
-}
-.resume-bar .band-intro { flex: 1 1 16rem; }
-#resume { padding-bottom: 1.5rem; }   /* room for the sheet's shadow above the footer */
+/* ---- Résumé PDF: the sheet inside /resume.pdf, shown on its own reference
+   screen. Sized in em so print can scale it. It stays light in the dark theme
+   because it shows what prints, and nothing in it reacts. ---- */
+.page-head + .sheet { margin-top: 1.6rem; margin-bottom: 1.5rem; }   /* room for the shadow */
 .sheet {
   color-scheme: light; background: #fff; color: var(--ink);
   max-width: 794px; padding: 1.5rem 1.25rem;
@@ -623,14 +628,14 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   .site[data-extras~="lines"] .hero .sec-title { width: fit-content; margin-left: -.5rem; padding-inline: .5rem; background: var(--paper); }
 }
 
-/* Printing this file prints the résumé sheet only, on one A4 page. */
+/* Printing this file prints the résumé sheet only, on one A4 page. This is
+   how /resume.pdf is made. */
 @media print {
   @page { size: A4; margin: 14mm; }
   body, .stage, .site { background: #fff !important; }
-  .ref-bar, .ref-note, .site-header, .site-footer, canvas.sakuga-fx, .view:not([data-view="home"]) { display: none !important; }
-  .view[data-view="home"] { display: block !important; }
-  .view[data-view="home"] > .wrap > :not(#resume), #resume > :not(.sheet) { display: none !important; }
-  #resume { padding: 0 !important; }
+  .ref-bar, .ref-note, .site-header, .site-footer, canvas.sakuga-fx, .view:not([data-view="pdf"]) { display: none !important; }
+  .view[data-view="pdf"] { display: block !important; padding: 0 !important; }
+  .view[data-view="pdf"] > .wrap > :not(.sheet) { display: none !important; }
   .stage { padding: 0 !important; }
   .site { width: auto !important; min-height: 0 !important; box-shadow: none !important; }
   .wrap { max-width: none; padding: 0; }
@@ -647,6 +652,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   <nav class="ref-group ref-tabs" aria-label="Screens">
     <a href="#home" data-go="home" aria-pressed="true">Site (one page)</a>
     <a href="#tokens" data-go="tokens" aria-pressed="false">Tokens</a>
+    <a href="#pdf" data-go="pdf" aria-pressed="false">Résumé PDF</a>
     <a href="#case" data-go="case" aria-pressed="false">Archived: case study</a>
   </nav>
   <div class="ref-settings">
@@ -688,8 +694,8 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     </div>
     <div class="ref-group" role="group" aria-label="Stack carousel">
       <span class="ref-label">Carousel</span>
-      <button type="button" data-set="carousel" data-value="press" aria-pressed="true">Pressed</button>
-      <button type="button" data-set="carousel" data-value="auto" aria-pressed="false">Auto</button>
+      <button type="button" data-set="carousel" data-value="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-set="carousel" data-value="press" aria-pressed="false">Pressed</button>
     </div>
   </div>
 </header>
@@ -697,18 +703,25 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
 <details class="ref-note is-active" data-for="home">
   <summary>About this screen: the site, one page</summary>
   <ul>
-    <li>The whole site is one long page: hero, Projects, Experience, About, Stack and Contact, then the Résumé. Every nav link jumps to a section. There is no other page.</li>
-    <li>The résumé is the last section (7 Dec 2026; it was a page of its own). The sheet stays light in the dark theme because it shows what prints, and nothing inside it reacts. It has no phone number and no street address.</li>
-    <li>The Stack is a carousel of icons (7 Dec 2026; it was a table), in the résumé's five groups. It moves when you move it: the arrows, a swipe, or the arrow keys once it has focus. Under Carousel above, Auto makes it drift on its own, with a pause button. Auto breaks the rule that nothing moves until it is pressed, so Pressed is the default.</li>
+    <li>The whole site is one long page: hero, Projects, Experience, About, Stack and Contact. Every nav link jumps to a section. There is no other page.</li>
+    <li>The résumé is a PDF download (7 Dec 2026; it was the last section, with the sheet shown on the page). The hero's second button, a down icon and the word Résumé, fetches <code>/resume.pdf</code>. The nav has no Résumé link. The Résumé PDF screen above shows what it holds. Opened from a file, this mockup may show the PDF instead of saving it; on the site it downloads.</li>
+    <li>The Stack is a carousel of icons (7 Dec 2026; it was a table), in seven groups: Languages, Frontend, Backend, Database, Testing &amp; automation, Deployment and Tools. It drifts on its own and loops, with a pause button (7 Dec 2026). It waits while the pointer is on it or it has focus, and the arrows, a swipe or the arrow keys still move it. Under reduced motion it never drifts. Under Carousel above, Pressed keeps it still until it is moved.</li>
+    <li>Each Education card carries its school's seal (7 Dec 2026), in full colour on a white tile so the navy and maroon hold in the dark theme. Both are public domain, from Wikimedia Commons, and the files are in <code>public/schools/</code>.</li>
     <li>24 of the 34 stack items have an icon, from Simple Icons (CC0). The other ten are lettered: C#, SQL Server, Playwright and AWS were withdrawn from that set at their owners' request, and SQL, GORM, RESTful APIs, WebSocket, Server-Sent Events and Agile/Scrum are not brands.</li>
-    <li>"Save as PDF" is a real Sakuga button. It opens the print dialog. Printing this file, from any screen, prints only the sheet, on one A4 page.</li>
     <li>The header stays in view as you scroll and marks the section you are in. On a phone only the row of links stays.</li>
-    <li>Press things. "Email me" gets the full impact. Every other link, and the theme button, gets a small squash and three wedges. Nothing moves until you press it. Switch Reactions off above to see the page without them.</li>
+    <li>Press things. "Email me" gets the full impact. Every other link, and the theme button, gets a small squash and three wedges. Apart from the Stack, nothing moves until you press it. Switch Reactions off above to see the page without them.</li>
     <li>A dashed pill marks a project link I don't have. Send a URL for each, or say which don't exist. SRRV shows none because the client is not named.</li>
     <li>Six additions, each with a switch under Additions above: a path line on each project card, screentone shadows on the big cards, speed lines behind the current role (wide screens only), the tag filter on Experience, a Copy button beside the email address, and title cards on the section headings.</li>
     <li>The three path lines are drafts written from the project descriptions, and each has to be literally true. Correct any that isn't. The brief still has path lines archived (section 9). It changes if you keep them.</li>
     <li>The site opens in the light theme every time, whatever the system setting. The half-moon button switches to dark.</li>
     <li>The words are the ones already in the site (<code>src/content</code>) and in <code>docs/brief.md</code>. The build stamp shows example values.</li>
+  </ul>
+</details>
+<details class="ref-note" data-for="pdf">
+  <summary>About this screen: Résumé PDF</summary>
+  <ul>
+    <li>Not a page of the site. This is the one sheet inside <code>/resume.pdf</code>, made from the same data as the page. It has no phone number and no street address.</li>
+    <li>Printing this file, from any screen, prints this sheet on one A4 page. That is how <code>public/resume.pdf</code> was made.</li>
   </ul>
 </details>
 <details class="ref-note" data-for="case">
@@ -728,7 +741,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
 
 <!-- ============================ THE SITE ============================ -->
 <div class="stage" data-width="full">
-<div class="site" data-theme="light" data-accent="sakura" data-type="nunito" data-fx="on" data-extras="path tone lines filter copy titles" data-carousel="press" data-active="home">
+<div class="site" data-theme="light" data-accent="sakura" data-type="nunito" data-fx="on" data-extras="path tone lines filter copy titles" data-carousel="auto" data-active="home">
 
   <header class="site-header">
     <div class="wrap"><div class="bar">
@@ -737,15 +750,14 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         <rx-link><a class="pill" href="#projects" data-go="projects">Projects</a></rx-link>
         <rx-link><a class="pill" href="#experience" data-go="experience">Experience</a></rx-link>
         <rx-link><a class="pill" href="#about" data-go="about">About</a></rx-link>
-        <rx-link><a class="pill" href="#resume" data-go="resume">Résumé</a></rx-link>
       </nav>
       <rx-link><button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg></button></rx-link>
     </div></div>
   </header>
 
   <!-- ............................ HOME ............................ -->
-  <!-- One long page: hero, Projects, Experience, About, Stack and Contact,
-       then the Résumé. Every nav link jumps to a section. -->
+  <!-- One long page: hero, Projects, Experience, About, Stack and Contact.
+       Every nav link jumps to a section. The hero's Résumé button downloads the PDF. -->
   <section class="view is-active" data-view="home" id="home" aria-label="The site, one page">
     <div class="wrap">
 
@@ -756,7 +768,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
           <p class="where">Manila, PH · UTC+8</p>
           <p class="actions">
             <rx-link primary><a class="sk-btn primary" href="mailto:lumaban.lemnuel.1@gmail.com">Email me</a></rx-link>
-            <rx-link><a class="sk-btn" href="#resume" data-go="resume">Résumé</a></rx-link>
+            <rx-link><a class="sk-btn" href="../public/resume.pdf" download="Lemnuel-Lumaban-Resume.pdf"><svg class="dl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5M6 8.75l4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Download </span>Résumé</a></rx-link>
           </p>
         </div>
 
@@ -972,17 +984,23 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
 
           <article class="rel">
             <p class="rel-key"><span class="dates">Apr 2023 – Jun 2025</span></p>
-            <div class="card pre release">
-              <h4 class="release-title">BS Information Technology, major in Mobile and Web Applications</h4>
-              <p class="org">National University Manila · Dean's Lister</p>
+            <div class="card pre release school">
+              <span class="school-seal"><img src="../public/schools/national-university.svg" alt="" width="44" height="44"></span>
+              <div>
+                <h4 class="release-title">BS Information Technology, major in Mobile and Web Applications</h4>
+                <p class="org">National University Manila · Dean's Lister</p>
+              </div>
             </div>
           </article>
 
           <article class="rel">
             <p class="rel-key"><span class="dates">Jun 2019 – Oct 2022</span></p>
-            <div class="card pre release">
-              <h4 class="release-title">Diploma in Information and Communications Technology</h4>
-              <p class="org">Polytechnic University of the Philippines · President's Lister and Dean's Lister</p>
+            <div class="card pre release school">
+              <span class="school-seal"><img src="../public/schools/pup.svg" alt="" width="44" height="44"></span>
+              <div>
+                <h4 class="release-title">Diploma in Information and Communications Technology</h4>
+                <p class="org">Polytechnic University of the Philippines · President's Lister and Dean's Lister</p>
+              </div>
             </div>
           </article>
         </section>
@@ -998,8 +1016,8 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         </div>
       </section>
 
-      <!-- The stack is a carousel of icons, grouped as on the résumé. It moves
-           when the reader moves it: the arrows, a swipe or the arrow keys.
+      <!-- The stack is a carousel of icons, in seven groups. It drifts on its
+           own, with a pause button; the arrows, a swipe or the arrow keys move it too.
            Icons: Simple Icons (CC0). An item with no icon there is lettered. -->
       <section class="band stk" id="stack" aria-labelledby="h-stack">
         <div class="stk-head">
@@ -1010,7 +1028,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
             <rx-link><button class="icon-btn" type="button" data-stk="next" aria-label="Show later items"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></rx-link>
           </p>
         </div>
-        <div class="stk-view" tabindex="0" role="group" aria-label="Stack, in five groups. Scrolls sideways.">
+        <div class="stk-view" tabindex="0" role="group" aria-label="Stack, in seven groups. Scrolls sideways.">
           <ul class="stk-track">
             <li class="stk-group">
               <h3 class="stk-label">Languages</h3>
@@ -1056,19 +1074,29 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
               </ul>
             </li>
             <li class="stk-group">
+              <h3 class="stk-label">Testing &amp; automation</h3>
+              <ul class="stk-tiles">
+                <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.545 23.3a.613.613 0 0 1-.895.197L.252 15.936A.61.61 0 0 1 0 15.439V6.325c0-.502.569-.792.975-.497l6.358 4.624c.594.433 1.432.25 1.793-.39L14.393.7a.62.62 0 0 1 .535-.314h8.455a.613.613 0 0 1 .537.916z"/></svg></span><span class="stk-name">Vitest</span></li>
+                <li class="stk-tile"><span class="stk-icon stk-mark" aria-hidden="true">PW</span><span class="stk-name">Playwright</span></li>
+                <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg></span><span class="stk-name">GitHub Actions</span></li>
+              </ul>
+            </li>
+            <li class="stk-group">
+              <h3 class="stk-label">Deployment</h3>
+              <ul class="stk-tiles">
+                <li class="stk-tile"><span class="stk-icon stk-mark" aria-hidden="true">AWS</span><span class="stk-name">AWS (EC2, S3, RDS)</span></li>
+                <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm6 16.59c0 .705-.646 1.29-1.529 1.29-.631 0-1.351-.255-1.801-.81l-6-7.141v6.66c0 .721-.57 1.29-1.274 1.29H7.32c-.721 0-1.29-.6-1.29-1.29V7.41c0-.705.63-1.29 1.5-1.29.646 0 1.38.255 1.83.81l5.97 7.141V7.41c0-.721.6-1.29 1.29-1.29h.075c.72 0 1.29.6 1.29 1.29v9.18H18z"/></svg></span><span class="stk-name">nginx</span></li>
+                <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.43 3.223c-.83 1.386-.906 1.499-1.21 1.81-.633.654-1.417 1.003-2.415 1.074-.187.013-1.265.033-2.702.05-.638.008-.75.011-.766.028-.01.011-.185.274-.39.586l-.37.565.104.005c.056.003.443-.003.858-.011a93.159 93.163 0 011.335-.019c.572 0 .58 0 .667.03.246.084.393.306.355.533a.504.504 0 01-.394.42c-.104.027-.375.034-2.821.075-.426.007-.78.015-.784.02a30.5 30.5 0 00-.747 1.145c.004.004.405 0 .893-.007 3.13-.051 5.844-.092 6.6-.1.727-.008.995-.02 1.19-.054.54-.092.954-.297 1.31-.65.253-.252.475-.572.852-1.23.125-.217.262-.45.307-.52l.138-.223c.033-.054.07-.11.082-.125.033-.038.1-.146.14-.23.034-.07.534-.906.75-1.257.15-.242.232-.312.42-.355.26-.06.58.102.653.332.06.188.033.305-.136.59-1.21 2.035-1.65 2.764-1.887 3.123-.672 1.018-1.684 1.564-2.991 1.613-.105.003-.773.015-1.486.026l-2.052.031-1.591.027a1166.545 1166.596 0 01-3.102.048c-.502.005-.761.013-.78.022a.723.723 0 00-.12.186 2.87 2.87 0 00-.285.793.427.427 0 01-.039.132c-.024.007-.02.787.003.81a.41.41 0 01.04.135c.057.285.197.616.395.932l.092.147 1.316.008c.724.004 2.597.015 4.164.021 1.692.008 2.914.019 3.01.027.318.026.488.052.75.118a3.374 3.374 0 011.652.95c.255.264.38.44.941 1.339.366.584 1.455 2.363 1.494 2.44.142.28.05.571-.223.7a.588.588 0 01-.518.01c-.145-.072-.152-.08-.9-1.29a85.42 85.42 0 00-.512-.822 26.09 26.091 0 01-.344-.565c-.37-.62-.588-.93-.82-1.162a2.367 2.367 0 00-1.164-.627c-.286-.064-.338-.066-2.328-.077a590.763 590.789 0 00-3.215-.014c-.738 0-1.634-.005-1.99-.008-.517-.008-.647-.007-.647.007 0 .008.156.27.348.578l.348.56.332.003c2.407.019 2.53.02 2.619.037.194.04.309.123.386.28a.35.35 0 01.05.212.43.43 0 01-.143.342.568.568 0 01-.251.142c-.075.022-.142.024-1.214.02-.92-.003-1.134 0-1.126.013.04.072.695 1.125.704 1.135.008.007.592.016 1.508.021 1.23.008 1.527.013 1.673.03 1.105.13 1.942.603 2.573 1.457.117.158.248.366.912 1.44l.466.754h.714c.392 0 .714-.003.714-.007s-.257-.42-.57-.924a493.191 493.213 0 01-1.49-2.407 12.643 12.644 0 00-.274-.43 2.395 2.395 0 00-1.434-.97c-.252-.061-.428-.077-.874-.083-.446-.006-.522-.016-.646-.08a.552.552 0 01-.231-.227c-.033-.065-.037-.088-.037-.211 0-.127.003-.145.037-.208a.557.557 0 01.357-.275c.07-.021.13-.024.52-.024.345 0 .48.005.625.024.937.12 1.64.445 2.224 1.027.276.276.397.443.758 1.042.127.209.412.672.636 1.028l1.05 1.686.644 1.04h.905c.722 0 .905-.005.9-.018a23.922 23.923 0 00-.24-.39c-.46-.737-.493-.796-.513-.943-.027-.206.118-.419.345-.5a.548.548 0 01.6.134c.064.063.414.61.936 1.465l.156.255.178-.009a3.32 3.32 0 001.31-.325c.065-.03.125-.056.134-.059a3.149 3.149 0 001.078-.886 541.326 541.35 0 002.393-3.65c2.484-3.806 2.433-3.724 2.554-4.086a2.682 2.682 0 00-.115-2.016c-.048-.103-.838-1.387-2.263-3.683a536.842 536.866 0 00-2.253-3.617 2.936 2.936 0 00-1.1-.915 3.19 3.191 0 00-.902-.316c-.18-.033-.193-.036-.183-.052.004-.008-.106-.01-.292-.01l-.298.005-.265.44c-.588.98-.643 1.068-.726 1.151a.568.568 0 01-.309.169c-.222.04-.496-.093-.59-.287-.03-.057-.033-.084-.033-.204 0-.187-.009-.167.504-1.01a3.41 3.41 0 00.147-.254c0-.007-.29-.012-.71-.012h-.71l-.019.03a441.636 441.636 0 01-1.829 3.028c-.21.347-.468.776-.57.953-.231.396-.326.54-.49.744a4.123 4.123 0 01-.563.56c-.53.411-1.17.66-1.92.747-.361.042-.884.048-1.072.013a.576.576 0 01-.384-.276c-.033-.065-.037-.083-.037-.21 0-.12.004-.147.034-.21a.542.542 0 01.352-.279c.073-.02.16-.027.515-.037.264-.007.485-.02.578-.033a3.15 3.15 0 00.599-.15c.164-.065.396-.19.532-.288a2.87 2.87 0 00.53-.526c.056-.074.325-.509.599-.966.273-.458.8-1.334 1.171-1.947.37-.614.677-1.124.68-1.135.006-.016-.098-.018-.703-.018h-.708l-.622 1.035zm7.036.536c0 .01.005.02.012.022.005.001.101.149.212.327.506.81.692 1.117.72 1.194.036.1.04.231.008.323a.646.646 0 01-.24.262.543.543 0 01-.657-.088c-.08-.075-.165-.201-.46-.685-.11-.182-.214-.346-.229-.366-.016-.024-.022-.046-.016-.066.01-.031.56-.88.601-.925.027-.03.05-.03.05.003zM16.08 5.896c-.004.007 0 .013.005.016.012.004 1.003 1.593 1.574 2.523.48.778.696 1.127.88 1.413.301.469.413.687.526 1.026.115.342.16.653.147 1.005-.007.24-.03.39-.088.624-.102.4-.325.866-.61 1.278-.09.128-.273.322-.304.322-.01 0-.02.005-.02.012 0 .006-.039.025-.086.04a.633.633 0 01-.39-.012.661.661 0 01-.294-.283c-.032-.067-.034-.087-.029-.19.007-.14.036-.202.231-.503.25-.385.352-.596.424-.885.124-.49.063-.976-.184-1.46-.049-.095-.36-.606-.692-1.138a342.675 342.69 0 01-1.16-1.867c-.308-.496-.569-.918-.584-.938-.014-.021-.024-.045-.02-.054.01-.027.59-.907.62-.938.02-.022.03-.026.043-.016.01.008.015.02.01.026zm3.142.909a.59.59 0 01.26.188c.095.117 1.425 2.23 1.911 3.04.28.462.41.75.5 1.103.062.243.086.431.086.689 0 .343-.037.57-.145.897-.126.382-.217.553-.658 1.236-.16.25-.998 1.548-1.858 2.887l-1.862 2.89c-.163.253-.303.47-.31.485-.008.013-.019.023-.027.02a20.635 20.636 0 01-.625-1.006c0-.009.012-.033.025-.052a8337.117 8337.482 0 013.846-5.967c.205-.318.266-.429.343-.62a1.95 1.95 0 00.15-.84c-.014-.316-.077-.54-.254-.894-.13-.266-.255-.476-.562-.95-.125-.193-.269-.42-.319-.504a76.564 76.567 0 00-.486-.789c-.764-1.226-.755-1.21-.757-1.35 0-.118.04-.212.128-.307a.67.67 0 01.32-.184.633.633 0 01.294.027zm-4.54 1.215l.2.325c1.091 1.747 1.137 1.824 1.247 2.043.461.919.465 1.832.014 2.735-.096.19-.135.255-.767 1.236-.848 1.32-.947 1.47-.974 1.5-.022.022-.025.024-.025.003 0-.012-.533-.881-1.184-1.93a193.219 193.227 0 01-1.184-1.918c0-.007.554-.858 1.233-1.892a612.753 612.78 0 001.314-2.007.706.706 0 01.096-.127c.007 0 .02.014.03.033zm2.437 6.843a.675.675 0 01.277.26.469.469 0 01.041.153c.01.133-.024.21-.264.588a820.264 820.3 0 01-1.25 1.954l-.125.194c-.022.04-.026.042-.048.026a29.746 29.747 0 01-.605-.97c-.012-.03 1.237-1.975 1.327-2.068a.55.55 0 01.446-.182.436.436 0 01.201.045z"/></svg></span><span class="stk-name">pm2</span></li>
+              </ul>
+            </li>
+            <li class="stk-group">
               <h3 class="stk-label">Tools</h3>
               <ul class="stk-tiles">
                 <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg></span><span class="stk-name">Git</span></li>
                 <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span class="stk-name">GitHub</span></li>
-                <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg></span><span class="stk-name">GitHub Actions</span></li>
                 <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"/></svg></span><span class="stk-name">Postman</span></li>
                 <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"/></svg></span><span class="stk-name">Trello</span></li>
-                <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.545 23.3a.613.613 0 0 1-.895.197L.252 15.936A.61.61 0 0 1 0 15.439V6.325c0-.502.569-.792.975-.497l6.358 4.624c.594.433 1.432.25 1.793-.39L14.393.7a.62.62 0 0 1 .535-.314h8.455a.613.613 0 0 1 .537.916z"/></svg></span><span class="stk-name">Vitest</span></li>
-                <li class="stk-tile"><span class="stk-icon stk-mark" aria-hidden="true">PW</span><span class="stk-name">Playwright</span></li>
-                <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm6 16.59c0 .705-.646 1.29-1.529 1.29-.631 0-1.351-.255-1.801-.81l-6-7.141v6.66c0 .721-.57 1.29-1.274 1.29H7.32c-.721 0-1.29-.6-1.29-1.29V7.41c0-.705.63-1.29 1.5-1.29.646 0 1.38.255 1.83.81l5.97 7.141V7.41c0-.721.6-1.29 1.29-1.29h.075c.72 0 1.29.6 1.29 1.29v9.18H18z"/></svg></span><span class="stk-name">nginx</span></li>
-                <li class="stk-tile"><span class="stk-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.43 3.223c-.83 1.386-.906 1.499-1.21 1.81-.633.654-1.417 1.003-2.415 1.074-.187.013-1.265.033-2.702.05-.638.008-.75.011-.766.028-.01.011-.185.274-.39.586l-.37.565.104.005c.056.003.443-.003.858-.011a93.159 93.163 0 011.335-.019c.572 0 .58 0 .667.03.246.084.393.306.355.533a.504.504 0 01-.394.42c-.104.027-.375.034-2.821.075-.426.007-.78.015-.784.02a30.5 30.5 0 00-.747 1.145c.004.004.405 0 .893-.007 3.13-.051 5.844-.092 6.6-.1.727-.008.995-.02 1.19-.054.54-.092.954-.297 1.31-.65.253-.252.475-.572.852-1.23.125-.217.262-.45.307-.52l.138-.223c.033-.054.07-.11.082-.125.033-.038.1-.146.14-.23.034-.07.534-.906.75-1.257.15-.242.232-.312.42-.355.26-.06.58.102.653.332.06.188.033.305-.136.59-1.21 2.035-1.65 2.764-1.887 3.123-.672 1.018-1.684 1.564-2.991 1.613-.105.003-.773.015-1.486.026l-2.052.031-1.591.027a1166.545 1166.596 0 01-3.102.048c-.502.005-.761.013-.78.022a.723.723 0 00-.12.186 2.87 2.87 0 00-.285.793.427.427 0 01-.039.132c-.024.007-.02.787.003.81a.41.41 0 01.04.135c.057.285.197.616.395.932l.092.147 1.316.008c.724.004 2.597.015 4.164.021 1.692.008 2.914.019 3.01.027.318.026.488.052.75.118a3.374 3.374 0 011.652.95c.255.264.38.44.941 1.339.366.584 1.455 2.363 1.494 2.44.142.28.05.571-.223.7a.588.588 0 01-.518.01c-.145-.072-.152-.08-.9-1.29a85.42 85.42 0 00-.512-.822 26.09 26.091 0 01-.344-.565c-.37-.62-.588-.93-.82-1.162a2.367 2.367 0 00-1.164-.627c-.286-.064-.338-.066-2.328-.077a590.763 590.789 0 00-3.215-.014c-.738 0-1.634-.005-1.99-.008-.517-.008-.647-.007-.647.007 0 .008.156.27.348.578l.348.56.332.003c2.407.019 2.53.02 2.619.037.194.04.309.123.386.28a.35.35 0 01.05.212.43.43 0 01-.143.342.568.568 0 01-.251.142c-.075.022-.142.024-1.214.02-.92-.003-1.134 0-1.126.013.04.072.695 1.125.704 1.135.008.007.592.016 1.508.021 1.23.008 1.527.013 1.673.03 1.105.13 1.942.603 2.573 1.457.117.158.248.366.912 1.44l.466.754h.714c.392 0 .714-.003.714-.007s-.257-.42-.57-.924a493.191 493.213 0 01-1.49-2.407 12.643 12.644 0 00-.274-.43 2.395 2.395 0 00-1.434-.97c-.252-.061-.428-.077-.874-.083-.446-.006-.522-.016-.646-.08a.552.552 0 01-.231-.227c-.033-.065-.037-.088-.037-.211 0-.127.003-.145.037-.208a.557.557 0 01.357-.275c.07-.021.13-.024.52-.024.345 0 .48.005.625.024.937.12 1.64.445 2.224 1.027.276.276.397.443.758 1.042.127.209.412.672.636 1.028l1.05 1.686.644 1.04h.905c.722 0 .905-.005.9-.018a23.922 23.923 0 00-.24-.39c-.46-.737-.493-.796-.513-.943-.027-.206.118-.419.345-.5a.548.548 0 01.6.134c.064.063.414.61.936 1.465l.156.255.178-.009a3.32 3.32 0 001.31-.325c.065-.03.125-.056.134-.059a3.149 3.149 0 001.078-.886 541.326 541.35 0 002.393-3.65c2.484-3.806 2.433-3.724 2.554-4.086a2.682 2.682 0 00-.115-2.016c-.048-.103-.838-1.387-2.263-3.683a536.842 536.866 0 00-2.253-3.617 2.936 2.936 0 00-1.1-.915 3.19 3.191 0 00-.902-.316c-.18-.033-.193-.036-.183-.052.004-.008-.106-.01-.292-.01l-.298.005-.265.44c-.588.98-.643 1.068-.726 1.151a.568.568 0 01-.309.169c-.222.04-.496-.093-.59-.287-.03-.057-.033-.084-.033-.204 0-.187-.009-.167.504-1.01a3.41 3.41 0 00.147-.254c0-.007-.29-.012-.71-.012h-.71l-.019.03a441.636 441.636 0 01-1.829 3.028c-.21.347-.468.776-.57.953-.231.396-.326.54-.49.744a4.123 4.123 0 01-.563.56c-.53.411-1.17.66-1.92.747-.361.042-.884.048-1.072.013a.576.576 0 01-.384-.276c-.033-.065-.037-.083-.037-.21 0-.12.004-.147.034-.21a.542.542 0 01.352-.279c.073-.02.16-.027.515-.037.264-.007.485-.02.578-.033a3.15 3.15 0 00.599-.15c.164-.065.396-.19.532-.288a2.87 2.87 0 00.53-.526c.056-.074.325-.509.599-.966.273-.458.8-1.334 1.171-1.947.37-.614.677-1.124.68-1.135.006-.016-.098-.018-.703-.018h-.708l-.622 1.035zm7.036.536c0 .01.005.02.012.022.005.001.101.149.212.327.506.81.692 1.117.72 1.194.036.1.04.231.008.323a.646.646 0 01-.24.262.543.543 0 01-.657-.088c-.08-.075-.165-.201-.46-.685-.11-.182-.214-.346-.229-.366-.016-.024-.022-.046-.016-.066.01-.031.56-.88.601-.925.027-.03.05-.03.05.003zM16.08 5.896c-.004.007 0 .013.005.016.012.004 1.003 1.593 1.574 2.523.48.778.696 1.127.88 1.413.301.469.413.687.526 1.026.115.342.16.653.147 1.005-.007.24-.03.39-.088.624-.102.4-.325.866-.61 1.278-.09.128-.273.322-.304.322-.01 0-.02.005-.02.012 0 .006-.039.025-.086.04a.633.633 0 01-.39-.012.661.661 0 01-.294-.283c-.032-.067-.034-.087-.029-.19.007-.14.036-.202.231-.503.25-.385.352-.596.424-.885.124-.49.063-.976-.184-1.46-.049-.095-.36-.606-.692-1.138a342.675 342.69 0 01-1.16-1.867c-.308-.496-.569-.918-.584-.938-.014-.021-.024-.045-.02-.054.01-.027.59-.907.62-.938.02-.022.03-.026.043-.016.01.008.015.02.01.026zm3.142.909a.59.59 0 01.26.188c.095.117 1.425 2.23 1.911 3.04.28.462.41.75.5 1.103.062.243.086.431.086.689 0 .343-.037.57-.145.897-.126.382-.217.553-.658 1.236-.16.25-.998 1.548-1.858 2.887l-1.862 2.89c-.163.253-.303.47-.31.485-.008.013-.019.023-.027.02a20.635 20.636 0 01-.625-1.006c0-.009.012-.033.025-.052a8337.117 8337.482 0 013.846-5.967c.205-.318.266-.429.343-.62a1.95 1.95 0 00.15-.84c-.014-.316-.077-.54-.254-.894-.13-.266-.255-.476-.562-.95-.125-.193-.269-.42-.319-.504a76.564 76.567 0 00-.486-.789c-.764-1.226-.755-1.21-.757-1.35 0-.118.04-.212.128-.307a.67.67 0 01.32-.184.633.633 0 01.294.027zm-4.54 1.215l.2.325c1.091 1.747 1.137 1.824 1.247 2.043.461.919.465 1.832.014 2.735-.096.19-.135.255-.767 1.236-.848 1.32-.947 1.47-.974 1.5-.022.022-.025.024-.025.003 0-.012-.533-.881-1.184-1.93a193.219 193.227 0 01-1.184-1.918c0-.007.554-.858 1.233-1.892a612.753 612.78 0 001.314-2.007.706.706 0 01.096-.127c.007 0 .02.014.03.033zm2.437 6.843a.675.675 0 01.277.26.469.469 0 01.041.153c.01.133-.024.21-.264.588a820.264 820.3 0 01-1.25 1.954l-.125.194c-.022.04-.026.042-.048.026a29.746 29.747 0 01-.605-.97c-.012-.03 1.237-1.975 1.327-2.068a.55.55 0 01.446-.182.436.436 0 01.201.045z"/></svg></span><span class="stk-name">pm2</span></li>
                 <li class="stk-tile"><span class="stk-icon stk-mark" aria-hidden="true">AG</span><span class="stk-name">Agile/Scrum</span></li>
-                <li class="stk-tile"><span class="stk-icon stk-mark" aria-hidden="true">AWS</span><span class="stk-name">AWS (EC2, S3, RDS)</span></li>
               </ul>
             </li>
           </ul>
@@ -1091,86 +1119,91 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         </div>
       </section>
 
-      <!-- The résumé is the last section of the page, not a page of its own.
-           Printing the page prints this sheet only, on one A4 page. -->
-      <section class="band" id="resume" aria-labelledby="h-resume">
-        <h2 class="band-title" id="h-resume">Résumé</h2>
-        <div class="resume-bar">
-          <p class="band-intro">The same work on one sheet. It prints on a single A4 page.</p>
-          <sakuga-button variant="secondary" data-print>Save as PDF</sakuga-button>
+    </div>
+  </section>
+
+  <!-- ........................... RÉSUMÉ PDF ........................... -->
+  <!-- Not a part of the site. This is the sheet inside /resume.pdf, which the
+       hero's Résumé button fetches. Printing this
+       file, from any screen, prints this sheet, on one A4 page. -->
+  <section class="view" data-view="pdf" id="pdf" aria-label="The résumé PDF">
+    <div class="wrap">
+
+      <div class="page-head">
+        <h1 class="page-title">Résumé PDF</h1>
+        <p class="page-intro">What the download contains: one plain A4 sheet, from the same data as the page.</p>
+      </div>
+
+      <article class="sheet">
+        <p class="r-name">Lemnuel Lumaban</p>
+        <p class="r-title">Full-Stack Software Developer</p>
+        <p class="r-contact">
+          <span>Manila, Philippines</span>
+          <span>lumaban.lemnuel.1@gmail.com</span>
+          <span>github.com/XjorLml</span>
+          <span>linkedin.com/in/lemnuel-lumaban-046212253</span>
+        </p>
+        <p class="r-summary">I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.</p>
+
+        <h3>Experience</h3>
+        <div class="r-item">
+          <p class="r-head"><b>Junior Full-Stack Developer · Lifesaver Medicords</b><span>Aug 2025 – present</span></p>
+          <p class="r-sub">Quezon City · Next.js, Go, MySQL, Redis, AWS</p>
+          <ul class="bul">
+            <li>Lead technical decisions on my team, define feature requirements and plan our Scrum sprints.</li>
+            <li>Co-developed teleconsultation over WebRTC: WebSocket signalling, a TURN relay, dropped-call recovery, and live doctor availability over Redis Pub/Sub and Server-Sent Events.</li>
+            <li>Secured subscription billing on a payment provider's card vault. Payments and renewals are idempotent and enforced on the server.</li>
+            <li>HIPAA-aligned access control, protection for secrets and patient data, rate limiting and dependency vulnerability management.</li>
+            <li>Set a layered architecture standard for the Go backend and moved features onto it.</li>
+            <li>Own the release process: zero-downtime deploys to AWS EC2, one-command rollback, and CI on GitHub Actions.</li>
+            <li>Tests across the stack with Go's testing package, Vitest and Playwright, and the technical documentation.</li>
+          </ul>
+        </div>
+        <div class="r-item">
+          <p class="r-head"><b>Intern and Part-Time .NET Developer · Sunshine Multi Plus Corporation</b><span>Dec 2024 – Aug 2025</span></p>
+          <p class="r-sub">Quezon City · WinForms, Go, SQL Server, Redis</p>
+          <ul class="bul">
+            <li>Built Inventory, Sales and Purchasing modules for a desktop ERP system, and led the Dispatching module.</li>
+            <li>Built a Canvass Sheet module for comparing supplier prices. Its cost computation generates purchase orders.</li>
+            <li>Added multi-version quotation templates and real-time collaboration over WebSocket to Sales Quotation.</li>
+            <li>Redesigned SQL Server views and stored procedures, and added Redis caching on high-frequency operations.</li>
+            <li>Mentored and onboarded new interns.</li>
+          </ul>
         </div>
 
-        <article class="sheet">
-          <p class="r-name">Lemnuel Lumaban</p>
-          <p class="r-title">Full-Stack Software Developer</p>
-          <p class="r-contact">
-            <span>Manila, Philippines</span>
-            <span>lumaban.lemnuel.1@gmail.com</span>
-            <span>github.com/XjorLml</span>
-            <span>linkedin.com/in/lemnuel-lumaban-046212253</span>
-          </p>
-          <p class="r-summary">I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.</p>
+        <h3>Projects</h3>
+        <div class="r-item">
+          <p class="r-head"><b>Duewise · personal</b><span>Nov 2026</span></p>
+          <p>An offline bill and due-date tracker for Android in C# and .NET 10 MAUI. Layered MVVM, versioned migrations, xUnit tests and a signed release pipeline.</p>
+        </div>
+        <div class="r-item">
+          <p class="r-head"><b>SRRV visa platform · freelance</b><span>Jun – Jul 2026</span></p>
+          <p>A visa management platform in Next.js and Supabase. Layered role-based access, admin dashboards, and optimistic updates that roll back on failure.</p>
+        </div>
+        <div class="r-item">
+          <p class="r-head"><b>Inventory Management PWA · personal</b><span>May 2026</span></p>
+          <p>A household inventory app in Next.js and Supabase, with a conversational assistant that streams answers from live inventory data.</p>
+        </div>
 
-          <h3>Experience</h3>
-          <div class="r-item">
-            <p class="r-head"><b>Junior Full-Stack Developer · Lifesaver Medicords</b><span>Aug 2025 – present</span></p>
-            <p class="r-sub">Quezon City · Next.js, Go, MySQL, Redis, AWS</p>
-            <ul class="bul">
-              <li>Lead technical decisions on my team, define feature requirements and plan our Scrum sprints.</li>
-              <li>Co-developed teleconsultation over WebRTC: WebSocket signalling, a TURN relay, dropped-call recovery, and live doctor availability over Redis Pub/Sub and Server-Sent Events.</li>
-              <li>Secured subscription billing on a payment provider's card vault. Payments and renewals are idempotent and enforced on the server.</li>
-              <li>HIPAA-aligned access control, protection for secrets and patient data, rate limiting and dependency vulnerability management.</li>
-              <li>Set a layered architecture standard for the Go backend and moved features onto it.</li>
-              <li>Own the release process: zero-downtime deploys to AWS EC2, one-command rollback, and CI on GitHub Actions.</li>
-              <li>Tests across the stack with Go's testing package, Vitest and Playwright, and the technical documentation.</li>
-            </ul>
-          </div>
-          <div class="r-item">
-            <p class="r-head"><b>Intern and Part-Time .NET Developer · Sunshine Multi Plus Corporation</b><span>Dec 2024 – Aug 2025</span></p>
-            <p class="r-sub">Quezon City · WinForms, Go, SQL Server, Redis</p>
-            <ul class="bul">
-              <li>Built Inventory, Sales and Purchasing modules for a desktop ERP system, and led the Dispatching module.</li>
-              <li>Built a Canvass Sheet module for comparing supplier prices. Its cost computation generates purchase orders.</li>
-              <li>Added multi-version quotation templates and real-time collaboration over WebSocket to Sales Quotation.</li>
-              <li>Redesigned SQL Server views and stored procedures, and added Redis caching on high-frequency operations.</li>
-              <li>Mentored and onboarded new interns.</li>
-            </ul>
-          </div>
+        <h3>Skills</h3>
+        <dl class="r-skills">
+          <dt>Languages</dt><dd>TypeScript, JavaScript, Go, C#, SQL</dd>
+          <dt>Frontend</dt><dd>React, Next.js, .NET Framework, Material UI, Tailwind CSS, React Query</dd>
+          <dt>Backend</dt><dd>Gin, GORM, Node.js, Express.js, RESTful APIs, WebSocket, WebRTC, Server-Sent Events</dd>
+          <dt>Database</dt><dd>SQL Server, MySQL, Supabase, Redis</dd>
+          <dt>Tools</dt><dd>Git, GitHub Actions, Postman, Vitest, Playwright, nginx, pm2, AWS (EC2, S3, RDS)</dd>
+        </dl>
 
-          <h3>Projects</h3>
-          <div class="r-item">
-            <p class="r-head"><b>Duewise · personal</b><span>Nov 2026</span></p>
-            <p>An offline bill and due-date tracker for Android in C# and .NET 10 MAUI. Layered MVVM, versioned migrations, xUnit tests and a signed release pipeline.</p>
-          </div>
-          <div class="r-item">
-            <p class="r-head"><b>SRRV visa platform · freelance</b><span>Jun – Jul 2026</span></p>
-            <p>A visa management platform in Next.js and Supabase. Layered role-based access, admin dashboards, and optimistic updates that roll back on failure.</p>
-          </div>
-          <div class="r-item">
-            <p class="r-head"><b>Inventory Management PWA · personal</b><span>May 2026</span></p>
-            <p>A household inventory app in Next.js and Supabase, with a conversational assistant that streams answers from live inventory data.</p>
-          </div>
-
-          <h3>Skills</h3>
-          <dl class="r-skills">
-            <dt>Languages</dt><dd>TypeScript, JavaScript, Go, C#, SQL</dd>
-            <dt>Frontend</dt><dd>React, Next.js, .NET Framework, Material UI, Tailwind CSS, React Query</dd>
-            <dt>Backend</dt><dd>Gin, GORM, Node.js, Express.js, RESTful APIs, WebSocket, WebRTC, Server-Sent Events</dd>
-            <dt>Database</dt><dd>SQL Server, MySQL, Supabase, Redis</dd>
-            <dt>Tools</dt><dd>Git, GitHub Actions, Postman, Vitest, Playwright, nginx, pm2, AWS (EC2, S3, RDS)</dd>
-          </dl>
-
-          <h3>Education</h3>
-          <div class="r-item">
-            <p class="r-head"><b>BS Information Technology, major in Mobile and Web Applications</b><span>2023 – 2025</span></p>
-            <p class="r-sub">National University Manila · Dean's Lister</p>
-          </div>
-          <div class="r-item">
-            <p class="r-head"><b>Diploma in Information and Communications Technology</b><span>2019 – 2022</span></p>
-            <p class="r-sub">Polytechnic University of the Philippines · President's Lister and Dean's Lister</p>
-          </div>
-        </article>
-      </section>
+        <h3>Education</h3>
+        <div class="r-item">
+          <p class="r-head"><b>BS Information Technology, major in Mobile and Web Applications</b><span>2023 – 2025</span></p>
+          <p class="r-sub">National University Manila · Dean's Lister</p>
+        </div>
+        <div class="r-item">
+          <p class="r-head"><b>Diploma in Information and Communications Technology</b><span>2019 – 2022</span></p>
+          <p class="r-sub">Polytechnic University of the Philippines · President's Lister and Dean's Lister</p>
+        </div>
+      </article>
 
     </div>
   </section>
@@ -1300,7 +1333,6 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
               <tr><td>Email me</td><td><span lang="ja">ドン</span></td><td>Squashes flat while held. On release it inverts for one frame, a burst goes off behind it and four clouds roll off the corners.</td></tr>
               <tr><td>Path-line arrow</td><td>one per line</td><td>A slash crosses the problem and strikes it through. The outcome pops with a burst behind it. One on each project card; the case-study ones return with the case studies.</td></tr>
               <tr><td>Copy address</td><td><span lang="ja">カチッ</span></td><td>A small squash, three wedges and a glint. The label says "Copied" at once.</td></tr>
-              <tr><td>Save as PDF</td><td>none</td><td>The Sakuga secondary button: a small squash and three wedges.</td></tr>
               <tr><td>Theme button</td><td>none</td><td>A small squash, three wedges and a glint. The theme changes at once.</td></tr>
               <tr><td>Nav links</td><td>none</td><td>A small squash and three wedges, then the page scrolls to the section. The header stays in view and marks the section you are in.</td></tr>
               <tr><td>Every other link</td><td>none</td><td>A small squash and three wedges at the corner.</td></tr>
@@ -1359,8 +1391,8 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   const site = document.querySelector('.site');
   const stage = document.querySelector('.stage');
   const FX = window.SakugaFX || null;            // absent if the vendor folder is missing
-  const VIEWS = ['home', 'tokens', 'case'];                           // case: archived, kept for reference
-  const SECTIONS = ['projects', 'experience', 'about', 'stack', 'contact', 'resume'];   // parts of the one page, in page order
+  const VIEWS = ['home', 'tokens', 'pdf', 'case'];                    // pdf: what the download holds; case: archived
+  const SECTIONS = ['projects', 'experience', 'about', 'stack', 'contact'];   // parts of the one page, in page order
   const SETTINGS = ['theme', 'accent', 'type', 'fx', 'width', 'carousel'];
   const EXTRAS = ['path', 'tone', 'lines', 'filter', 'copy', 'titles'];   // the six additions
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -1653,10 +1685,10 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   }
 
   /* ------------------------------------------------------------------
-     The stack carousel. The strip is a native sideways scroller. Pressed
-     (the default): it moves only when the reader moves it. Auto: it drifts,
-     and waits while it is hovered, focused or paused. Under reduced motion
-     it never drifts.
+     The stack carousel. The strip is a native sideways scroller. Auto
+     (the default): it drifts and loops, and waits while it is hovered,
+     focused or paused. Pressed: it moves only when the reader moves it.
+     Under reduced motion it never drifts.
      ------------------------------------------------------------------ */
   const stkView = document.querySelector('.stk-view'), stkTrack = document.querySelector('.stk-track');
   const stkBtn = (name) => document.querySelector(`[data-stk="${name}"]`);
@@ -1710,15 +1742,14 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   document.fonts?.ready.then(syncCarousel);          // the names set the strip's width
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go], [data-set], [data-extra], [data-copy], [data-theme-toggle], [data-print], [data-stk]');
+    const t = e.target.closest('[data-go], [data-set], [data-extra], [data-copy], [data-theme-toggle], [data-stk]');
     if (!t) return;
     if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); }
     else if (t.dataset.stk) { if (t.dataset.stk === 'pause') stkPause(); else stkMove(t.dataset.stk === 'prev' ? -1 : 1); }
     else if (t.dataset.set) set(t.dataset.set, t.dataset.value);
     else if (t.dataset.extra) toggleExtra(t.dataset.extra);
     else if (t.dataset.copy) copy(t);
-    else if (t.matches('[data-theme-toggle]')) set('theme', isDark() ? 'light' : 'dark');   // the theme changes at once
-    else window.print();                                                                  // the print styles leave only the résumé sheet
+    else set('theme', isDark() ? 'light' : 'dark');                                       // the theme button: the theme changes at once
   });
   window.addEventListener('hashchange', () => go(location.hash.slice(1), true));
 

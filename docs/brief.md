@@ -9,6 +9,9 @@ Amended 5 Dec 2026: the site becomes one long page plus a résumé page. See sec
 Amended 7 Dec 2026: the site in `src/` now follows the mockup. See section 11.
 Amended 7 Dec 2026: the résumé moves onto the one page. See section 12.
 Amended 7 Dec 2026: the Stack becomes a carousel of icons. See section 13.
+Amended 7 Dec 2026: the Stack carousel plays on its own, in seven groups. See section 14.
+Amended 7 Dec 2026: the Education cards carry each school's seal. See section 15.
+Amended 7 Dec 2026: the résumé leaves the page and becomes a PDF download. See section 16.
 
 ## 1. Baseline: what ships first
 
@@ -289,3 +292,75 @@ You asked for a carousel of the stack, using each item's icon.
 3. Brand colours instead of ink.
 
 **Where it stands.** The mockup and the prompt are updated. The site in `src/` is not.
+
+## 14. The Stack plays on its own, in seven groups · 7 Dec 2026
+
+You asked for the Stack carousel to play on its own, and for its items to be split into Languages, Frontend, Backend, Testing/automation, Deployment and Tools.
+
+**See it.** Open `docs/design-reference.html#stack`.
+
+**What changes**
+
+- Auto is now the default. The strip drifts at about 28px a second and loops. A pause button sits beside the arrows. It stops while the pointer is on it or it has focus, and the arrows, a swipe and the arrow keys still move it. Under reduced motion it never drifts. This settles question 1 in section 13. The Stack is now the one thing on the page that moves without being pressed, which is an exception to the rule in section 8.
+- Seven groups instead of five. Your six, plus Database:
+
+| Group | Items |
+|---|---|
+| Languages | TypeScript, JavaScript, Go, C#, SQL |
+| Frontend | React, Next.js, .NET Framework, Material UI, Tailwind CSS, React Query |
+| Backend | Gin, GORM, Node.js, Express.js, RESTful APIs, WebSocket, WebRTC, Server-Sent Events |
+| Database | SQL Server, MySQL, Supabase, Redis |
+| Testing & automation | Vitest, Playwright, GitHub Actions |
+| Deployment | AWS (EC2, S3, RDS), nginx, pm2 |
+| Tools | Git, GitHub, Postman, Trello, Agile/Scrum |
+
+**Why Database stays.** Your list had no place for the four databases. Folding them into Backend would make that group twelve items long.
+
+**Not changed.** The résumé sheet keeps the five groups from your résumé. When this is built, the carousel's grouping lives beside the résumé's in `src/content/profile.ts`.
+
+**Still yours to decide**
+
+1. More testing items. Your projects also name xUnit, Jest and React Testing Library, and your role names Go's testing package. Testing & automation has three items without them.
+2. Agile/Scrum is a way of working, not a tool. It could move into the About text, or the group could be called "Tools & process".
+
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not.
+
+## 15. School seals on Education · 7 Dec 2026
+
+You asked for each school's logo on its Education card.
+
+**See it.** Open `docs/design-reference.html#experience` and scroll to Education.
+
+**What changes**
+
+- Each Education card has its school's seal on the left, beside the qualification and the school's name.
+- The seals keep their own colours, on a white tile in both themes. The NU navy and the PUP maroon would sink into the dark page otherwise. The tile matches the Stack tiles in size and corner.
+- The school's name sits right beside its seal, so screen readers skip the image.
+- The files are `public/schools/national-university.svg` and `public/schools/pup.svg`.
+
+**Where the seals come from.** Wikimedia Commons, both marked public domain: `NU_shield.svg` (a trace of the NU seal) and `Polytechnic_University_of_the_Philippines.svg` (the official PUP seal, from the National Historical Commission's register; Commons flags it as an insignia). I removed the editor comments and the doctype and changed nothing else.
+
+**Not changed.** The résumé sheet stays plain, with no seals.
+
+**Still yours to decide**
+
+1. NU's seal on Commons was redrawn by a Wikimedia contributor, not issued by the school. If you have the school's own file, it can replace this one at the same path.
+
+**Where it stands.** The mockup, the prompt and the two files in `public/schools/` are updated. The Education cards in `src/` are not.
+
+## 16. The résumé becomes a download · 7 Dec 2026
+
+You asked for the résumé preview to come off the page, for a download button in the hero showing a down icon then the word Résumé, and for Résumé to leave the nav.
+
+**See it.** Open `docs/design-reference.html`. The hero's second button is now a down icon and the word Résumé. The Résumé PDF tab in the top bar shows what the file holds.
+
+**What changes**
+
+- The Résumé section is gone. The page ends with Stack and Contact. This replaces section 12.
+- The hero button downloads `/resume.pdf` as `Lemnuel-Lumaban-Resume.pdf`. Screen readers hear "Download Résumé".
+- Résumé leaves the nav, which keeps Projects, Experience and About.
+- The PDF is the same one-page A4 sheet as before, with no phone number and no street address. `public/resume.pdf` was printed from the mockup, so the button works now.
+- When this is built, the PDF is made at build time from the same data, so it cannot fall out of date. `/resume` redirects to `/resume.pdf`.
+- "Save as PDF" and the rule that printing the page prints the sheet are gone from the site.
+
+**Where it stands.** The mockup, the prompt and `public/resume.pdf` are updated. The site in `src/` is not: it still has `/resume` as a page.
