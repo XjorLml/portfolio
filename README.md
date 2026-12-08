@@ -35,6 +35,24 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## The résumé PDF
+
+The hero's Résumé button downloads `public/resume.pdf`. That file is printed from the `/resume` page, which nothing links to. After changing the résumé's content, print it again:
+
+```bash
+pnpm resume:pdf
+```
+
+The script builds the site, starts it on a free port, prints `/resume` with headless Chrome and stops the site. It fails if the résumé no longer fits one A4 page. It looks for Chrome in `CHROME_PATH`, then in Playwright's browsers, then in the usual install places. Under WSL a Windows `chrome.exe` works.
+
 ## Credits
 
-The button and tab reactions come from [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) by Justin Finkelman (finktheartist), used under the MIT licence. The two files in `public/sakuga-vfx/` are copied unedited, with their licence beside them. The site's own reactions in `src/reactions/` are built on the same core.
+The reactions grew from [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) by Justin Finkelman (finktheartist), which is under the MIT licence.
+
+- `src/vfx/` is the site's own effects library. It began as the core of Sakuga VFX, rewritten in TypeScript with settings for each effect, and has thirteen effects of its own. Its `README.md` says how to use it, and its `LICENSE` is the Sakuga VFX licence.
+- `src/reactions/` holds the site's reactions, built on that library. The sound-effect words in `src/reactions/words.ts` are Sakuga VFX's lettering, unchanged.
+- `docs/vendor/sakuga-vfx/` holds two Sakuga VFX files, copied unedited with their licence. Only the mockup in `docs/` uses them.
+
+The icons in the Stack carousel are from [Simple Icons](https://simpleicons.org) (CC0). They live in `src/content/stack-icons.ts` and are served as one file, `/stack-icons.svg`.
+
+To see every effect and try its settings, run `pnpm dev` and open `/vfx`. That page exists in development only.

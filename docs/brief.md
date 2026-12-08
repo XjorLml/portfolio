@@ -12,6 +12,9 @@ Amended 7 Dec 2026: the Stack becomes a carousel of icons. See section 13.
 Amended 7 Dec 2026: the Stack carousel plays on its own, in seven groups. See section 14.
 Amended 7 Dec 2026: the Education cards carry each school's seal. See section 15.
 Amended 7 Dec 2026: the résumé leaves the page and becomes a PDF download. See section 16.
+Amended 8 Dec 2026: the site's effects come from its own library, `src/vfx/`. See section 17.
+Amended 8 Dec 2026: the UI review's findings are fixed, and the carousel, the seals and the résumé download are built. See section 18.
+Amended 8 Dec 2026: three small responses are added where a press gave none. See section 19.
 
 ## 1. Baseline: what ships first
 
@@ -151,7 +154,7 @@ You asked for an anime-inspired theme, with the Sakuga VFX gallery (https://saku
 - Cards: a thick outline and shadow for the two roles, a thin line for everything else, a dashed line for education.
 - Path lines: a round arrow button sits between the two halves and plays the line as a short reaction. Archived with the case studies (section 9).
 - Reactions: "Email me" gets the full impact. Every other link, and the theme button, gets a small squash and three wedges. Nothing moves until it is pressed, the site works with JavaScript off, and every effect is dropped under reduced motion.
-- One new dependency: the Sakuga VFX button file (MIT), copied into `public/sakuga-vfx/` and credited in the footer and the README.
+- One new dependency: the Sakuga VFX button file (MIT), copied into `public/sakuga-vfx/` and credited in the footer and the README. (Replaced on 8 Dec 2026 by the site's own library, see section 17.)
 - The résumé page stays plain and light so it prints cleanly.
 
 **Still yours to decide**
@@ -291,7 +294,7 @@ You asked for a carousel of the stack, using each item's icon.
 2. The four withdrawn brands. Lettered tiles are the safe choice. Another icon set has them, if you would rather use it.
 3. Brand colours instead of ink.
 
-**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not.
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not. Built on 8 Dec 2026: see section 18.
 
 ## 14. The Stack plays on its own, in seven groups · 7 Dec 2026
 
@@ -323,7 +326,7 @@ You asked for the Stack carousel to play on its own, and for its items to be spl
 1. More testing items. Your projects also name xUnit, Jest and React Testing Library, and your role names Go's testing package. Testing & automation has three items without them.
 2. Agile/Scrum is a way of working, not a tool. It could move into the About text, or the group could be called "Tools & process".
 
-**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not.
+**Where it stands.** The mockup and the prompt are updated. The site in `src/` is not. Built on 8 Dec 2026: see section 18.
 
 ## 15. School seals on Education · 7 Dec 2026
 
@@ -346,7 +349,7 @@ You asked for each school's logo on its Education card.
 
 1. NU's seal on Commons was redrawn by a Wikimedia contributor, not issued by the school. If you have the school's own file, it can replace this one at the same path.
 
-**Where it stands.** The mockup, the prompt and the two files in `public/schools/` are updated. The Education cards in `src/` are not.
+**Where it stands.** The mockup, the prompt and the two files in `public/schools/` are updated. The Education cards in `src/` are not. Built on 8 Dec 2026: see section 18.
 
 ## 16. The résumé becomes a download · 7 Dec 2026
 
@@ -363,4 +366,110 @@ You asked for the résumé preview to come off the page, for a download button i
 - When this is built, the PDF is made at build time from the same data, so it cannot fall out of date. `/resume` redirects to `/resume.pdf`.
 - "Save as PDF" and the rule that printing the page prints the sheet are gone from the site.
 
-**Where it stands.** The mockup, the prompt and `public/resume.pdf` are updated. The site in `src/` is not: it still has `/resume` as a page.
+**Where it stands.** The mockup, the prompt and `public/resume.pdf` are updated. The site in `src/` is not: it still has `/resume` as a page. Built on 8 Dec 2026: see section 18. The PDF is now printed by a script, not at build time, and `/resume` stays as the page it is printed from.
+
+## 17. The site runs on its own effects library · 8 Dec 2026
+
+You asked for a library of effects of your own, grown from Sakuga VFX, that you can use and change freely. Then you asked for the site to use it.
+
+**See it.** Run the site locally and open `/vfx`. That page lists every effect with a control for each setting. It exists in development only.
+
+**What changes**
+
+- `src/vfx/` is the library: 26 effects with typed settings, six palettes, seven ready-made reactions and a press that squashes a control on a spring. Thirteen effects began as Sakuga's and thirteen are new. Its `README.md` says how to use it.
+- The site's reactions in `src/reactions/` are built on it. The two Sakuga files in `public/sakuga-vfx/` are gone, and no page loads a Sakuga script.
+- Nothing a reader sees is meant to change. Each reaction was compared with the old one frame by frame, in both themes.
+- Two controls were Sakuga components and are now the site's own: the tag filter in Experience (real buttons, in `src/components/tabs.tsx`) and "Save as PDF" (a plain button with the small reaction).
+- The sound-effect words are still Sakuga's lettering, kept as data in `src/reactions/words.ts`, so they look the same on every device.
+- The effects still load after the page is usable. They come to about 22 KB compressed, in two files. Before, the two Sakuga files came to about 38 KB compressed.
+- The licence travels with the code: `src/vfx/LICENSE` is the Sakuga VFX licence. The footer and the README still credit it.
+
+This replaces "Use the real files" and "Load it as a plain script" in section 5 of the prompt, and the dependency line in section 8.
+
+**Not changed.** The mockup still runs on the Sakuga files in `docs/vendor/sakuga-vfx/`. It is one HTML file and cannot load a TypeScript library.
+
+**Still yours to decide**
+
+1. Whether the site should use any of the thirteen new effects. Today it uses only the ones it already had.
+
+**Where it stands.** Built in `src/`. Lint, types and the production build pass. There are still no automated tests.
+
+## 18. The UI review and its fixes · 8 Dec 2026
+
+You asked for a review of the design under eleven headings, and then for every finding to be fixed, in the mockup first and then in the site. The review is `docs/ui-review.md`: 32 findings and eight questions for you. Your answers: fix the headline size, build the missing parts into the site, add a Contact link to the nav, put a play icon on the path button, make section titles lilac in the dark theme, keep pink for Security only, leave the project links and the footer credit alone, and print the résumé PDF with a script.
+
+**See it.** Open `docs/ui-review-captures/index.html` for before and after, side by side, in both themes at 360px and 1280px. It stays on this computer, because the captures show your name and address. Or open `docs/design-reference.html`, or run the site.
+
+**What changes**
+
+- Sizes. The headline is 54px and section titles 40px on wide screens. They were stuck at their phone sizes, because the rule that enlarged them never took effect. On phones a section title is 30px, so it no longer rivals the 36px headline. Thirteen text sizes became ten, each a named token, and the smallest is 13px.
+- What a shadow means. A solid shadow means "press this". Things that are only printed get the dotted screentone: the cards as before, and now the stamps and the section titles too. The nav link for the section you are in gets a tinted fill and no shadow. The résumé sheet has no shadow.
+- Controls. Pills and round buttons have an outline that reaches 3:1 against the page. Under the pointer a button's shadow turns violet, and while pressed its fill changes. Neither moves, so both hold under reduced motion. On a touch screen pills and round buttons are 44px tall.
+- The header. It is one row from 672px. Below that it is two tidy rows, and only the row of links stays stuck. The nav gains Contact. A link is marked only while its section is under the header, so nothing is marked in the hero or in Stack.
+- Jumps and focus. A nav jump, and a control reached with Tab, land clear of the stuck header.
+- The filter in Experience. The tabs fit a 320px phone: the box takes the row and the tabs share it. A tab keeps its width when chosen. Its focus ring sits inside it, where the outline cannot hide it. A filter no longer hides Education.
+- Layout. The hero and the project cards split their two columns the same way, and a project card splits only from 928px. Every card holds its text the same distance from its edge.
+- A spacing scale of ten steps, from 0.25rem to 3.5rem. Margins, paddings and gaps between parts moved onto it: 77 values in the site. Seven moved by 4px and the rest by 2.4px or less. The values inside small parts (chips, tags, stamps, buttons) are unchanged. This went in last. `docs/ui-review-captures/undo-spacing-scale.patch` takes only this step back out.
+- Colour. Link underlines are violet, and thicker under the pointer. Body text is a weight lighter in the dark theme. Section titles sit on a lilac band in dark, not a white one. Pink is now only the Security tag and the wedges of a reaction.
+- Icons. Every arrow is drawn, so it looks the same in any font. The theme button shows a sun in light and a moon in dark, is named "Dark theme", and tells a screen reader whether it is on. The path button carries a play triangle.
+- Small fixes. The copy reaction stays off the address and inside its card. The name steps aside while the skip link shows. The header, the skip link and the effects canvas take their layers from named tokens.
+- New tokens: `--edge`, `--title-bg`, `--title-ink`, `--text-head`, `--text-prose`, `--text-list`, `--text-meta`, `--bw-sm`, `--r-chip`, `--shadow-xs`, `--shadow-hover`, `--shadow-sm-hover`, `--tone`, `--inset`, `--split`, `--tap`, `--name-row`, `--header-h`, `--s-1` to `--s-10` and four `--z-` layers. The mockup's Tokens screen lists them.
+
+**Built into the site.** These were in the mockup only (sections 13 to 16).
+
+- The Stack carousel, in seven groups. It drifts, waits under the pointer or focus, pauses, steps with the arrows and loops. It never drifts under reduced motion, and it is a plain scroller with scripting off. The icons are one cached file, `/stack-icons.svg`, so the page does not carry 43 KB of drawings.
+- Contact is a section of its own, after Stack.
+- Each Education card carries its school's seal.
+- The hero's Résumé button downloads `/resume.pdf`. The Résumé nav link and "Save as PDF" are gone.
+
+**Changed from section 16.** The PDF is not made at build time, and `/resume` does not redirect. `/resume` stays as a page nothing links to, kept out of search, and `pnpm resume:pdf` prints it to `public/resume.pdf`. The script builds the site, prints with headless Chrome and fails unless the result is one page. It has been run once, so the PDF now comes from the site's data.
+
+**Not changed**
+
+- The project links. You are handling them.
+- The footer credit.
+- In the mockup, a filter tab has no hover fill. The mockup's tabs are the Sakuga component, which cannot style one tab apart from the selected one. The site's tabs have it.
+- The mockup has no skip link, so that fix is in the site only.
+- The About link shows in the nav only when About has text. Until then the published nav is Projects, Experience and Contact.
+
+**Still yours to decide**
+
+1. The project links, as above.
+2. When to run `pnpm resume:pdf`. It is not part of the build, so run it after the résumé's content changes. It could join a CI job later; that job would need Chrome.
+3. Whether to keep the spacing scale. If the page looked better before, apply the patch above.
+4. The open questions in sections 13 to 15 still stand: the four lettered brands, brand colours, the testing items, where Agile/Scrum belongs, and NU's seal.
+
+**Where it stands.** The mockup and the site are both changed, and the prompt and the README follow. Lint, types and the production build pass. The built site was checked in headless Chrome at eight widths from 320px to 1920px, in both themes, with reduced motion and with scripting off. There are still no automated tests. Nothing is committed.
+
+## 19. Three more micro-interactions · 8 Dec 2026
+
+You asked whether the project has micro-interactions, and for some to be added where they would be useful.
+
+**It already has them.** Every control answers a press, and section 10 of `docs/ui-review.md` lists each one with its timing:
+
+- Any link or button squashes while held and throws three wedges when pressed. "Email me" gets the full impact with ドン.
+- The theme button adds a glint, and its icon and pressed state change at once.
+- A path button strikes the problem through and lands the outcome with one word.
+- Copy address says "Copied" and gets カチッ.
+- A filter tab rises, and the raised tab slides over and lands.
+- A nav link scrolls the page and stays marked until it arrives.
+- The Stack drifts, and waits under the pointer or focus.
+- Since section 18, a button's shadow turns violet under the pointer and its fill changes while pressed.
+
+**What was missing.** Three places where the reader did something and got less than they needed.
+
+- A jump did not show where it ended. After a nav link or "Full experience", three wedges now fly off the section's heading when the scroll settles. Ordinary scrolling never plays this, so the rule that nothing moves until you press still holds.
+- A failed copy left the reader with nothing to do. The label still says "Couldn't copy", and the address is now selected, so copying it by hand is one step. A screen reader hears that it is selected.
+- The squash while held was for pointers only. A control now squashes while its key holds it too: Enter, and Space on a button.
+
+**See it.** In the mockup or the site, press Experience in the nav and watch the heading as the page stops.
+
+**Not added.** Nothing moves on hover, and nothing plays on load or on scroll: both would break section 8. The stack tiles, the seals and the tags stay still, because a response there would say they can be pressed.
+
+**Not changed.** The keyboard squash is in the site only. The mockup runs the Sakuga files unedited.
+
+**Still yours to decide**
+
+1. Whether the landing wedges earn their place. They are one call in `src/components/header-bar.tsx` (`land(id)`) and one in the mockup's `release`; removing the call removes them.
+
+**Where it stands.** In the mockup and the site. Lint, types and the production build pass. Checked in headless Chrome: the wedges play once per jump, at the end of the heading's words, also when the page is already at the section; they do not play on plain scrolling or under reduced motion.

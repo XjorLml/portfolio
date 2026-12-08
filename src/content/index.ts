@@ -7,7 +7,8 @@ import { about } from "./about";
 
 export { about };
 export { education } from "./education";
-export { profile, skills } from "./profile";
+export { profile, skills, stack } from "./profile";
+export { stackIcons, stackMarks } from "./stack-icons";
 export type {
   CaseStudy,
   Education,
@@ -18,6 +19,7 @@ export type {
   ProjectLink,
   Role,
   SfxWord,
+  StackGroup,
   Tag,
 } from "./schema";
 

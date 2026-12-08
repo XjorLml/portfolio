@@ -3,6 +3,7 @@
 
 /*
  * The look is anime-inspired, after Sakuga VFX (docs/brief.md, section 8).
+ * The effects themselves are drawn by src/vfx.
  * docs/design-reference.html is the drawn reference; its Tokens screen lists
  * these values.
  *
@@ -11,7 +12,7 @@
  * 3. Parts           buttons, pills, stamps, tags, cards
  * 4. Header, footer
  * 5. The one page    hero, projects, experience, about, stack, contact
- * 6. Résumé          the plain sheet
+ * 6. Résumé          the plain sheet that /resume.pdf is printed from
  * 7. Archived        case-study parts, kept for when they return
  * 8. Wider layouts
  * 9. No script, print
@@ -38,56 +39,97 @@
   --violet: light-dark(#5a4fd8, #aaa5ff); /* focus ring, TODO boxes */
   --soft: light-dark(#b8b3ff, #4f48c4); /* hard shadows, highlights */
   --pri: light-dark(#8f8df7, #8f8df7); /* the main button */
-  --accent: light-dark(#ff5fa8, #ff74b4); /* wedges, the arrow. Never text. */
+  --accent: light-dark(#ff5fa8, #ff74b4); /* wedges, the Security tag. Never text. */
   --on-pri: light-dark(#1d1a4a, #1d1a4a); /* label on --pri */
   --on-accent: light-dark(#1d1a4a, #1d1a4a); /* label on --accent */
+  --edge: light-dark(#8581bd, #716cb8); /* outline of a quiet control: pills, round buttons. 3:1 or better */
+  --title-bg: light-dark(#1d1a4a, #8f8df7); /* the band behind a section title */
+  --title-ink: light-dark(#ffffff, #1d1a4a); /* the words on it */
 
   /* Type: an extra-bold italic for display, a plain sans for reading. */
   --font-display: var(--font-nunito), "Avenir Next", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --text-display: 2.25rem; /* the headline; larger when wide */
-  --text-page: 2.125rem; /* section and page titles; larger when wide */
-  --text-title: 1.375rem; /* card and block titles */
-  --text-lead: 1.125rem;
+  --text-display: 2.25rem; /* the headline on phones; 3.375rem when wide */
+  --text-page: 1.875rem; /* section and page titles; 2.5rem when wide */
+  --text-head: 1.75rem; /* a project's name */
+  --text-title: 1.375rem; /* card and section titles, the name */
+  --text-lead: 1.125rem; /* the lede, buttons, the address */
+  --text-prose: 1.0625rem; /* long reading: About, a case study */
   --text-body: 1rem;
-  --text-small: 0.875rem;
+  --text-list: 0.9375rem; /* lists and the text inside cards */
+  --text-small: 0.875rem; /* pills, dates, labels */
+  --text-meta: 0.8125rem; /* chips, tags, the footer */
 
-  /* Shape: two outline weights and one hard shadow. No blur anywhere. */
+  /* Shape: three outline weights and one hard shadow. No blur anywhere.
+     A solid shadow means "press this". Things that are only printed (cards,
+     stamps, section titles) get the dotted screentone instead. */
   --bw: 3px; /* thick ink outline: controls, the big cards */
+  --bw-sm: 2px; /* tags, the small stamp, dashed boxes */
   --hair: 1.5px; /* thin line: every other card and list */
-  --r-control: 15px;
+  --r-control: 15px; /* buttons, the tabs, icon tiles */
   --r-card: 18px;
+  --r-chip: 12px; /* stamps, the scope line, TODO boxes */
   --shadow: 6px 7px 0 var(--soft);
   --shadow-sm: 4px 5px 0 var(--soft);
+  --shadow-xs: 3px 4px 0 var(--soft);
+  --shadow-hover: 6px 7px 0 var(--violet); /* the same shadows under the pointer */
+  --shadow-sm-hover: 4px 5px 0 var(--violet);
+  /* Screentone: flat dots in one tone, a pattern and not a fade. */
+  --tone:
+    radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 0 0 / 5px 5px,
+    radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 2.5px 2.5px / 5px 5px;
+
+  /* Space: one scale for every margin, padding and gap between parts. The
+     values inside a small part (a chip, a tag, a stamp, a button) are its own. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 2rem;
+  --s-8: 2.5rem;
+  --s-9: 3rem;
+  --s-10: 3.5rem;
 
   /* Layout */
   --wrap: 66rem;
   --measure: 42rem; /* a reading column */
-  --pad: 1.25rem;
+  --pad: var(--s-5);
+  --inset: var(--s-5); /* from a card's edge to its text; --s-6 when wide */
+  --split: minmax(0, 1.12fr) minmax(0, 0.88fr); /* every two-column block */
+  --tap: 2.25rem; /* height of a pill or round button; 2.75rem for a finger */
+  --name-row: var(--tap); /* the header's first row: the name and the theme button */
+  --header-h: calc(var(--tap) + 2.25rem); /* what stays stuck to the top, with air for a focus ring */
 
-  /* Sakuga's own variables, pointed at the tokens above. */
-  --sk-card: var(--card);
-  --sk-ink: var(--ink);
-  --sk-dim: var(--muted);
-  --sk-soft: var(--soft);
-  --sk-pri: var(--pri);
-  --sk-pri-ink: var(--on-pri);
-  --sk-acc: var(--accent);
-  --sk-track: var(--line);
-  --sk-r: var(--r-control);
-  --sk-bw: var(--bw);
-  --sk-sh: var(--shadow);
-  --sk-btn-sh: var(--shadow);
-  --sk-alt-sh: var(--shadow);
-  --sk-btn-line: var(--ink);
-  --sk-alt-line: var(--ink);
-  --sk-tick: var(--ink);
-  --sk-fill: var(--accent);
+  /* Layers */
+  --z-header: 10;
+  --z-overlay: 20; /* a tooltip or toast, when there is one */
+  --z-skip: 30; /* the skip link */
+  --z-fx: 40; /* the effects canvas: over everything, takes no presses (reactions/elements.ts) */
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* Tokens that change with the window or the pointer. They sit here, outside
+   the layers, because a rule in a layer never overrides the unlayered :root
+   above. */
+@media (min-width: 46rem) {
+  :root {
+    --text-display: 3.375rem;
+    --text-page: 2.5rem;
+    --inset: var(--s-6);
+  }
+}
+
+/* A finger needs a bigger target than a pointer. */
+@media (pointer: coarse) {
+  :root {
+    --tap: 2.75rem;
+  }
 }
 
 /* The colours as Tailwind utilities (bg-paper, text-muted, border-line …). */
@@ -100,6 +142,7 @@
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-violet: var(--violet);
+  --color-edge: var(--edge);
   --color-soft: var(--soft);
   --color-pri: var(--pri);
   --color-accent: var(--accent);
@@ -116,6 +159,8 @@
     background-color: var(--paper);
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
+    /* A jump, or the keyboard's focus, lands clear of the stuck header. */
+    scroll-padding-top: var(--header-h);
   }
 
   /* A press on a nav link scrolls to its section. <html> carries
@@ -138,6 +183,11 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Light text on dark spreads, so it is set a weight lighter. */
+  :root[data-theme="dark"] body {
+    font-weight: 400;
+  }
+
   /* Its own layer, so printed decoration (z-index -1) sits on the paper, not
      under it. The clip is here and not on <body>, where it would pass to the
      window and stop clipping: an effect's back layer reaches past the edge of
@@ -150,12 +200,12 @@
 
   a {
     color: inherit;
-    text-decoration: underline 2px var(--soft);
+    text-decoration: underline 2px var(--violet);
     text-underline-offset: 0.2em;
   }
 
   a:hover {
-    text-decoration-color: var(--violet);
+    text-decoration-thickness: 3px;
   }
 
   :focus-visible {
@@ -187,7 +237,17 @@
     position: absolute;
     top: 0.75rem;
     left: 0.75rem;
-    z-index: 30;
+    z-index: var(--z-skip);
+  }
+
+  /* It sits on the name. While it shows, the name steps aside, and a paper
+     edge keeps anything else from touching it. */
+  .skip-link:focus {
+    box-shadow: 0 0 0 0.5rem var(--paper);
+  }
+
+  .skip-link:focus ~ .site-header .brand {
+    visibility: hidden;
   }
 
   /* Out of sight until the keyboard reaches it. */
@@ -207,9 +267,22 @@
      3. Parts
      ======================================================================== */
 
+  /* The one drawn arrow, turned for each use (components/arrow.tsx). */
+  .arr {
+    display: inline-block; /* the reset makes every svg a block */
+    flex: none;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   /* Button: a real link or button drawn like a Sakuga control. */
-  .sk-btn,
-  sakuga-button:not(:defined) {
+  .sk-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -219,7 +292,7 @@
     background: var(--card);
     color: var(--ink);
     box-shadow: var(--shadow);
-    font: italic 800 1.1875rem/1.1 var(--font-display);
+    font: italic 800 var(--text-lead) / 1.1 var(--font-display);
     letter-spacing: -0.01em;
     text-decoration: none;
     cursor: pointer;
@@ -232,6 +305,48 @@
     color: var(--on-pri);
   }
 
+  /* Under the pointer the shadow turns violet; while pressed the fill changes.
+     Neither is a movement, so both hold under reduced motion and before the
+     reactions load. */
+  @media (hover: hover) {
+    .sk-btn:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .cut-btn:hover {
+      box-shadow: var(--shadow-sm-hover);
+    }
+
+    .tabs [role="tab"]:not([aria-selected="true"]):hover {
+      background: var(--chip);
+    }
+  }
+
+  .sk-btn:active,
+  .cut-btn:active,
+  .pill:active,
+  .icon-btn:active,
+  .tabs [role="tab"]:not([aria-selected="true"]):active {
+    background: var(--chip);
+  }
+
+  .sk-btn.primary:active {
+    background: var(--soft);
+  }
+
+  /* The down icon, before the word. */
+  .sk-btn .dl-icon {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-right: 0.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   /* The impact frame: one inverted frame on the hit. */
   .sk-btn.inv {
     background: var(--ink);
@@ -239,18 +354,14 @@
     box-shadow: none;
   }
 
-  sakuga-button::part(button) {
-    font-family: var(--font-display);
-  }
-
   /* Pill: every quieter link. */
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    min-height: 2.25rem;
+    min-height: var(--tap);
     padding: 0 0.9rem;
-    border: var(--hair) solid var(--line);
+    border: var(--hair) solid var(--edge);
     border-radius: 999px;
     background: var(--card);
     color: var(--ink);
@@ -265,14 +376,15 @@
     border-color: var(--ink);
   }
 
-  /* The page, or the section, you are on. */
+  /* The page, or the section, you are on. No shadow: it is a state, not a
+     second button. */
   .pill[aria-current] {
-    box-shadow: 3px 3px 0 var(--soft);
+    background: var(--chip);
   }
 
   /* A link that is still missing. Shown in development only, like a TODO box. */
   .pill.need {
-    border: 2px dashed var(--violet);
+    border: var(--bw-sm) dashed var(--violet);
     color: var(--ink-2);
     cursor: default;
   }
@@ -282,51 +394,105 @@
     color: var(--violet);
   }
 
-  /* The theme button: a pill with a drawn half-moon and no words. */
+  /* Round buttons: the theme button (a sun in light, a moon in dark) and the
+     carousel's. */
   .icon-btn {
     display: inline-grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: var(--tap);
+    height: var(--tap);
     padding: 0;
-    border: var(--hair) solid var(--line);
+    border: var(--hair) solid var(--edge);
     border-radius: 50%;
     background: var(--card);
     color: var(--ink);
     cursor: pointer;
   }
 
-  .icon-btn:hover {
+  .icon-btn:hover,
+  .icon-btn[aria-pressed="true"] {
     border-color: var(--ink);
+  }
+
+  .icon-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  .icon-btn:disabled:hover {
+    border-color: var(--edge);
+  }
+
+  .icon-btn:disabled:active {
+    background: var(--card);
   }
 
   .icon-btn svg {
     width: 1.125rem;
     height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  /* Stamp: a tilted sticker. Only for "Now" and the 404. */
+  .icon-btn svg .solid {
+    fill: currentColor;
+    stroke-width: 1.6;
+  }
+
+  :root[data-theme="dark"] [data-theme-toggle] .i-sun,
+  :root:not([data-theme="dark"]) [data-theme-toggle] .i-moon {
+    display: none;
+  }
+
+  /* Stamp: a tilted sticker. Only for "Now" and the 404. It cannot be
+     pressed, so its shadow is screentone. The tilt makes it a layer of its
+     own, so the fill and outline are drawn by ::after and the dots by
+     ::before behind it. */
   .stamp {
+    --edge-w: var(--bw);
+    --drop: 4px 5px;
+    position: relative;
     display: inline-flex;
     align-items: center;
     padding: 0.3rem 0.7rem;
-    border: var(--bw) solid var(--ink);
-    border-radius: 12px;
-    background: var(--card);
+    border: var(--edge-w) solid transparent;
     color: var(--ink);
-    box-shadow: var(--shadow-sm);
     rotate: -2deg;
-    font: italic 800 1.125rem/1 var(--font-display);
+    font: italic 800 var(--text-lead) / 1 var(--font-display);
     letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
+  .stamp::before,
+  .stamp::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--edge-w));
+    border-radius: var(--r-chip);
+    pointer-events: none;
+  }
+
+  .stamp::before {
+    z-index: -2;
+    translate: var(--drop);
+    background: var(--tone);
+  }
+
+  .stamp::after {
+    z-index: -1;
+    border: var(--edge-w) solid var(--ink);
+    background: var(--card);
+  }
+
   .stamp.sm {
+    --edge-w: var(--bw-sm);
+    --drop: 3px 4px;
     padding: 0.25rem 0.55rem;
-    border-width: 2.4px;
-    box-shadow: 3px 4px 0 var(--soft);
-    font-size: 0.9375rem;
+    font-size: var(--text-list);
   }
 
   /* Tags: told apart by fill, and the word is always there. */
@@ -336,9 +502,9 @@
     justify-self: start;
     height: 1.5rem;
     padding: 0 0.55rem;
-    border: 2px solid var(--ink);
+    border: var(--bw-sm) solid var(--ink);
     border-radius: 999px;
-    font: italic 800 0.78rem/1 var(--font-display);
+    font: italic 800 var(--text-meta) / 1 var(--font-display);
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
@@ -374,7 +540,8 @@
 
   /* Screentone: the big cards' hard shadow is printed as dots, the way manga
      is shaded. Buttons keep the solid shadow, so a solid shadow still means
-     "press this". Flat dots in one tone: a pattern, not a fade. */
+     "press this". The dots are the --tone token; stamps and section titles
+     use it too. */
   .card.major {
     position: relative;
     border: var(--bw) solid var(--ink);
@@ -388,17 +555,20 @@
     translate: 8px 9px;
     border-radius: var(--r-card);
     pointer-events: none;
-    background:
-      radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 0 0 / 5px 5px,
-      radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 2.5px 2.5px / 5px 5px;
+    background: var(--tone);
   }
 
   .card.pre {
-    border: 2px dashed var(--line);
+    border: var(--bw-sm) dashed var(--line);
+  }
+
+  /* A step under the "Education" heading above it. */
+  .card.pre .release-title {
+    font-size: var(--text-lead);
   }
 
   .sec {
-    padding-block: 1.5rem;
+    padding-block: var(--s-6);
   }
 
   .sec-title {
@@ -407,13 +577,13 @@
   }
 
   .sec-title + * {
-    margin-top: 0.9rem;
+    margin-top: var(--s-4);
   }
 
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: var(--s-1);
   }
 
   .chips li {
@@ -421,14 +591,14 @@
     border-radius: 999px;
     background: var(--chip);
     color: var(--ink-2);
-    font: 600 0.8125rem/1.4 var(--font-body);
+    font: 600 var(--text-meta) / 1.4 var(--font-body);
   }
 
   .acts {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem;
+    gap: var(--s-2);
   }
 
   /* Keeps a hyphenated word such as "Full-Stack" on one line. */
@@ -438,10 +608,10 @@
 
   /* Anything still missing. Shown in development only: it never reaches the published site. */
   .todo {
-    padding: 0.75rem 0.9rem;
-    border: 2px dashed var(--violet);
-    border-radius: 12px;
-    font-size: 0.9375rem;
+    padding: var(--s-3) var(--s-4);
+    border: var(--bw-sm) dashed var(--violet);
+    border-radius: var(--r-chip);
+    font-size: var(--text-list);
     font-weight: 500;
     line-height: 1.5;
     color: var(--ink-2);
@@ -455,24 +625,34 @@
   }
 
   /* The reaction wrappers hold a real link or button, so they lay out the
-     same before and after the Sakuga script defines them. */
+     same before and after the reactions load. A path line keeps its own
+     display (.path). Each wrapper is a layer of its own: a burst is drawn
+     behind its control, inside the wrapper, so it passes under the next
+     control along and not over it. The press itself is the feedback, so the
+     grey flash phones draw on a tap is turned off. */
   rx-link,
+  rx-path,
   rx-copy {
+    position: relative;
     display: inline-block;
+    isolation: isolate;
     vertical-align: middle;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* ========================================================================
      4. Header and footer
      ======================================================================== */
 
-  /* The header stays in view on the one long page. On a phone only the row
-     of links stays: the name row slides out first, which is the negative top
-     (the name row's 3.9rem, less half a rem of air above the links). */
+  /* The header stays in view on the one long page. Until there is room for
+     one row, only the row of links stays: the name row slides out first,
+     which is the negative top (the bar's 1rem of padding, the name row, and
+     the 0.75rem gap under it, less half a rem of air above the links). The
+     name row's height is a token, so nothing here has to guess it. */
   .site-header {
     position: sticky;
-    top: -3.4rem;
-    z-index: 10;
+    top: calc(-1 * (var(--name-row) + var(--s-5)));
+    z-index: var(--z-header);
     background: var(--paper);
     border-bottom: var(--hair) solid var(--line);
   }
@@ -481,13 +661,16 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1rem;
-    padding-block: 0.9rem 0.7rem;
+    gap: var(--s-3) var(--s-4);
+    padding-block: var(--s-4) var(--s-3);
   }
 
   .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--name-row);
     margin-right: auto;
-    font: italic 800 1.3125rem/1.1 var(--font-display);
+    font: italic 800 var(--text-title) / 1.1 var(--font-display);
     letter-spacing: -0.01em;
     text-decoration: none;
   }
@@ -498,30 +681,36 @@
     flex-wrap: wrap;
     flex-basis: 100%;
     order: 3;
-    gap: 0.25rem;
+    gap: var(--s-1);
   }
 
   .nav rx-link {
     flex: 1 1 auto;
   }
 
+  /* Four links still fit one row at 320px. */
   .nav .pill {
     width: 100%;
     justify-content: center;
-    padding-inline: 0.45rem;
+    padding-inline: 0.2rem;
   }
 
   .site-footer .bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.4rem 1.5rem;
-    margin-top: 2rem;
-    padding-block: 1.25rem 2.5rem;
+    gap: var(--s-2) var(--s-6);
+    margin-top: var(--s-7);
+    padding-block: var(--s-5) var(--s-8);
     border-top: var(--hair) solid var(--line);
     color: var(--muted);
-    font: 500 0.8125rem/1.7 var(--font-body);
+    font: 500 var(--text-meta) / 1.7 var(--font-body);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* The footer is already small: its code stays the same size. */
+  .site-footer code {
+    font-size: 1em;
   }
 
   /* ========================================================================
@@ -532,8 +721,8 @@
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem;
-    padding-block: 1.75rem 1.5rem;
+    gap: var(--s-8);
+    padding-block: var(--s-7) var(--s-6);
   }
 
   .hero h1 {
@@ -559,7 +748,7 @@
 
   .lede {
     max-width: 34rem;
-    margin-top: 1.1rem;
+    margin-top: var(--s-4);
     font-size: var(--text-lead);
     line-height: 1.5;
     color: var(--ink-2);
@@ -567,7 +756,7 @@
   }
 
   .where {
-    margin-top: 0.8rem;
+    margin-top: var(--s-3);
     font: 600 var(--text-small) / 1.4 var(--font-body);
     color: var(--muted);
   }
@@ -575,20 +764,20 @@
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.1rem 1.25rem;
-    margin-top: 1.75rem;
+    gap: var(--s-4) var(--s-3); /* both buttons fit one row on a 360px phone */
+    margin-top: var(--s-7);
   }
 
   /* ---- A role or a project: dates, title, where, stack, then its entries ---- */
   .release {
-    padding: 1.15rem 1.15rem 0.9rem;
+    padding: var(--s-5) var(--inset) var(--s-4);
   }
 
   .release-top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.9rem;
+    gap: var(--s-2) var(--s-4);
   }
 
   .dates {
@@ -602,7 +791,7 @@
     border-radius: 999px;
     background: var(--chip);
     color: var(--ink-2);
-    font: 600 0.8125rem/1.4 var(--font-body);
+    font: 600 var(--text-meta) / 1.4 var(--font-body);
   }
 
   .release-title {
@@ -612,91 +801,123 @@
   }
 
   .release-top + .release-title {
-    margin-top: 0.8rem;
+    margin-top: var(--s-3);
   }
 
   .org {
-    margin-top: 0.2rem;
-    font-size: 0.9375rem;
+    margin-top: var(--s-1);
+    font-size: var(--text-list);
     color: var(--ink-2);
   }
 
   .release .chips {
-    margin-top: 0.7rem;
+    margin-top: var(--s-3);
   }
 
   .scope {
-    margin-top: 0.9rem;
-    padding: 0.6rem 0.8rem;
-    border-radius: 12px;
+    margin-top: var(--s-4);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--r-chip);
     background: var(--chip);
-    font-size: 0.9375rem;
+    font-size: var(--text-list);
     line-height: 1.45;
     color: var(--ink-2);
   }
 
   .entries {
-    margin-top: 1rem;
+    margin-top: var(--s-4);
   }
 
   .entries li {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 0.35rem 0.7rem;
-    padding-block: 0.65rem;
+    gap: var(--s-1) var(--s-3);
+    padding-block: var(--s-3);
     border-top: var(--hair) solid var(--line);
-    font-size: 0.9375rem;
+    font-size: var(--text-list);
     line-height: 1.5;
   }
 
   .release > .acts {
-    padding-top: 0.8rem;
+    padding-top: var(--s-3);
     border-top: var(--hair) solid var(--line);
   }
 
   .card.pre.release {
-    padding-bottom: 1.15rem;
+    padding-bottom: var(--s-5);
+  }
+
+  /* A school's seal sits left of its card's text, in full colour on a white
+     tile in both themes, so the navy and maroon hold on the dark page. The
+     name is beside it, so the image is decorative. */
+  .school {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+
+  .school-seal {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: var(--hair) solid var(--line);
+    border-radius: var(--r-control);
+    background: #fff;
+  }
+
+  .school-seal img {
+    width: 2.6rem;
+    height: 2.6rem;
+    object-fit: contain;
   }
 
   /* ---- The sections of the one page ---- */
+  /* A jump lands clear of the header: see scroll-padding-top on html. */
   .band {
-    padding-top: 3.5rem;
+    padding-top: var(--s-10);
   }
 
-  /* A jump lands clear of the header. */
-  .band,
-  #contact {
-    scroll-margin-top: 3.75rem;
-  }
-
-  /* Title cards: each section opens like an anime episode title, paper words
-     on a slanted ink band with the hard shadow. */
+  /* Title cards: each section opens like an anime episode title, words on a
+     slanted band. Ink in the light theme; lilac in the dark one, where a
+     white band would outshine the headline. A title cannot be pressed, so the
+     shadow behind the band is screentone. */
   .band-title {
     position: relative;
     z-index: 0;
     width: fit-content;
     margin-left: 0.22em;
     padding: 0.08em 0.55em 0.16em 0.42em;
-    color: var(--paper);
+    color: var(--title-ink);
     font: italic 800 var(--text-page) / 1.1 var(--font-display);
     letter-spacing: -0.02em;
   }
 
-  .band-title::before {
+  .band-title::before,
+  .band-title::after {
     content: "";
     position: absolute;
-    z-index: -1;
     inset: 0;
     border-radius: 6px;
-    background: var(--ink);
-    box-shadow: var(--shadow);
     transform: skewX(-12deg);
+  }
+
+  .band-title::before {
+    z-index: -1;
+    background: var(--title-bg);
+  }
+
+  .band-title::after {
+    z-index: -2;
+    translate: 6px 7px;
+    background: var(--tone);
   }
 
   .band-intro {
     max-width: 36rem;
-    margin-top: 0.7rem;
+    margin-top: var(--s-3);
     font-size: var(--text-lead);
     line-height: 1.5;
     color: var(--ink-2);
@@ -705,24 +926,24 @@
 
   .band > .projects,
   .band > .log {
-    padding-top: 1.6rem;
+    padding-top: var(--s-6);
   }
 
   .band > .log-filter {
-    margin-top: 1.5rem;
+    margin-top: var(--s-6);
   }
 
   .band > .log-filter + .log {
-    padding-top: 1.25rem;
+    padding-top: var(--s-5);
   }
 
   .band > .prose {
     max-width: var(--measure);
-    margin-top: 1.25rem;
+    margin-top: var(--s-5);
   }
 
-  .band.duo {
-    padding-top: 2.25rem;
+  .band.contact {
+    padding-top: var(--s-8);
   }
 
   /* ---- Projects: one preview per project. Its summary, the description of
@@ -730,7 +951,7 @@
      other. ---- */
   .projects {
     display: grid;
-    gap: 1.9rem;
+    gap: var(--s-7);
   }
 
   .project {
@@ -740,7 +961,7 @@
 
   .p-main,
   .p-side {
-    padding: 1.25rem 1.15rem 1.35rem;
+    padding: var(--s-5) var(--inset) var(--s-5);
   }
 
   .p-side {
@@ -748,36 +969,36 @@
   }
 
   .project-title {
-    margin-top: 0.8rem;
-    font: italic 800 1.75rem/1.15 var(--font-display);
+    margin-top: var(--s-3);
+    font: italic 800 var(--text-head) / 1.15 var(--font-display);
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   .p-sum {
-    margin-top: 0.4rem;
+    margin-top: var(--s-2);
     font: 600 var(--text-lead) / 1.4 var(--font-body);
     text-wrap: pretty;
   }
 
   .p-path {
-    margin-top: 1.15rem;
+    margin-top: var(--s-5);
   }
 
   .p-desc {
     max-width: 36rem;
-    margin-top: 0.7rem;
+    margin-top: var(--s-3);
     line-height: 1.6;
     color: var(--ink-2);
     text-wrap: pretty;
   }
 
   .p-path + .p-desc {
-    margin-top: 1.15rem;
+    margin-top: var(--s-5);
   }
 
   .p-label {
-    margin-top: 1.4rem;
+    margin-top: var(--s-6);
     font: 600 var(--text-small) / 1.4 var(--font-body);
     color: var(--muted);
   }
@@ -787,17 +1008,17 @@
   }
 
   .p-label + * {
-    margin-top: 0.55rem;
+    margin-top: var(--s-2);
   }
 
   .p-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: var(--s-2);
   }
 
   .p-none {
-    font-size: 0.9375rem;
+    font-size: var(--text-list);
     color: var(--ink-2);
   }
 
@@ -805,7 +1026,7 @@
   .tag-group li {
     position: relative;
     padding-left: 1.1em;
-    font-size: 0.9375rem;
+    font-size: var(--text-list);
     line-height: 1.5;
   }
 
@@ -819,27 +1040,28 @@
 
   .p-points li + li,
   .tag-group li + li {
-    margin-top: 0.4rem;
+    margin-top: var(--s-2);
   }
 
-  /* ---- Path line: what goes wrong, the arrow, what happens instead. The
-     arrow is a button that plays the line as a short cut. ---- */
+  /* ---- Path line: what goes wrong, a play button, what happens instead. The
+     button plays the line as a short cut, so it carries a play triangle and
+     not an arrow that could be read as "open". ---- */
   .path {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.7rem;
+    gap: var(--s-3);
     text-align: center;
   }
 
   .path .from {
-    font: 600 1rem/1.3 var(--font-body);
+    font: 600 var(--text-body) / 1.3 var(--font-body);
     color: var(--muted);
   }
 
   .path .to {
     display: inline-block;
-    font: italic 800 1.5rem/1.15 var(--font-display);
+    font: italic 800 var(--text-title) / 1.15 var(--font-display);
     letter-spacing: -0.01em;
     color: var(--ink);
     text-wrap: balance;
@@ -850,15 +1072,11 @@
   }
 
   /* On a project card: stacked and left-aligned, so the word lands in the
-     space right of the arrow. */
+     space right of the button. */
   .path.stack {
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: var(--s-2);
     text-align: left;
-  }
-
-  .path.stack .to {
-    font-size: 1.3125rem;
   }
 
   /* In a page header: left-aligned, and a row when wide. */
@@ -883,9 +1101,9 @@
   .cut-btn svg {
     width: 1.2rem;
     height: 1.2rem;
-    fill: var(--accent);
+    fill: var(--pri);
     stroke: var(--ink);
-    stroke-width: 2.6;
+    stroke-width: 2.4;
     stroke-linejoin: round;
   }
 
@@ -894,18 +1112,95 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.9rem 1.25rem;
+    gap: var(--s-4) var(--s-5);
   }
 
-  sakuga-tabs::part(tab) {
-    padding: 10px 9px;
+  /* Tabs: one box of real buttons, and a raised tab that sits over the one
+     that is selected. On a phone the box takes the row and the tabs share it,
+     whatever its width. Each tab reserves the width of its bold label (the
+     ::after), so choosing one does not nudge the rest. */
+  .tabs {
+    position: relative;
+    display: flex;
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    border: var(--bw) solid var(--ink);
+    border-radius: var(--r-control);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  .tabs [role="tab"] {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: calc((var(--tap) - 1.2em) / 2) 0.25rem;
+    border-left: var(--bw-sm) solid var(--ink);
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 14px;
+    font: 600 var(--text-small) / 1.2 var(--font-body);
+    white-space: nowrap;
+    cursor: pointer;
   }
 
-  /* Until the Sakuga script defines the tabs there is nothing to press. */
-  .log-filter:has(sakuga-tabs:not(:defined)) {
+  .tabs [role="tab"]::after {
+    content: attr(data-label);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 800;
+  }
+
+  /* The ring sits inside the tab, where the box's outline cannot hide it. */
+  .tabs [role="tab"]:focus-visible {
+    outline-offset: -5px;
+    border-radius: 9px;
+  }
+
+  /* The fill under the pointer follows the box's corners. */
+  .tabs [role="tab"]:first-of-type {
+    border-radius: calc(var(--r-control) - var(--bw)) 0 0 calc(var(--r-control) - var(--bw));
+  }
+
+  .tabs [role="tab"]:last-of-type {
+    border-radius: 0 calc(var(--r-control) - var(--bw)) calc(var(--r-control) - var(--bw)) 0;
+  }
+
+  .tabs [role="tab"]:first-of-type,
+  .tabs [role="tab"][aria-selected="true"],
+  .tabs [role="tab"][aria-selected="true"] + [role="tab"] {
+    border-left-color: transparent;
+  }
+
+  .tabs [role="tab"][aria-selected="true"] {
+    font-weight: 800;
+    translate: 0 -5px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tabs [role="tab"] {
+      transition: translate 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+  }
+
+  /* The raised tab. A script measures the selected tab and places it, so it
+     is not shown until that has happened. */
+  .tabs-ind {
+    position: absolute;
+    top: -11px;
+    bottom: -1px;
+    left: 0;
+    width: 10px;
+    margin-left: calc(-1 * var(--bw));
+    border: var(--bw) solid var(--ink);
+    border-bottom: 0;
+    border-radius: calc(var(--r-control) + 1px) calc(var(--r-control) + 1px) 0 0;
+    background: var(--card);
+    will-change: transform, width;
+  }
+
+  .tabs-ind:not([data-set]) {
     display: none;
   }
 
@@ -918,36 +1213,36 @@
   .rel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.8rem;
+    row-gap: var(--s-3);
   }
 
   .rel + .rel {
-    margin-top: 1.9rem;
+    margin-top: var(--s-7);
   }
 
   .rel-key {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 0.9rem;
+    gap: var(--s-2) var(--s-4);
   }
 
   /* A role's entries, grouped under their tag. */
   .tag-groups {
-    margin-top: 1rem;
+    margin-top: var(--s-4);
   }
 
   .tag-group {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: 0.45rem 0.7rem;
-    padding-block: 0.8rem;
+    gap: var(--s-2) var(--s-3);
+    padding-block: var(--s-3);
     border-top: var(--hair) solid var(--line);
   }
 
   .tag-group:last-child {
-    padding-bottom: 0.25rem;
+    padding-bottom: var(--s-1);
   }
 
   .tag-group h4 {
@@ -957,32 +1252,33 @@
   }
 
   .group {
-    padding-top: 2rem;
+    padding-top: var(--s-7);
   }
 
   .group > .sec-title {
-    margin-bottom: 1.4rem;
-    padding-bottom: 0.5rem;
+    margin-bottom: var(--s-6);
+    padding-bottom: var(--s-2);
     border-bottom: var(--hair) solid var(--line);
   }
 
   /* The filter shows one tag at a time. The markup never changes: the chosen
-     tag is one attribute on the log, and these rules do the hiding. */
+     tag is one attribute on the log, and these rules do the hiding. Only the
+     roles are filtered (the log's own children): Education has no tags, so it
+     stays. */
   .log[data-filter="added"] .tag-group:not([data-tag="added"]),
   .log[data-filter="changed"] .tag-group:not([data-tag="changed"]),
   .log[data-filter="fixed"] .tag-group:not([data-tag="fixed"]),
   .log[data-filter="security"] .tag-group:not([data-tag="security"]),
-  .log[data-filter="added"] .rel:not(:has(.tag-group[data-tag="added"])),
-  .log[data-filter="changed"] .rel:not(:has(.tag-group[data-tag="changed"])),
-  .log[data-filter="fixed"] .rel:not(:has(.tag-group[data-tag="fixed"])),
-  .log[data-filter="security"] .rel:not(:has(.tag-group[data-tag="security"])),
-  .log[data-filter]:not([data-filter="all"]) .group {
+  .log[data-filter="added"] > .rel:not(:has(.tag-group[data-tag="added"])),
+  .log[data-filter="changed"] > .rel:not(:has(.tag-group[data-tag="changed"])),
+  .log[data-filter="fixed"] > .rel:not(:has(.tag-group[data-tag="fixed"])),
+  .log[data-filter="security"] > .rel:not(:has(.tag-group[data-tag="security"])) {
     display: none;
   }
 
   /* ---- About ---- */
   .prose {
-    font-size: 1.0625rem;
+    font-size: var(--text-prose);
     font-weight: 400;
     line-height: 1.65;
   }
@@ -990,23 +1286,141 @@
   .prose p + p,
   .prose p + .todo,
   .prose .todo + p {
-    margin-top: 1rem;
+    margin-top: var(--s-4);
   }
 
-  /* ---- Stack and Contact ---- */
-  .duo {
+  /* ---- Stack: a carousel of icons, in seven groups. The strip is a plain
+     sideways scroller, so a swipe, the arrow keys and scripting-off all work.
+     With scripting on it drifts on its own (components/stack-carousel.tsx).
+     Icons are flat ink, like the rest of the page; the name is always under
+     the icon. ---- */
+  .stk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+  }
+
+  .stk-ctl {
+    display: flex;
+    gap: var(--s-2);
+  }
+
+  .stk-head + .stk-view {
+    margin-top: var(--s-4);
+  }
+
+  .stk-view {
+    padding-block: var(--s-4) var(--s-5);
+    border-block: var(--hair) solid var(--line);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+
+  /* Once the script is running, the controls move it and the bar goes. */
+  .stk-view[data-live] {
+    scrollbar-width: none;
+  }
+
+  .stk-view[data-live]::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stk-view {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* While it drifts, the snap and the smooth scroll are off. */
+  .stk-view[data-drift] {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+
+  .stk-track {
+    display: flex;
+    width: max-content;
+  }
+
+  .stk-group {
+    margin-right: var(--s-6);
+    padding-right: var(--s-6);
+    border-right: var(--hair) solid var(--line);
+    scroll-snap-align: start;
+  }
+
+  /* The second copy of the groups is only there for the drift to loop on. */
+  .stk-view:not([data-drift]) .stk-clone {
+    display: none;
+  }
+
+  .stk-group:last-child,
+  .stk-view:not([data-drift]) .stk-last {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .stk-label {
+    font: 600 var(--text-small) / 1.4 var(--font-body);
+    color: var(--muted);
+  }
+
+  .stk-tiles {
+    display: flex;
+    gap: var(--s-2);
+    margin-top: var(--s-3);
+  }
+
+  .stk-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-2);
+    width: 5.25rem;
+    text-align: center;
+  }
+
+  .stk-icon {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0 1.5rem;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: var(--hair) solid var(--line);
+    border-radius: var(--r-control);
+    background: var(--card);
+    color: var(--ink);
   }
 
-  /* Key and value lists: the stack, the facts of a case study. */
+  .stk-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: currentColor;
+  }
+
+  /* No icon: letters. */
+  .stk-mark {
+    font: italic 800 var(--text-body) / 1 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .stk-name {
+    font: 600 var(--text-meta) / 1.3 var(--font-body);
+    color: var(--ink-2);
+    text-wrap: balance;
+  }
+
+  /* ---- Contact ---- */
+
+  /* Key and value lists: the facts of a case study. */
   .kv > div {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: baseline;
-    gap: 0.1rem 0.75rem;
-    padding: 0.7rem 1rem;
+    gap: var(--s-1) var(--s-3);
+    padding: var(--s-3) var(--inset);
   }
 
   .kv > div + div {
@@ -1019,20 +1433,21 @@
   }
 
   .kv dd {
-    font-size: 0.9375rem;
+    font-size: var(--text-list);
   }
 
   .contact-card {
-    padding: 1.15rem;
+    max-width: 34rem;
+    padding: var(--s-5) var(--inset);
   }
 
   .contact-mail {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem 0.8rem;
-    margin-top: 0.35rem;
-    font: italic 800 1.1875rem/1.3 var(--font-display);
+    gap: var(--s-2) var(--s-3);
+    margin-top: var(--s-1);
+    font: italic 800 var(--text-lead) / 1.3 var(--font-display);
     letter-spacing: -0.01em;
     overflow-wrap: anywhere;
   }
@@ -1043,7 +1458,7 @@
   }
 
   .contact-card .acts {
-    margin-top: 1.4rem;
+    margin-top: var(--s-6);
   }
 
   /* ---- Not found ---- */
@@ -1051,8 +1466,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem 1.25rem;
-    padding-block: 3.5rem 2rem;
+    gap: var(--s-4) var(--s-5);
+    padding-block: var(--s-10) var(--s-7);
   }
 
   .lost > * {
@@ -1060,36 +1475,21 @@
   }
 
   /* ========================================================================
-     6. Résumé: one plain sheet, sized in em so print can scale it. It stays
-     light in the dark theme because it shows what prints, and nothing in it
-     reacts.
+     6. Résumé: one plain sheet, sized in em so print can scale it. It is the
+     page /resume.pdf is printed from (scripts/resume-pdf.mjs) and nothing
+     links to it. It stays light in the dark theme because it shows what
+     prints, and nothing in it reacts. A sheet of paper: outlined, and no
+     shadow, because it is not pressed.
      ======================================================================== */
-  .resume-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    max-width: 794px;
-    margin-inline: auto;
-    padding-block: 1.75rem 1.5rem;
-  }
-
-  .resume-bar p {
-    font-size: var(--text-small);
-    color: var(--muted);
-  }
-
   .sheet {
     max-width: 794px;
-    margin: 0 auto 3.5rem;
-    padding: 1.5rem 1.25rem;
+    margin: var(--s-7) auto var(--s-10);
+    padding: var(--s-6) var(--s-5);
     border: var(--bw) solid var(--ink);
     border-radius: var(--r-card);
     background: #fff;
     color: var(--ink);
     color-scheme: light;
-    box-shadow: var(--shadow);
     font: 400 0.8125rem/1.45 var(--font-body);
   }
 
@@ -1193,12 +1593,12 @@
      studies can come back in this look.
      ======================================================================== */
   .cs {
-    padding-top: 2rem;
+    padding-top: var(--s-7);
   }
 
   /* The step diagram: numbered boxes joined by arrows, read as an ordered list. */
   .flow {
-    padding: 1rem 1.1rem 1.25rem;
+    padding: var(--s-4) var(--s-4) var(--s-5);
   }
 
   .flow figcaption {
@@ -1207,7 +1607,7 @@
   }
 
   .flow ol {
-    margin-top: 0.9rem;
+    margin-top: var(--s-4);
     counter-reset: step;
   }
 
@@ -1231,19 +1631,19 @@
   .step {
     display: flex;
     align-items: baseline;
-    gap: 0.6rem;
+    gap: var(--s-2);
     max-width: 100%;
-    padding: 0.5rem 0.8rem;
-    border: 2.4px solid var(--ink);
-    border-radius: 12px;
+    padding: var(--s-2) var(--s-3);
+    border: var(--bw-sm) solid var(--ink);
+    border-radius: var(--r-chip);
     background: var(--card);
-    box-shadow: 3px 4px 0 var(--soft);
-    font: 600 0.9375rem/1.4 var(--font-body);
+    box-shadow: var(--shadow-xs);
+    font: 600 var(--text-list) / 1.4 var(--font-body);
   }
 
   .step::before {
     content: counter(step);
-    font: italic 800 1.0625rem/1 var(--font-display);
+    font: italic 800 var(--text-body) / 1 var(--font-display);
     color: var(--muted);
   }
 
@@ -1251,14 +1651,9 @@
      8. Wider layouts
      ======================================================================== */
   @media (min-width: 34rem) {
-    .site-header {
-      top: 0;
-    }
-
+    /* Still its own row, but the links stop stretching. */
     .nav {
-      flex-basis: auto;
-      order: 0;
-      gap: 0.4rem;
+      gap: var(--s-2);
     }
 
     .nav rx-link {
@@ -1271,12 +1666,18 @@
     }
 
     .sheet {
-      padding: 2.5rem 2.75rem;
+      padding: var(--s-8) var(--s-9);
     }
 
-    sakuga-tabs::part(tab) {
-      padding: 10px 15px;
-      font-size: 15px;
+    .tabs {
+      display: inline-flex;
+      flex: none;
+    }
+
+    .tabs [role="tab"] {
+      flex: none;
+      padding-inline: 0.9375rem;
+      font-size: var(--text-list);
     }
 
     .entries li,
@@ -1291,73 +1692,76 @@
     .path.row {
       flex-flow: row wrap;
       align-items: center;
-      gap: 0.6rem 0.9rem;
-    }
-
-    .path.row .cut-btn svg {
-      rotate: -90deg;
+      gap: var(--s-2) var(--s-4);
     }
   }
 
-  @media (min-width: 46rem) {
-    :root {
-      --text-display: 3.375rem;
-      --text-page: 2.5rem;
+  /* The name, the links and the theme button fit one row from here (four
+     links need about 40rem), so the whole header stays. */
+  @media (min-width: 42rem) {
+    .site-header {
+      top: 0;
     }
 
+    .nav {
+      flex-basis: auto;
+      order: 0;
+    }
+  }
+
+  /* The wide type sizes and --inset are set beside the tokens. */
+  @media (min-width: 46rem) {
     .hero {
-      padding-block: 3rem 2rem;
+      padding-block: var(--s-9) var(--s-7);
     }
 
     .rel {
       grid-template-columns: 9.75rem minmax(0, 46rem);
       align-items: start;
-      column-gap: 1.25rem;
+      column-gap: var(--s-5);
     }
 
     .rel-key {
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.65rem;
-      padding-top: 1.1rem;
+      gap: var(--s-3);
+      padding-top: var(--s-4);
     }
 
     .release {
-      padding: 1.35rem 1.5rem 1rem;
+      padding-block: var(--s-5) var(--s-4);
     }
 
     .card.pre.release {
-      padding-bottom: 1.35rem;
-    }
-
-    .project {
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      padding-bottom: var(--s-5);
     }
 
     .p-main,
     .p-side {
-      padding: 1.6rem 1.75rem 1.75rem;
-    }
-
-    .p-side {
-      border-top: 0;
-      border-left: var(--hair) solid var(--line);
+      padding-block: var(--s-6) var(--s-7);
     }
 
     .sheet {
-      padding: 3.25rem 3.5rem;
+      padding: var(--s-10) var(--s-10);
     }
   }
 
   @media (min-width: 58rem) {
     .hero {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-columns: var(--split);
       align-items: center;
-      gap: 3rem;
+      gap: var(--s-9);
     }
 
-    .duo {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    /* A project splits here and not at 46rem, where its columns would be
+       under 24rem. */
+    .project {
+      grid-template-columns: var(--split);
+    }
+
+    .p-side {
+      border-top: 0;
+      border-left: var(--hair) solid var(--line);
     }
 
     /* Speed lines: printed focus lines behind the current-role card, only
@@ -1389,8 +1793,22 @@
     .hero .sec-title {
       width: fit-content;
       margin-left: -0.5rem;
-      padding-inline: 0.5rem;
+      padding-inline: var(--s-2);
       background: var(--paper);
+    }
+  }
+
+  /* A finger needs a bigger target than a pointer (--tap grows beside the
+     tokens). Last, so it wins over the widths above. */
+  @media (pointer: coarse) {
+    /* Between two steps on purpose: four finger-sized links still fit one row at 320px. */
+    .nav {
+      gap: 0.375rem;
+    }
+
+    .site-footer a {
+      display: inline-block;
+      padding-block: var(--s-2);
     }
   }
 }
@@ -1406,7 +1824,8 @@
   }
 }
 
-/* Printing prints the résumé sheet only, on one A4 page. */
+/* Printing prints the résumé sheet only, on one A4 page. This is how
+   /resume.pdf is made (pnpm resume:pdf). */
 @page {
   size: A4;
   margin: 14mm;
@@ -1425,9 +1844,8 @@
 
   .site-header,
   .site-footer,
-  .resume-bar,
   .skip-link,
-  canvas.sakuga-fx {
+  canvas[data-vfx] {
     display: none !important;
   }
 

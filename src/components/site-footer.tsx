@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/arrow";
 import { build, formatDay } from "@/lib/site";
 
 export function SiteFooter() {
@@ -22,7 +23,7 @@ export function SiteFooter() {
           </span>
           <span>
             <a href="#top">
-              Back to top <span aria-hidden="true">↑</span>
+              Back to top <Arrow to="up" />
             </a>
           </span>
         </div>

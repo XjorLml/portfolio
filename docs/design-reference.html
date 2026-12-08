@@ -63,33 +63,66 @@
   --violet:    light-dark(#5A4FD8, #AAA5FF);  /* focus ring, TODO boxes */
   --soft:      light-dark(#B8B3FF, #4F48C4);  /* hard shadows, highlights */
   --pri:       light-dark(#8F8DF7, #8F8DF7);  /* the main button */
-  --accent:    light-dark(#FF5FA8, #FF74B4);  /* wedges, the arrow. Never text. */
+  --accent:    light-dark(#FF5FA8, #FF74B4);  /* wedges, the Security tag. Never text. */
   --on-pri:    light-dark(#1D1A4A, #1D1A4A);  /* label on --pri */
   --on-accent: light-dark(#1D1A4A, #1D1A4A);  /* label on --accent */
+  --edge:      light-dark(#8581BD, #716CB8);  /* outline of a quiet control: pills, round buttons. 3:1 or better */
+  --title-bg:  light-dark(#1D1A4A, #8F8DF7);  /* the band behind a section title */
+  --title-ink: light-dark(#FFFFFF, #1D1A4A);  /* the words on it */
 
   /* Type: an extra-bold italic for display, a plain sans for reading. */
   --font-display: "Nunito", "Avenir Next", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --text-display: 2.25rem;    /* hero headline on phones; 3.375rem when wide */
-  --text-page:    2.125rem;   /* page titles */
-  --text-title:   1.375rem;   /* card and section titles */
-  --text-lead:    1.125rem;
+  --text-page:    1.875rem;   /* section and page titles; 2.5rem when wide */
+  --text-head:    1.75rem;    /* a project's name */
+  --text-title:   1.375rem;   /* card and section titles, the name */
+  --text-lead:    1.125rem;   /* the lede, buttons, the address */
+  --text-prose:   1.0625rem;  /* long reading: About, a case study */
   --text-body:    1rem;
-  --text-small:   0.875rem;
+  --text-list:    0.9375rem;  /* lists and the text inside cards */
+  --text-small:   0.875rem;   /* pills, dates, labels */
+  --text-meta:    0.8125rem;  /* chips, tags, the footer */
 
-  /* Shape: two outline weights and one hard shadow. No blur anywhere. */
+  /* Shape: three outline weights and one hard shadow. No blur anywhere.
+     A solid shadow means "press this". Things that are only printed (cards,
+     stamps, section titles) get the dotted screentone instead. */
   --bw:        3px;                       /* thick ink outline: controls, a role */
+  --bw-sm:     2px;                       /* tags, the small stamp, dashed boxes */
   --hair:      1.5px;                     /* thin line: every other card and list */
-  --r-control: 15px;
+  --r-control: 15px;                      /* buttons, the tabs, icon tiles */
   --r-card:    18px;
+  --r-chip:    12px;                      /* stamps, the scope line, TODO boxes */
   --shadow:    6px 7px 0 var(--soft);
   --shadow-sm: 4px 5px 0 var(--soft);
+  --shadow-xs: 3px 4px 0 var(--soft);
+  --shadow-hover:    6px 7px 0 var(--violet);   /* the same shadows under the pointer */
+  --shadow-sm-hover: 4px 5px 0 var(--violet);
+  --tone:                                 /* screentone: flat dots in one tone, a pattern and not a fade */
+    radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 0 0 / 5px 5px,
+    radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 2.5px 2.5px / 5px 5px;
+
+  /* Space: one scale for every margin, padding and gap between parts. The
+     values inside a small part (a chip, a tag, a stamp, a button) are its own. */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.25rem;
+  --s-6: 1.5rem; --s-7: 2rem;  --s-8: 2.5rem; --s-9: 3rem; --s-10: 3.5rem;
 
   /* Layout */
   --wrap:    66rem;
   --measure: 42rem;                       /* reading column for case studies */
-  --pad:     1.25rem;
+  --pad:     var(--s-5);
+  --inset:   var(--s-5);                  /* from a card's edge to its text; --s-6 when wide */
+  --split:   minmax(0, 1.12fr) minmax(0, .88fr);   /* every two-column block */
+  --tap:     2.25rem;                     /* height of a pill or round button; 2.75rem for a finger */
+  --name-row: var(--tap);                 /* the header's first row: the name and the theme button */
+  --header-h: calc(var(--tap) + 2.25rem); /* what stays stuck to the top, with air for a focus ring */
+
+  /* Layers */
+  --z-header:  10;
+  --z-overlay: 20;                        /* a tooltip or toast, when there is one */
+  --z-skip:    30;                        /* the skip link */
+  --z-fx:      40;                        /* the effects canvas: over everything, takes no presses */
 
   /* Sakuga's own variables, pointed at the tokens above. */
   --sk-card: var(--card); --sk-ink: var(--ink); --sk-dim: var(--muted); --sk-soft: var(--soft);
@@ -102,7 +135,7 @@
 /* Options switched from the reference bar. The theme button in the site
    header sets the same attribute. Light is the default on every visit; dark
    is only ever the reader's own choice. */
-.site[data-theme="dark"]  { color-scheme: dark; }
+.site[data-theme="dark"]  { color-scheme: dark; font-weight: 400; }   /* light text on dark spreads, so it is set a weight lighter */
 .site[data-accent="tangerine"] { --accent: light-dark(#FF8A3D, #FF9A57); }
 .site[data-accent="mint"]      { --accent: light-dark(#22C7B5, #3DD9C8); }
 .site[data-type="figtree"] {
@@ -170,6 +203,11 @@ html:not(.js) [data-theme-toggle] { display: none; }   /* it needs scripting */
 .site[data-active="tokens"] .site-header,
 .site[data-active="tokens"] .site-footer { display: none; }
 body.fx-off canvas.sakuga-fx { visibility: hidden; }
+canvas.sakuga-fx { z-index: 40 !important; }   /* --z-fx. The canvas is outside .site, so the number is written out. */
+/* A jump, or the keyboard's focus, lands clear of the stuck header: --header-h,
+   written out because html is outside .site. In the real site it is the token. */
+html { scroll-padding-top: calc(var(--ref-h, 0px) + 4.5rem); }
+@media (pointer: coarse) { html { scroll-padding-top: calc(var(--ref-h, 0px) + 5rem); } }
 
 /* ==========================================================================
    3. THE SITE
@@ -184,14 +222,15 @@ body.fx-off canvas.sakuga-fx { visibility: hidden; }
 }
 .site ::selection { background: var(--soft); color: var(--ink); }
 /* Resets use :where() so they carry no specificity and any class overrides them. */
-:where(.site) :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+:where(.site) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; }
 :where(.site) :where(ul, ol) { padding: 0; list-style: none; }
 :where(.site) a {
   color: inherit;
-  text-decoration: underline 2px var(--soft); text-underline-offset: .2em;
+  text-decoration: underline 2px var(--violet); text-underline-offset: .2em;
 }
-:where(.site) a:hover { text-decoration-color: var(--violet); }
+:where(.site) a:hover { text-decoration-thickness: 3px; }
 .site :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+.arr { flex: none; width: 1em; height: 1em; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }   /* the one drawn arrow, turned for each use */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .wrap { max-width: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
@@ -205,10 +244,19 @@ body.fx-off canvas.sakuga-fx { visibility: hidden; }
   padding: .875rem 1.75rem;
   border: var(--bw) solid var(--ink); border-radius: var(--r-control);
   background: var(--card); color: var(--ink); box-shadow: var(--shadow);
-  font: italic 800 1.1875rem/1.1 var(--font-display); letter-spacing: -.01em;
+  font: italic 800 var(--text-lead)/1.1 var(--font-display); letter-spacing: -.01em;
   text-decoration: none; cursor: pointer; user-select: none; touch-action: manipulation;
 }
 .sk-btn.primary { background: var(--pri); color: var(--on-pri); }
+/* Under the pointer the shadow turns violet; while pressed the fill changes.
+   Neither is a movement, so both hold under reduced motion and before the
+   reactions load. */
+@media (hover: hover) {
+  .sk-btn:hover { box-shadow: var(--shadow-hover); }
+  .cut-btn:hover { box-shadow: var(--shadow-sm-hover); }
+}
+.sk-btn:active, .cut-btn:active, .pill:active, .icon-btn:active { background: var(--chip); }
+.sk-btn.primary:active { background: var(--soft); }
 .sk-btn .dl-icon { flex: none; width: 1.15rem; height: 1.15rem; margin-right: .5rem; }   /* the down icon, before the word */
 .sk-btn.inv { background: var(--ink); color: var(--card); box-shadow: none; }  /* the impact frame */
 sakuga-button::part(button) { font-family: var(--font-display); }
@@ -216,36 +264,42 @@ sakuga-button::part(button) { font-family: var(--font-display); }
 /* Pill: every quieter link. */
 .pill {
   display: inline-flex; align-items: center; gap: .4rem;
-  min-height: 2.25rem; padding: 0 .9rem;
-  border: var(--hair) solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink);
+  min-height: var(--tap); padding: 0 .9rem;
+  border: var(--hair) solid var(--edge); border-radius: 999px; background: var(--card); color: var(--ink);
   font: 600 var(--text-small)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer;
 }
 .pill:hover, .pill[aria-current] { border-color: var(--ink); }
-.pill[aria-current] { box-shadow: 3px 3px 0 var(--soft); }   /* the page, or the section, you are on */
+.pill[aria-current] { background: var(--chip); }   /* the page, or the section, you are on. No shadow: it is a state, not a second button. */
 
-/* The theme button: a pill with a drawn half-moon and no words. */
+/* Round buttons: the theme button (a sun in light, a moon in dark) and the carousel's. */
 .icon-btn {
-  display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0;
-  border: var(--hair) solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer;
+  display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0;
+  border: var(--hair) solid var(--edge); border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer;
 }
-.icon-btn:hover { border-color: var(--ink); }
+.icon-btn:hover, .icon-btn[aria-pressed="true"] { border-color: var(--ink); }
 .icon-btn svg { width: 1.125rem; height: 1.125rem; }
+.site[data-theme="dark"] [data-theme-toggle] .i-sun, .site:not([data-theme="dark"]) [data-theme-toggle] .i-moon { display: none; }
 
-/* Stamp: a tilted sticker. Only for "Now" and the 404. */
+/* Stamp: a tilted sticker. Only for "Now" and the 404. It cannot be pressed,
+   so its shadow is screentone. The tilt makes it a layer of its own, so the
+   fill and outline are drawn by ::after and the dots by ::before behind it. */
 .stamp {
-  display: inline-flex; align-items: center; padding: .3rem .7rem;
-  border: var(--bw) solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink);
-  box-shadow: var(--shadow-sm); rotate: -2deg;
-  font: italic 800 1.125rem/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: tabular-nums;
+  --edge-w: var(--bw); --drop: 4px 5px;
+  position: relative; display: inline-flex; align-items: center; padding: .3rem .7rem;
+  border: var(--edge-w) solid transparent; color: var(--ink); rotate: -2deg;
+  font: italic 800 var(--text-lead)/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: tabular-nums;
   text-decoration: none; white-space: nowrap;
 }
-.stamp.sm { padding: .25rem .55rem; border-width: 2.4px; box-shadow: 3px 4px 0 var(--soft); font-size: .9375rem; }
+.stamp::before, .stamp::after { content: ""; position: absolute; inset: calc(-1 * var(--edge-w)); border-radius: var(--r-chip); pointer-events: none; }
+.stamp::before { z-index: -2; translate: var(--drop); background: var(--tone); }
+.stamp::after { z-index: -1; border: var(--edge-w) solid var(--ink); background: var(--card); }
+.stamp.sm { --edge-w: var(--bw-sm); --drop: 3px 4px; padding: .25rem .55rem; font-size: var(--text-list); }
 
 /* Tags: told apart by fill, and the word is always there. */
 .tag {
   justify-self: start; display: inline-flex; align-items: center; height: 1.5rem; padding: 0 .55rem;
-  border: 2px solid var(--ink); border-radius: 999px;
-  font: italic 800 .78rem/1 var(--font-display); letter-spacing: .01em; white-space: nowrap;
+  border: var(--bw-sm) solid var(--ink); border-radius: 999px;
+  font: italic 800 var(--text-meta)/1 var(--font-display); letter-spacing: .01em; white-space: nowrap;
 }
 .tag.added    { background: var(--ink); color: var(--paper); }
 .tag.changed  { background: var(--card); color: var(--ink); }
@@ -255,40 +309,44 @@ sakuga-button::part(button) { font-family: var(--font-display); }
 /* Cards: thick outline and shadow for the current role and each project, a thin line for the rest, dashed for education. */
 .card { border: var(--hair) solid var(--line); border-radius: var(--r-card); background: var(--card); }
 .card.major { border: var(--bw) solid var(--ink); box-shadow: var(--shadow); }
-.card.pre { border: 2px dashed var(--line); }
+.card.pre { border: var(--bw-sm) dashed var(--line); }
+.card.pre .release-title { font-size: var(--text-lead); }   /* a step under the "Education" heading above it */
 
-.sec { padding-block: 1.5rem; }
+.sec { padding-block: var(--s-6); }
 .sec-title { font: italic 800 var(--text-title)/1.2 var(--font-display); letter-spacing: -.01em; }
-.sec-title span { display: block; margin-top: .25rem; font: 500 .9375rem/1.3 var(--font-body); letter-spacing: 0; color: var(--muted); }
-.sec-title + * { margin-top: .9rem; }
-.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
-.chips li { padding: .2rem .6rem; border-radius: 999px; background: var(--chip); color: var(--ink-2); font: 600 .8125rem/1.4 var(--font-body); }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.sec-title span { display: block; margin-top: var(--s-1); font: 500 var(--text-list)/1.3 var(--font-body); letter-spacing: 0; color: var(--muted); }
+.sec-title + * { margin-top: var(--s-4); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.chips li { padding: .2rem .6rem; border-radius: 999px; background: var(--chip); color: var(--ink-2); font: 600 var(--text-meta)/1.4 var(--font-body); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
 
 /* ---- Header and footer ---- */
-/* The header stays in view on the one long page. On a phone only the row of
-   links stays: the name row slides out first, which is the negative top
-   (the name row's 3.9rem, less half a rem of air above the links).
+/* The header stays in view on the one long page. Until there is room for one
+   row, only the row of links stays: the name row slides out first, which is
+   the negative top (the bar's 1rem of padding, the name row, and the .75rem
+   gap under it, less half a rem of air above the links). The name row's
+   height is a token, so nothing here has to guess it.
    --ref-h is the height of this file's reference bar; in the real site it is 0. */
 .site-header {
-  position: sticky; top: calc(var(--ref-h, 0px) - 3.4rem); z-index: 10;
+  position: sticky; top: calc(var(--ref-h, 0px) - var(--name-row) - var(--s-5)); z-index: var(--z-header);
   background: var(--paper); border-bottom: var(--hair) solid var(--line);
 }
 html:not(.js) .site-header { position: static; }
-.site-header .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding-block: .9rem .7rem; }
-.site .brand { margin-right: auto; font: italic 800 1.3125rem/1.1 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
-.nav { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .25rem; }
-.nav rx-link { flex: 1 1 auto; }                       /* on a phone the three links share one row */
-.nav .pill { width: 100%; justify-content: center; padding-inline: .45rem; }
+.site-header .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); padding-block: var(--s-4) var(--s-3); }
+.site .brand { display: inline-flex; align-items: center; min-height: var(--name-row); margin-right: auto; font: italic 800 var(--text-title)/1.1 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
+.nav { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.nav rx-link { flex: 1 1 auto; }                       /* on a phone the links share one row */
+.nav .pill { width: 100%; justify-content: center; padding-inline: .2rem; }   /* four links still fit one row at 320px */
 .site-footer .bar {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem;
-  margin-top: 2rem; padding-block: 1.25rem 2.5rem; border-top: var(--hair) solid var(--line);
-  font: 500 .8125rem/1.7 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6);
+  margin-top: var(--s-7); padding-block: var(--s-5) var(--s-8); border-top: var(--hair) solid var(--line);
+  font: 500 var(--text-meta)/1.7 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .site code { padding: .1rem .4rem; border-radius: 6px; background: var(--chip); font: 500 .8125em/1.4 var(--font-mono); }
+.site .site-footer code { font-size: 1em; }   /* the footer is already small: its code stays the same size */
 
 /* ---- Home ---- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-block: 1.75rem 1.5rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); padding-block: var(--s-7) var(--s-6); }
 .hero h1 {
   max-width: 17ch;
   font: italic 800 var(--text-display)/1.05 var(--font-display); letter-spacing: -.02em; text-wrap: balance;
@@ -299,193 +357,206 @@ html:not(.js) .site-header { position: static; }
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .hero mark { margin-inline: -.06em; padding-inline: .06em; }
-.lede { margin-top: 1.1rem; max-width: 34rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
-.where { margin-top: .8rem; font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
-.actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 1.1rem 1.25rem; }
+.lede { margin-top: var(--s-4); max-width: 34rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.where { margin-top: var(--s-3); font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
+.actions { margin-top: var(--s-7); display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-3); }   /* both buttons fit one row on a 360px phone */
 
 /* A role or a project: dates, title, where, stack, then its entries. */
-.release { padding: 1.15rem 1.15rem .9rem; }
-.release-top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.release { padding: var(--s-5) var(--inset) var(--s-4); }
+.release-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
 .dates { font: 600 var(--text-small)/1.3 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums; }
-.kind { padding: .15rem .55rem; border-radius: 999px; background: var(--chip); color: var(--ink-2); font: 600 .8125rem/1.4 var(--font-body); }
+.kind { padding: .15rem .55rem; border-radius: 999px; background: var(--chip); color: var(--ink-2); font: 600 var(--text-meta)/1.4 var(--font-body); }
 .release-title { font: italic 800 var(--text-title)/1.2 var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
 .nb { white-space: nowrap; }   /* keeps a hyphenated word on one line */
-.release-top + .release-title { margin-top: .8rem; }
-.org { margin-top: .2rem; font-size: .9375rem; color: var(--ink-2); }
-.release .chips { margin-top: .7rem; }
-.scope { margin-top: .9rem; padding: .6rem .8rem; border-radius: 12px; background: var(--chip); font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
-.entries { margin-top: 1rem; }
+.release-top + .release-title { margin-top: var(--s-3); }
+.org { margin-top: var(--s-1); font-size: var(--text-list); color: var(--ink-2); }
+.release .chips { margin-top: var(--s-3); }
+.scope { margin-top: var(--s-4); padding: var(--s-2) var(--s-3); border-radius: var(--r-chip); background: var(--chip); font-size: var(--text-list); line-height: 1.45; color: var(--ink-2); }
+.entries { margin-top: var(--s-4); }
 .entries li {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem .7rem; align-items: start;
-  padding-block: .65rem; border-top: var(--hair) solid var(--line); font-size: .9375rem; line-height: 1.5;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1) var(--s-3); align-items: start;
+  padding-block: var(--s-3); border-top: var(--hair) solid var(--line); font-size: var(--text-list); line-height: 1.5;
 }
-.release > .acts { padding-top: .8rem; border-top: var(--hair) solid var(--line); }
-.card.pre.release { padding-bottom: 1.15rem; }
+.release > .acts { padding-top: var(--s-3); border-top: var(--hair) solid var(--line); }
+.card.pre.release { padding-bottom: var(--s-5); }
 /* A school's seal sits left of its card's text, in full colour on a white tile in
    both themes, so the navy and maroon hold on the dark page. The name is beside it,
    so the image is decorative. */
-.school { display: flex; align-items: flex-start; gap: .9rem; }
+.school { display: flex; align-items: flex-start; gap: var(--s-4); }
 .school-seal {
   flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem;
-  border: var(--hair) solid var(--line); border-radius: 14px; background: #FFFFFF;
+  border: var(--hair) solid var(--line); border-radius: var(--r-control); background: #FFFFFF;
 }
 .school-seal img { width: 2.6rem; height: 2.6rem; object-fit: contain; }
 .school .release-title { margin: 0; }   /* as in the site, where the reset zeroes every heading */
 
 /* Experience: a role's entries, grouped under their tag. */
-.tag-groups { margin-top: 1rem; }
+.tag-groups { margin-top: var(--s-4); }
 .tag-group {
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem .7rem; align-items: start;
-  padding-block: .8rem; border-top: var(--hair) solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2) var(--s-3); align-items: start;
+  padding-block: var(--s-3); border-top: var(--hair) solid var(--line);
 }
-.tag-group:last-child { padding-bottom: .25rem; }
+.tag-group:last-child { padding-bottom: var(--s-1); }
 .tag-group h4 { display: flex; font-size: 1rem; line-height: 1.5rem; }
-.tag-group li { position: relative; padding-left: 1.1em; font-size: .9375rem; line-height: 1.5; }
+.tag-group li { position: relative; padding-left: 1.1em; font-size: var(--text-list); line-height: 1.5; }
 .tag-group li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
-.tag-group li + li { margin-top: .4rem; }
+.tag-group li + li { margin-top: var(--s-2); }
 
 /* Projects: one preview per project. Its summary, the description of the app
    and its links on one side; how it is built and the stack on the other. */
-.projects { display: grid; gap: 1.9rem; padding-top: .75rem; }
+.projects { display: grid; gap: var(--s-7); padding-top: var(--s-3); }
 .project { display: grid; grid-template-columns: minmax(0, 1fr); }
-.p-main, .p-side { padding: 1.25rem 1.15rem 1.35rem; }
+.p-main, .p-side { padding: var(--s-5) var(--inset) var(--s-5); }
 .p-side { border-top: var(--hair) solid var(--line); }
-.project-title { margin-top: .8rem; font: italic 800 1.75rem/1.15 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
-.p-sum { margin-top: .4rem; font: 600 var(--text-lead)/1.4 var(--font-body); text-wrap: pretty; }
-.p-desc { margin-top: .7rem; max-width: 36rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
-.p-label { margin-top: 1.4rem; font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
+.project-title { margin-top: var(--s-3); font: italic 800 var(--text-head)/1.15 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+.p-sum { margin-top: var(--s-2); font: 600 var(--text-lead)/1.4 var(--font-body); text-wrap: pretty; }
+.p-desc { margin-top: var(--s-3); max-width: 36rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.p-label { margin-top: var(--s-6); font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
 .p-side .p-label:first-child { margin-top: 0; }
-.p-label + * { margin-top: .55rem; }
-.p-links { display: flex; flex-wrap: wrap; gap: .4rem; }
-.p-none { font-size: .9375rem; color: var(--ink-2); }
-.p-points li { position: relative; padding-left: 1.1em; font-size: .9375rem; line-height: 1.5; }
+.p-label + * { margin-top: var(--s-2); }
+.p-links { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.p-none { font-size: var(--text-list); color: var(--ink-2); }
+.p-points li { position: relative; padding-left: 1.1em; font-size: var(--text-list); line-height: 1.5; }
 .p-points li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
-.p-points li + li { margin-top: .4rem; }
+.p-points li + li { margin-top: var(--s-2); }
 /* A link that is still missing. Like a TODO box, it never reaches the published site. */
-.pill.need { border: 2px dashed var(--violet); color: var(--ink-2); cursor: default; }
+.pill.need { border: var(--bw-sm) dashed var(--violet); color: var(--ink-2); cursor: default; }
 .pill.need b { font: 600 .75rem/1 var(--font-mono); color: var(--violet); }
 
-/* Path line: what goes wrong, the arrow, what happens instead. The arrow is a
-   button that plays the line as a short cut. */
-.path { display: inline-flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center; }
-.path .from { font: 600 1rem/1.3 var(--font-body); color: var(--muted); }
-.path .to { display: inline-block; font: italic 800 1.5rem/1.15 var(--font-display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+/* Path line: what goes wrong, a play button, what happens instead. The button
+   plays the line as a short cut, so it carries a play triangle and not an
+   arrow that could be read as "open". */
+.path { display: inline-flex; flex-direction: column; align-items: center; gap: var(--s-3); text-align: center; }
+.path .from { font: 600 var(--text-body)/1.3 var(--font-body); color: var(--muted); }
+.path .to { display: inline-block; font: italic 800 var(--text-title)/1.15 var(--font-display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
 .path.is-playing .from { text-decoration: line-through 3px var(--ink); }
 .cut-btn {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
   border: var(--bw) solid var(--ink); border-radius: 50%; background: var(--card); box-shadow: var(--shadow-sm); cursor: pointer;
 }
-.cut-btn svg { width: 1.2rem; height: 1.2rem; fill: var(--accent); stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
+.cut-btn svg { width: 1.2rem; height: 1.2rem; fill: var(--pri); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
 .path.row { align-items: flex-start; text-align: left; }   /* in a page header: left-aligned, and a row when wide */
 
 /* Key and value lists: the facts of a case study. */
-.kv > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem .75rem; align-items: baseline; padding: .7rem 1rem; }
+.kv > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1) var(--s-3); align-items: baseline; padding: var(--s-3) var(--inset); }
 .kv > div + div { border-top: var(--hair) solid var(--line); }
 .kv dt { font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
-.kv dd { font-size: .9375rem; }
-.contact-card { padding: 1.15rem; max-width: 34rem; }
-.band.contact { padding-top: 2.5rem; }
+.kv dd { font-size: var(--text-list); }
+.contact-card { padding: var(--s-5) var(--inset); max-width: 34rem; }
+.band.contact { padding-top: var(--s-8); }
 
 /* ---- Stack: a carousel of icons, in seven groups. The strip is
    a plain sideways scroller, so a swipe, the arrow keys and scripting-off all
    work. The arrows move it a screen at a time. Icons are flat ink, like the
    rest of the page; the name is always under the icon. ---- */
-.stk-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.stk-ctl { display: flex; gap: .4rem; }
+.stk-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.stk-ctl { display: flex; gap: var(--s-2); }
 html:not(.js) .stk-ctl { display: none; }
 .icon-btn:disabled { opacity: .38; cursor: default; }
-.icon-btn:disabled:hover { border-color: var(--line); }
+.icon-btn:disabled:hover { border-color: var(--edge); }
 .stk-view {
-  margin-top: .9rem; padding-block: 1.1rem 1.25rem; border-block: var(--hair) solid var(--line);
+  margin-top: var(--s-4); padding-block: var(--s-4) var(--s-5); border-block: var(--hair) solid var(--line);
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
 }
 html.js .stk-view { scrollbar-width: none; }
 html.js .stk-view::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: no-preference) { .stk-view { scroll-behavior: smooth; } }
 .stk-track { display: flex; width: max-content; }
-.stk-group { padding-right: 1.5rem; margin-right: 1.5rem; border-right: var(--hair) solid var(--line); scroll-snap-align: start; }
+.stk-group { padding-right: var(--s-6); margin-right: var(--s-6); border-right: var(--hair) solid var(--line); scroll-snap-align: start; }
 .stk-group:last-child { padding-right: 0; margin-right: 0; border-right: 0; }
 .stk-label { font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
-.stk-tiles { margin-top: .7rem; display: flex; gap: .5rem; }
-.stk-tile { width: 5.25rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; }
+.stk-tiles { margin-top: var(--s-3); display: flex; gap: var(--s-2); }
+.stk-tile { width: 5.25rem; display: flex; flex-direction: column; align-items: center; gap: var(--s-2); text-align: center; }
 .stk-icon {
   display: grid; place-items: center; width: 3.5rem; height: 3.5rem;
-  border: var(--hair) solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
+  border: var(--hair) solid var(--line); border-radius: var(--r-control); background: var(--card); color: var(--ink);
 }
 .stk-icon svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
-.stk-mark { font: italic 800 1.0625rem/1 var(--font-display); letter-spacing: -.02em; }   /* no icon: letters */
-.stk-name { font: 600 .8125rem/1.3 var(--font-body); color: var(--ink-2); text-wrap: balance; }
+.stk-mark { font: italic 800 var(--text-body)/1 var(--font-display); letter-spacing: -.02em; }   /* no icon: letters */
+.stk-name { font: 600 var(--text-meta)/1.3 var(--font-body); color: var(--ink-2); text-wrap: balance; }
 /* The Auto option: the strip drifts, so the snap and the smooth scroll are off. */
 .site[data-carousel="auto"] .stk-view { scroll-snap-type: none; scroll-behavior: auto; }
 .site:not([data-carousel="auto"]) .stk-pause { display: none; }
 @media (prefers-reduced-motion: reduce) { .stk-pause { display: none; } }
-[data-stk="pause"][aria-pressed="false"] .i-play, [data-stk="pause"][aria-pressed="true"] .i-pause { display: none; }
-.contact-mail { margin-top: .35rem; font: italic 800 1.1875rem/1.3 var(--font-display); letter-spacing: -.01em; overflow-wrap: anywhere; }
-.contact-card .acts { margin-top: 1.4rem; }
+[data-stk="pause"][data-paused="false"] .i-play, [data-stk="pause"][data-paused="true"] .i-pause { display: none; }
+.contact-mail { margin-top: var(--s-1); font: italic 800 var(--text-lead)/1.3 var(--font-display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.contact-card .acts { margin-top: var(--s-6); }
 
 /* ---- The sections of the one page ---- */
-.band { padding-top: 3.5rem; scroll-margin-top: calc(var(--ref-h, 0px) + 3.75rem); }   /* lands clear of the header */
+.band { padding-top: var(--s-10); }   /* a jump lands clear of the header: see scroll-padding-top on html */
 .band-title { font: italic 800 var(--text-page)/1.1 var(--font-display); letter-spacing: -.02em; }
-.band-intro { margin-top: .7rem; max-width: 36rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
-.band > .projects, .band > .log { padding-top: 1.6rem; }
-.band > .filter { margin-top: 1.5rem; }
-.band > .filter + .log { padding-top: 1.25rem; }
-.band > .prose { margin-top: 1.25rem; max-width: var(--measure); }
-.band.duo { padding-top: 2.25rem; }
+.band-intro { margin-top: var(--s-3); max-width: 36rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.band > .projects, .band > .log { padding-top: var(--s-6); }
+.band > .filter { margin-top: var(--s-6); }
+.band > .filter + .log { padding-top: var(--s-5); }
+.band > .prose { margin-top: var(--s-5); max-width: var(--measure); }
+.band.duo { padding-top: var(--s-8); }
 /* A press on a nav link scrolls to its section. In the real site this sits on html as well. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* ---- Page heads, and the lists in Experience ---- */
-.page-head { padding-block: 1.75rem 1rem; }
+.page-head { padding-block: var(--s-7) var(--s-4); }
 .page-title { font: italic 800 var(--text-page)/1.1 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
-.page-intro { margin-top: .8rem; max-width: 36rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
-.filter { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; }
+.page-intro { margin-top: var(--s-3); max-width: 36rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.filter { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
 html:not(.js) .filter { display: none; }
-sakuga-tabs::part(tab) { font-family: var(--font-body); color: var(--ink); padding: 10px 9px; font-size: 14px; }
+/* The tabs come from the Sakuga script, so they are styled through its parts.
+   On a phone the box takes the row and the five tabs share it, whatever its
+   width. Each tab reserves the width of its bold label (the ::after), so
+   choosing one does not nudge the rest. */
+sakuga-tabs { display: block; flex: 1 1 100%; min-width: 0; max-width: 100%; }
+sakuga-tabs::part(tabs) { max-width: 100%; border-radius: var(--r-control); }
+sakuga-tabs::part(indicator) { border-radius: calc(var(--r-control) + 1px) calc(var(--r-control) + 1px) 0 0; }
+sakuga-tabs::part(tab) {
+  flex: 1 1 auto; min-width: 0; padding: calc((var(--tap) - 1.2em) / 2) .25rem; border-left-width: var(--bw-sm);
+  font-family: var(--font-body); font-size: var(--text-small); color: var(--ink);
+}
+sakuga-tabs::part(tab)::after { content: attr(data-value); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 800; }
+sakuga-tabs::part(tab):focus-visible { outline: 3px solid var(--violet); outline-offset: -5px; border-radius: 9px; }
 sakuga-tabs:not(:defined) { display: none; }
 .said { min-height: 1.5em; font-size: var(--text-small); color: var(--muted); }
-.log { padding-top: 1rem; }
-.group { padding-top: 2rem; }
-.group > .sec-title { padding-bottom: .5rem; border-bottom: var(--hair) solid var(--line); margin-bottom: 1.4rem; }
-.rel { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: .8rem; }
-.rel + .rel { margin-top: 1.9rem; }
-.rel-key { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.log { padding-top: var(--s-4); }
+.group { padding-top: var(--s-7); }
+.group > .sec-title { padding-bottom: var(--s-2); border-bottom: var(--hair) solid var(--line); margin-bottom: var(--s-6); }
+.rel { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
+.rel + .rel { margin-top: var(--s-7); }
+.rel-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
 
 /* ---- Case study ---- */
-.crumb { padding-top: 1.5rem; }
-.crumb + .page-title { margin-top: 1.1rem; }
-.case-path { margin-top: 1.4rem; }
-.facts { margin-top: 1.5rem; }
-.cs { padding-top: 2rem; }
-.prose { font-weight: 400; font-size: 1.0625rem; line-height: 1.65; }
-.prose p + p, .prose p + .todo, .prose .todo + p { margin-top: 1rem; }
-.todo { border: 2px dashed var(--violet); border-radius: 12px; padding: .75rem .9rem; font-size: .9375rem; font-weight: 500; line-height: 1.5; color: var(--ink-2); }
+.crumb { padding-top: var(--s-6); }
+.crumb + .page-title { margin-top: var(--s-4); }
+.case-path { margin-top: var(--s-6); }
+.facts { margin-top: var(--s-6); }
+.cs { padding-top: var(--s-7); }
+.prose { font-weight: 400; font-size: var(--text-prose); line-height: 1.65; }
+.prose p + p, .prose p + .todo, .prose .todo + p { margin-top: var(--s-4); }
+.todo { border: var(--bw-sm) dashed var(--violet); border-radius: var(--r-chip); padding: var(--s-3) var(--s-4); font-size: var(--text-list); font-weight: 500; line-height: 1.5; color: var(--ink-2); }
 .todo b { display: block; margin-bottom: .15rem; font: 600 .75rem/1.6 var(--font-mono); color: var(--violet); }
 /* The step diagram: numbered boxes joined by arrows, read as an ordered list. */
-.flow { padding: 1rem 1.1rem 1.25rem; }
+.flow { padding: var(--s-4) var(--s-4) var(--s-5); }
 .flow figcaption { font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
-.flow ol { margin-top: .9rem; counter-reset: step; }
+.flow ol { margin-top: var(--s-4); counter-reset: step; }
 .flow li { counter-increment: step; display: flex; flex-direction: column; align-items: flex-start; }
 .flow li + li::before {   /* the arrow: one flat shape */
   content: ""; width: 14px; height: 1.5rem; margin: 9px 0 6px 1.45rem; background: var(--ink);
   clip-path: polygon(41% 0, 59% 0, 59% 58%, 100% 58%, 50% 100%, 0 58%, 41% 58%);
 }
 .step {
-  display: flex; align-items: baseline; gap: .6rem; max-width: 100%;
-  padding: .5rem .8rem; border: 2.4px solid var(--ink); border-radius: 12px; background: var(--card);
-  box-shadow: 3px 4px 0 var(--soft); font: 600 .9375rem/1.4 var(--font-body);
+  display: flex; align-items: baseline; gap: var(--s-2); max-width: 100%;
+  padding: var(--s-2) var(--s-3); border: var(--bw-sm) solid var(--ink); border-radius: var(--r-chip); background: var(--card);
+  box-shadow: var(--shadow-xs); font: 600 var(--text-list)/1.4 var(--font-body);
 }
-.step::before { content: counter(step); font: italic 800 1.0625rem/1 var(--font-display); color: var(--muted); }
-.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 2.5rem; }
+.step::before { content: counter(step); font: italic 800 var(--text-body)/1 var(--font-display); color: var(--muted); }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-top: var(--s-8); }
 
 /* ---- Résumé PDF: the sheet inside /resume.pdf, shown on its own reference
    screen. Sized in em so print can scale it. It stays light in the dark theme
    because it shows what prints, and nothing in it reacts. ---- */
-.page-head + .sheet { margin-top: 1.6rem; margin-bottom: 1.5rem; }   /* room for the shadow */
+.page-head + .sheet { margin-top: var(--s-6); margin-bottom: var(--s-6); }
 .sheet {
   color-scheme: light; background: #fff; color: var(--ink);
-  max-width: 794px; padding: 1.5rem 1.25rem;
-  border: var(--bw) solid var(--ink); border-radius: var(--r-card); box-shadow: var(--shadow);
+  max-width: 794px; padding: var(--s-6) var(--s-5);
+  border: var(--bw) solid var(--ink); border-radius: var(--r-card);   /* a sheet of paper: outlined, and no shadow, because it is not pressed */
   font: 400 .8125rem/1.45 var(--font-body);
 }
 .r-name { font: italic 800 2.2em/1.1 var(--font-display); letter-spacing: -.02em; }
@@ -507,7 +578,7 @@ sakuga-tabs:not(:defined) { display: none; }
 /* ---- Tokens screen ---- */
 .tok-scroll { overflow-x: auto; }
 .tok-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: var(--text-small); }
-.tok-table th { text-align: left; padding: .4rem .6rem .4rem 0; border-bottom: 2px solid var(--ink); font: 600 .8125rem/1.6 var(--font-body); color: var(--muted); }
+.tok-table th { text-align: left; padding: .4rem .6rem .4rem 0; border-bottom: 2px solid var(--ink); font: 600 var(--text-meta)/1.6 var(--font-body); color: var(--muted); }
 .tok-table td { padding: .5rem .6rem .5rem 0; border-bottom: var(--hair) solid var(--line); vertical-align: middle; white-space: nowrap; }
 .tok-table td:last-child { white-space: normal; color: var(--ink-2); }
 .tok-table + .tok-table { margin-top: 1.5rem; }
@@ -517,14 +588,16 @@ sakuga-tabs:not(:defined) { display: none; }
 .low { padding: .15rem .3rem; border-radius: 4px; background: var(--ink); color: var(--paper); }
 .spec { padding-block: 1rem; border-top: var(--hair) solid var(--line); }
 .spec:last-child { border-bottom: var(--hair) solid var(--line); }
-.spec small { display: block; margin-bottom: .55rem; font: 500 .8125rem/1.5 var(--font-body); color: var(--muted); }
+.spec small { display: block; margin-bottom: .55rem; font: 500 var(--text-meta)/1.5 var(--font-body); color: var(--muted); }
 .spec .hero-sample { font: italic 800 var(--text-display)/1.05 var(--font-display); letter-spacing: -.02em; }
 .spec .row-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; padding-bottom: .35rem; }
 .swatch { padding: .55rem 1rem; font: 600 var(--text-small)/1.3 var(--font-body); }
+.space-sample { gap: .5rem; align-items: flex-end; }
+.space-sample span { height: 1.5rem; border-radius: 3px; background: var(--soft); }
 .focus-sample { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
 .sfx-sample { display: inline-block; width: 5.5rem; height: 3.1rem; vertical-align: middle; }
 .sfx-sample canvas { width: 100%; height: 100%; object-fit: contain; }
-.rules li { padding-block: .5rem; border-top: var(--hair) solid var(--line); font-size: .9375rem; color: var(--ink-2); }
+.rules li { padding-block: .5rem; border-top: var(--hair) solid var(--line); font-size: var(--text-list); color: var(--ink-2); }
 .rules li:last-child { border-bottom: var(--hair) solid var(--line); }
 
 /* ---- The six additions. Each has a switch in the reference bar, which
@@ -533,22 +606,20 @@ sakuga-tabs:not(:defined) { display: none; }
 /* 1. A path line on each project card, between the summary and the
    description. Stacked and left-aligned, so the word lands in the space
    right of the arrow. */
-.p-path { margin-top: 1.15rem; }
-.p-path + .p-desc { margin-top: 1.15rem; }
-.path.stack { align-items: flex-start; gap: .5rem; text-align: left; }
-.path.stack .to { font-size: 1.3125rem; }
+.p-path { margin-top: var(--s-5); }
+.p-path + .p-desc { margin-top: var(--s-5); }
+.path.stack { align-items: flex-start; gap: var(--s-2); text-align: left; }
 .site:not([data-extras~="path"]) .p-path { display: none; }
 
 /* 2. Screentone: the big cards' hard shadow printed as dots, the way manga
    is shaded. Buttons keep the solid shadow, so a solid shadow still means
-   "press this". Flat dots in one tone: a pattern, not a fade. */
+   "press this". The dots are the --tone token; stamps and section titles
+   use it too. */
 .site[data-extras~="tone"] .card.major { position: relative; box-shadow: none; }
 .site[data-extras~="tone"] .card.major::before {
   content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--bw)); translate: 8px 9px;
   border-radius: var(--r-card); pointer-events: none;
-  background:
-    radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 0 0 / 5px 5px,
-    radial-gradient(circle, var(--soft) 1.25px, transparent 1.6px) 2.5px 2.5px / 5px 5px;
+  background: var(--tone);
 }
 
 /* 3. Speed lines: printed focus lines behind the current-role card, only
@@ -574,49 +645,59 @@ sakuga-tabs:not(:defined) { display: none; }
 
 /* 5. Copy the address: the label says "Copied" at once, and the reaction
    only decorates it. It needs scripting, so it is hidden without. */
-.contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .8rem; }
+.contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
 html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none; }
 .copy-btn { min-width: 7.75rem; justify-content: center; }
 
 /* 6. Title cards: each section of the page opens like an anime episode
-   title, paper words on a slanted ink band with the hard shadow. */
+   title, words on a slanted band. Ink in the light theme; lilac in the dark
+   one, where a white band would outshine the headline. A title cannot be
+   pressed, so the shadow behind the band is screentone. */
 .site[data-extras~="titles"] .band-title {
   position: relative; z-index: 0; width: fit-content; margin-left: .22em;
-  padding: .08em .55em .16em .42em; color: var(--paper);
+  padding: .08em .55em .16em .42em; color: var(--title-ink);
 }
-.site[data-extras~="titles"] .band-title::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: var(--ink); transform: skewX(-12deg); border-radius: 6px; box-shadow: var(--shadow);
+.site[data-extras~="titles"] .band-title::before, .site[data-extras~="titles"] .band-title::after {
+  content: ""; position: absolute; inset: 0; transform: skewX(-12deg); border-radius: 6px;
 }
+.site[data-extras~="titles"] .band-title::before { z-index: -1; background: var(--title-bg); }
+.site[data-extras~="titles"] .band-title::after { z-index: -2; translate: 6px 7px; background: var(--tone); }
 
 /* ---- Wider layouts ---- */
 @container site (min-width: 34rem) {
-  .site-header { top: var(--ref-h, 0px); }
-  .nav { order: 0; flex-basis: auto; gap: .4rem; }
+  .nav { gap: var(--s-2); }                 /* still its own row, but the links stop stretching */
   .nav rx-link { flex: none; }
   .nav .pill { width: auto; padding-inline: .9rem; }
-  .sheet { padding: 2.5rem 2.75rem; }
-  sakuga-tabs::part(tab) { padding: 10px 15px; font-size: 15px; }
-  .sec-title span { display: inline; margin: 0 0 0 .5rem; }
+  .sheet { padding: var(--s-8) var(--s-9); }
+  sakuga-tabs { flex: none; }
+  sakuga-tabs::part(tab) { flex: none; padding-inline: .9375rem; font-size: var(--text-list); }
+  .sec-title span { display: inline; margin: 0 0 0 var(--s-2); }
   .entries li, .tag-group { grid-template-columns: 5.1rem minmax(0, 1fr); }
   .kv > div { grid-template-columns: 6.25rem minmax(0, 1fr); }
-  .path.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; }
-  .path.row .cut-btn svg { rotate: -90deg; }
+  .path.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+}
+/* The name, the links and the theme button fit one row from here (four links
+   need about 40rem), so the whole header stays. */
+@container site (min-width: 42rem) {
+  .site-header { top: var(--ref-h, 0px); }
+  .nav { order: 0; flex-basis: auto; }
 }
 @container site (min-width: 46rem) {
-  .site { --text-display: 3.375rem; --text-page: 2.5rem; }
-  .hero { padding-block: 3rem 2rem; }
-  .rel { grid-template-columns: 9.75rem minmax(0, 46rem); column-gap: 1.25rem; align-items: start; }
-  .rel-key { flex-direction: column; align-items: flex-start; gap: .65rem; padding-top: 1.1rem; }
-  .release { padding: 1.35rem 1.5rem 1rem; }
-  .card.pre.release { padding-bottom: 1.35rem; }
-  .project { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
-  .p-main, .p-side { padding: 1.6rem 1.75rem 1.75rem; }
-  .p-side { border-top: 0; border-left: var(--hair) solid var(--line); }
-  .sheet { padding: 3.25rem 3.5rem; }
+  /* On .view, not .site: a container cannot restyle itself from its own query. */
+  .view { --text-display: 3.375rem; --text-page: 2.5rem; --inset: var(--s-6); }
+  .hero { padding-block: var(--s-9) var(--s-7); }
+  .rel { grid-template-columns: 9.75rem minmax(0, 46rem); column-gap: var(--s-5); align-items: start; }
+  .rel-key { flex-direction: column; align-items: flex-start; gap: var(--s-3); padding-top: var(--s-4); }
+  .release { padding-block: var(--s-5) var(--s-4); }
+  .card.pre.release { padding-bottom: var(--s-5); }
+  .p-main, .p-side { padding-block: var(--s-6) var(--s-7); }
+  .sheet { padding: var(--s-10) var(--s-10); }
 }
 @container site (min-width: 58rem) {
-  .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 3rem; align-items: center; }
+  .hero { grid-template-columns: var(--split); gap: var(--s-9); align-items: center; }
+  /* A project splits here and not at 46rem, where its columns would be under 24rem. */
+  .project { grid-template-columns: var(--split); }
+  .p-side { border-top: 0; border-left: var(--hair) solid var(--line); }
   /* 3. Speed lines. The field reaches 2.25rem into the gap on the left, so it
      stays clear of the headline, and further out on the other sides. */
   .site[data-extras~="lines"] .hero .card.major { position: relative; }
@@ -625,11 +706,18 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     inset: -2.75rem -3rem -3rem -2.25rem;
     --cx: calc(2.25rem + (100% - 5.25rem) / 2); --cy: calc(2.75rem + (100% - 5.75rem) / 2);
   }
-  .site[data-extras~="lines"] .hero .sec-title { width: fit-content; margin-left: -.5rem; padding-inline: .5rem; background: var(--paper); }
+  .site[data-extras~="lines"] .hero .sec-title { width: fit-content; margin-left: -.5rem; padding-inline: var(--s-2); background: var(--paper); }
 }
 
-/* Printing this file prints the résumé sheet only, on one A4 page. This is
-   how /resume.pdf is made. */
+/* A finger needs a bigger target than a pointer. Last, so it wins over the widths above. */
+@media (pointer: coarse) {
+  .site { --tap: 2.75rem; }
+  .nav { gap: .375rem; }   /* between two steps on purpose: four finger-sized links still fit one row at 320px */
+  .site-footer a { display: inline-block; padding-block: var(--s-2); }
+}
+
+/* Printing this file prints the résumé sheet only, on one A4 page. The site
+   prints its own /resume page the same way to make /resume.pdf. */
 @media print {
   @page { size: A4; margin: 14mm; }
   body, .stage, .site { background: #fff !important; }
@@ -708,12 +796,13 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     <li>The Stack is a carousel of icons (7 Dec 2026; it was a table), in seven groups: Languages, Frontend, Backend, Database, Testing &amp; automation, Deployment and Tools. It drifts on its own and loops, with a pause button (7 Dec 2026). It waits while the pointer is on it or it has focus, and the arrows, a swipe or the arrow keys still move it. Under reduced motion it never drifts. Under Carousel above, Pressed keeps it still until it is moved.</li>
     <li>Each Education card carries its school's seal (7 Dec 2026), in full colour on a white tile so the navy and maroon hold in the dark theme. Both are public domain, from Wikimedia Commons, and the files are in <code>public/schools/</code>.</li>
     <li>24 of the 34 stack items have an icon, from Simple Icons (CC0). The other ten are lettered: C#, SQL Server, Playwright and AWS were withdrawn from that set at their owners' request, and SQL, GORM, RESTful APIs, WebSocket, Server-Sent Events and Agile/Scrum are not brands.</li>
-    <li>The header stays in view as you scroll and marks the section you are in. On a phone only the row of links stays.</li>
+    <li>The header stays in view as you scroll and marks the section you are in. Until the name and the links fit one row (42rem), only the row of links stays. The nav has a Contact link (8 Dec 2026).</li>
+    <li>The UI review of 8 Dec 2026 (<code>docs/ui-review.md</code>) is applied here: the wide headline size, tabs that fit a phone, screentone on everything that cannot be pressed, a 3:1 outline on pills, hover and pressed states, a play triangle on the path buttons, lilac section titles in the dark theme, one drawn arrow in place of the text arrows, and one spacing scale (the Tokens screen lists it). <code>docs/brief.md</code>, section 18, has the full list.</li>
     <li>Press things. "Email me" gets the full impact. Every other link, and the theme button, gets a small squash and three wedges. Apart from the Stack, nothing moves until you press it. Switch Reactions off above to see the page without them.</li>
     <li>A dashed pill marks a project link I don't have. Send a URL for each, or say which don't exist. SRRV shows none because the client is not named.</li>
     <li>Six additions, each with a switch under Additions above: a path line on each project card, screentone shadows on the big cards, speed lines behind the current role (wide screens only), the tag filter on Experience, a Copy button beside the email address, and title cards on the section headings.</li>
     <li>The three path lines are drafts written from the project descriptions, and each has to be literally true. Correct any that isn't. The brief still has path lines archived (section 9). It changes if you keep them.</li>
-    <li>The site opens in the light theme every time, whatever the system setting. The half-moon button switches to dark.</li>
+    <li>The site opens in the light theme every time, whatever the system setting. The round button in the header switches to dark: it shows a sun in light and a moon in dark.</li>
     <li>The words are the ones already in the site (<code>src/content</code>) and in <code>docs/brief.md</code>. The build stamp shows example values.</li>
   </ul>
 </details>
@@ -721,7 +810,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   <summary>About this screen: Résumé PDF</summary>
   <ul>
     <li>Not a page of the site. This is the one sheet inside <code>/resume.pdf</code>, made from the same data as the page. It has no phone number and no street address.</li>
-    <li>Printing this file, from any screen, prints this sheet on one A4 page. That is how <code>public/resume.pdf</code> was made.</li>
+    <li>Printing this file, from any screen, prints this sheet on one A4 page. <code>public/resume.pdf</code> was first made that way. Since 8 Dec 2026 it is printed from the site's own <code>/resume</code> page by <code>pnpm resume:pdf</code>, so it holds the site's data.</li>
   </ul>
 </details>
 <details class="ref-note" data-for="case">
@@ -750,8 +839,9 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         <rx-link><a class="pill" href="#projects" data-go="projects">Projects</a></rx-link>
         <rx-link><a class="pill" href="#experience" data-go="experience">Experience</a></rx-link>
         <rx-link><a class="pill" href="#about" data-go="about">About</a></rx-link>
+        <rx-link><a class="pill" href="#contact" data-go="contact">Contact</a></rx-link>
       </nav>
-      <rx-link><button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg></button></rx-link>
+      <rx-link><button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.1A7 7 0 0 1 7.9 3.4a7 7 0 1 0 8.7 8.7Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button></rx-link>
     </div></div>
   </header>
 
@@ -785,7 +875,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
               <li><span class="tag changed">Changed</span><span>Zero-downtime deploys, one-command rollback</span></li>
               <li><span class="tag fixed">Fixed</span><span>Production timeouts</span></li>
             </ul>
-            <p class="acts"><rx-link><a class="pill" href="#experience" data-go="experience">Full experience <span aria-hidden="true">↓</span></a></rx-link></p>
+            <p class="acts"><rx-link><a class="pill" href="#experience" data-go="experience">Full experience <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v13M4.75 11.25 10 16.5l5.25-5.25"/></svg></a></rx-link></p>
           </article>
         </section>
       </div>
@@ -804,7 +894,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
             <p class="p-path">
               <rx-path class="path stack" word="pon">
                 <span class="from">no signal</span>
-                <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15L12 19.5z"/></svg></button>
+                <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l7 5-7 5Z"/></svg></button>
                 <span class="sr">then</span>
                 <span class="to"><span>the reminder still fires</span></span>
               </rx-path>
@@ -837,7 +927,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
             <p class="p-path">
               <rx-path class="path stack" word="shu">
                 <span class="from">a save fails</span>
-                <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15L12 19.5z"/></svg></button>
+                <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l7 5-7 5Z"/></svg></button>
                 <span class="sr">then</span>
                 <span class="to"><span>the change undoes itself</span></span>
               </rx-path>
@@ -865,7 +955,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
             <p class="p-path">
               <rx-path class="path stack" word="kachi">
                 <span class="from">stock runs low</span>
-                <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15L12 19.5z"/></svg></button>
+                <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l7 5-7 5Z"/></svg></button>
                 <span class="sr">then</span>
                 <span class="to"><span>it's on the list</span></span>
               </rx-path>
@@ -1023,7 +1113,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         <div class="stk-head">
           <h2 class="sec-title" id="h-stack">Stack</h2>
           <p class="stk-ctl">
-            <rx-link class="stk-pause"><button class="icon-btn" type="button" data-stk="pause" aria-pressed="false" aria-label="Pause the carousel"><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l7 5-7 5Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></rx-link>
+            <rx-link class="stk-pause"><button class="icon-btn" type="button" data-stk="pause" data-paused="false" aria-label="Pause the carousel"><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l7 5-7 5Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></rx-link>
             <rx-link><button class="icon-btn" type="button" data-stk="prev" aria-label="Show earlier items"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></rx-link>
             <rx-link><button class="icon-btn" type="button" data-stk="next" aria-label="Show later items"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></rx-link>
           </p>
@@ -1113,8 +1203,8 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
             <span class="sr" aria-live="polite" data-copy-said></span>
           </p>
           <p class="acts">
-            <rx-link><a class="pill" href="https://linkedin.com/in/lemnuel-lumaban-046212253">LinkedIn <span aria-hidden="true">↗</span></a></rx-link>
-            <rx-link><a class="pill" href="https://github.com/XjorLml">GitHub <span aria-hidden="true">↗</span></a></rx-link>
+            <rx-link><a class="pill" href="https://linkedin.com/in/lemnuel-lumaban-046212253">LinkedIn <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5l9-9M7.25 5.5h7.25v7.25"/></svg></a></rx-link>
+            <rx-link><a class="pill" href="https://github.com/XjorLml">GitHub <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5l9-9M7.25 5.5h7.25v7.25"/></svg></a></rx-link>
           </p>
         </div>
       </section>
@@ -1212,12 +1302,12 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   <section class="view" data-view="case" id="case" aria-label="Case study page">
     <div class="wrap narrow">
 
-      <p class="crumb"><rx-link><a class="pill" href="#projects" data-go="projects"><span aria-hidden="true">←</span> Projects</a></rx-link></p>
+      <p class="crumb"><rx-link><a class="pill" href="#projects" data-go="projects"><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10h-13M8.75 4.75 3.5 10l5.25 5.25"/></svg> Projects</a></rx-link></p>
       <h1 class="page-title">Subscription billing</h1>
       <p class="case-path">
         <rx-path class="path row" word="kachi">
           <span class="from">payment retried</span>
-          <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15L12 19.5z"/></svg></button>
+          <button class="cut-btn" type="button" aria-label="Play this line as a short animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l7 5-7 5Z"/></svg></button>
           <span class="sr">then</span>
           <span class="to"><span>charged once</span></span>
         </rx-path>
@@ -1265,8 +1355,8 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       </section>
 
       <p class="pager">
-        <rx-link><a class="pill" href="#projects" data-go="projects"><span aria-hidden="true">←</span> Projects</a></rx-link>
-        <rx-link><a class="pill" href="#case" data-go="case">Next: Release process <span aria-hidden="true">→</span></a></rx-link>
+        <rx-link><a class="pill" href="#projects" data-go="projects"><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10h-13M8.75 4.75 3.5 10l5.25 5.25"/></svg> Projects</a></rx-link>
+        <rx-link><a class="pill" href="#case" data-go="case">Next: Release process <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13M11.25 4.75 16.5 10l-5.25 5.25"/></svg></a></rx-link>
       </p>
 
     </div>
@@ -1298,11 +1388,11 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       <section class="sec" aria-labelledby="tk-type">
         <h2 class="sec-title" id="tk-type">Type</h2>
         <div>
-          <div class="spec"><small><span data-font="display">Nunito</span> · display · 800 italic · 3.375rem wide, 2.25rem on phones · -0.02em</small><p class="hero-sample">Owns the parts that have to work.</p></div>
-          <div class="spec"><small><span data-font="display">Nunito</span> · title · 800 italic · 1.375rem</small><p class="release-title">Junior Full-Stack Developer</p></div>
+          <div class="spec"><small><span data-font="display">Nunito</span> · display · 800 italic · 3.375rem wide, 2.25rem on phones · -0.02em. Section titles: 2.5rem wide, 1.875rem on phones.</small><p class="hero-sample">Owns the parts that have to work.</p></div>
+          <div class="spec"><small><span data-font="display">Nunito</span> · title · 800 italic · 1.375rem. A project's name: 1.75rem. Buttons and the address: 1.125rem.</small><p class="release-title">Junior Full-Stack Developer</p></div>
           <div class="spec"><small><span data-font="body">Inter</span> · lead · 500 · 1.125rem / 1.5</small><p class="lede" style="margin-top:0">I build for the moment things go wrong.</p></div>
           <div class="spec"><small><span data-font="body">Inter</span> · body · 500 · 1rem / 1.55. Case-study prose is 400 · 1.0625rem / 1.65.</small><p>Zero-downtime deploys to AWS EC2, with one-command rollback.</p></div>
-          <div class="spec"><small><span data-font="body">Inter</span> · meta · 600 · 0.875rem · tabular figures</small><p class="dates">Aug 2025 – present · Quezon City</p></div>
+          <div class="spec"><small><span data-font="body">Inter</span> · meta · 600 · 0.875rem · tabular figures. Lists inside cards: 0.9375rem. Chips, tags and the footer: 0.8125rem.</small><p class="dates">Aug 2025 – present · Quezon City</p></div>
           <div class="spec"><small>System monospace · code only</small><p><code>/resume.json</code></p></div>
         </div>
       </section>
@@ -1310,16 +1400,17 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       <section class="sec" aria-labelledby="tk-parts">
         <h2 class="sec-title" id="tk-parts">Parts</h2>
         <div>
-          <div class="spec"><small>Buttons · 3px ink outline · 15px radius · shadow 6px 7px 0, no blur</small><p class="row-sample"><a class="sk-btn primary" href="#tokens">Email me</a><a class="sk-btn" href="#tokens">Résumé</a></p></div>
-          <div class="spec"><small>Pills and the theme button · 1.5px line · the section you are in gets an ink line and a small shadow</small><p class="row-sample"><a class="pill" href="#tokens">Projects</a><a class="pill" href="#tokens" aria-current="page">Experience</a><a class="pill" href="#tokens">GitHub <span aria-hidden="true">↗</span></a><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg></span></p></div>
-          <div class="spec"><small>Stamps · tilted 2 degrees · only for "Now" and the 404</small><p class="row-sample"><span class="stamp">Now</span><span class="stamp sm">Now</span></p></div>
+          <div class="spec"><small>Buttons · 3px ink outline · 15px radius · shadow 6px 7px 0, no blur. A solid shadow means "press this". It turns violet under the pointer, and the fill changes while pressed.</small><p class="row-sample"><a class="sk-btn primary" href="#tokens">Email me</a><a class="sk-btn" href="#tokens">Résumé</a></p></div>
+          <div class="spec"><small>Pills and round buttons · 1.5px outline in --edge (3:1) · 2.25rem tall, 2.75rem for a finger · the section you are in gets an ink line and a tinted fill, no shadow</small><p class="row-sample"><a class="pill" href="#tokens">Projects</a><a class="pill" href="#tokens" aria-current="page">Experience</a><a class="pill" href="#tokens">GitHub <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5l9-9M7.25 5.5h7.25v7.25"/></svg></a><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></p></div>
+          <div class="spec"><small>Stamps · tilted 2 degrees · only for "Now" and the 404 · screentone, not a solid shadow, because they cannot be pressed</small><p class="row-sample"><span class="stamp">Now</span><span class="stamp sm">Now</span></p></div>
           <div class="spec"><small>Tags · solid, outline, shadow tone, accent</small><p class="row-sample"><span class="tag added">Added</span><span class="tag changed">Changed</span><span class="tag fixed">Fixed</span><span class="tag security">Security</span></p></div>
           <div class="spec"><small>Cards · thick outline for the current role and each project, its shadow printed as screentone dots 8px 9px out · thin line for everything else · dashed for education</small><p class="row-sample"><span class="card major swatch">Current role or project</span><span class="card swatch">Everything else</span><span class="card pre swatch">Education</span></p></div>
-          <div class="spec"><small>A project's links · a pill when there is a URL, a dashed pill while one is missing. The dashed pill is never published.</small><p class="row-sample"><a class="pill" href="#tokens">Repository <span aria-hidden="true">↗</span></a><span class="pill need">Live demo <b>link needed</b></span></p></div>
-          <div class="spec"><small>Path line · grey, the arrow button, extra-bold italic · stacked on each project card, in a row in a case-study header (archived)</small><p><span class="path row"><span class="from">bad deploy</span><span class="cut-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15L12 19.5z"/></svg></span><span class="to"><span>one-command rollback</span></span></span></p></div>
+          <div class="spec"><small>A project's links · a pill when there is a URL, a dashed pill while one is missing. The dashed pill is never published.</small><p class="row-sample"><a class="pill" href="#tokens">Repository <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5l9-9M7.25 5.5h7.25v7.25"/></svg></a><span class="pill need">Live demo <b>link needed</b></span></p></div>
+          <div class="spec"><small>Path line · grey, the play button, extra-bold italic · stacked on each project card, in a row in a case-study header (archived)</small><p><span class="path row"><span class="from">bad deploy</span><span class="cut-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.5 5l7 5-7 5Z"/></svg></span><span class="to"><span>one-command rollback</span></span></span></p></div>
           <div class="spec"><small>Speed lines · printed, never moving · behind the current-role card, on wide screens only · never under words</small><p class="speed-sample"><span class="card major swatch">Current role</span></p></div>
-          <div class="spec"><small>Title cards · paper words on an ink band slanted 12 degrees, with the hard shadow · the section headings only</small><p class="band-title">Projects</p></div>
-          <div class="spec"><small>Link and focus ring · 3px violet, 3px offset</small><p class="row-sample"><a href="#tokens">A text link</a><a class="focus-sample" href="#tokens">A focused link</a></p></div>
+          <div class="spec"><small>Title cards · words on a band slanted 12 degrees, over screentone · ink in light, lilac in dark · the section headings only</small><p class="band-title">Projects</p></div>
+          <div class="spec"><small>Link: violet underline, thicker under the pointer · focus ring: 3px violet, 3px offset</small><p class="row-sample"><a href="#tokens">A text link</a><a class="focus-sample" href="#tokens">A focused link</a></p></div>
+          <div class="spec"><small>Space · one scale for every margin, padding and gap between parts: 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3 and 3.5rem (--s-1 to --s-10). The values inside a small part (a chip, a tag, a button) are its own. A card holds its text 1.25rem from its edge, 1.5rem when wide.</small><p class="row-sample space-sample"><span style="width:var(--s-1)"></span><span style="width:var(--s-2)"></span><span style="width:var(--s-3)"></span><span style="width:var(--s-4)"></span><span style="width:var(--s-5)"></span><span style="width:var(--s-6)"></span><span style="width:var(--s-7)"></span><span style="width:var(--s-8)"></span><span style="width:var(--s-9)"></span><span style="width:var(--s-10)"></span></p></div>
           <div class="spec"><small>Not found</small><p class="row-sample"><span class="stamp">404</span><span>This page doesn't exist. <a href="#home" data-go="home">Back to the start</a></span></p></div>
         </div>
       </section>
@@ -1332,9 +1423,9 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
             <tbody>
               <tr><td>Email me</td><td><span lang="ja">ドン</span></td><td>Squashes flat while held. On release it inverts for one frame, a burst goes off behind it and four clouds roll off the corners.</td></tr>
               <tr><td>Path-line arrow</td><td>one per line</td><td>A slash crosses the problem and strikes it through. The outcome pops with a burst behind it. One on each project card; the case-study ones return with the case studies.</td></tr>
-              <tr><td>Copy address</td><td><span lang="ja">カチッ</span></td><td>A small squash, three wedges and a glint. The label says "Copied" at once.</td></tr>
+              <tr><td>Copy address</td><td><span lang="ja">カチッ</span></td><td>A small squash, three wedges and a glint. The label says "Copied" at once. If the copy fails, the label says so and the address is selected (8 Dec 2026).</td></tr>
               <tr><td>Theme button</td><td>none</td><td>A small squash, three wedges and a glint. The theme changes at once.</td></tr>
-              <tr><td>Nav links</td><td>none</td><td>A small squash and three wedges, then the page scrolls to the section. The header stays in view and marks the section you are in.</td></tr>
+              <tr><td>Nav links</td><td>none</td><td>A small squash and three wedges, then the page scrolls to the section. The header stays in view and marks the section you are in. When the scroll settles, three wedges fly off the section's heading, so the eye finds where it landed (8 Dec 2026).</td></tr>
               <tr><td>Every other link</td><td>none</td><td>A small squash and three wedges at the corner.</td></tr>
               <tr><td>Experience filter</td><td>none</td><td>The Sakuga tabs: the raised tab slides to the one you pick and lands with wedges and a puff.</td></tr>
             </tbody>
@@ -1376,7 +1467,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       <span>Deployed 4 Dec 2026 · <code>a1b2c3d</code></span>
       <span><code>/resume.json</code></span>
       <span>Reactions: <a href="https://github.com/finktheartist/sakuga-vfx">Sakuga VFX</a>, MIT</span>
-      <span><a href="#home" data-go="home">Back to top <span aria-hidden="true">↑</span></a></span>
+      <span><a href="#home" data-go="home">Back to top <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5v-13M4.75 8.75 10 3.5l5.25 5.25"/></svg></a></span>
     </div></div>
   </footer>
 
@@ -1505,9 +1596,14 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       hit() {
         if (!fxOn() || !this.sq) return; const c = FX.at(this.el, 1, 0), r = FX.at(this.el, 1, 0.5);
         if (!FX.calm) { this.sq.pop.x = 1.16; this.sq.tilt.x = -4; }
-        FX.ticks(c.x - 8, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 });
-        FX.kira(c.x - 2, c.y + 2, { r: 11, life: 0.7 });
-        FX.sfx('kachi', r.x + 56, r.y - 4, { size: 82, rot: -0.12, life: 0.95 });   // right of the button, where the line is empty
+        // When the button has wrapped under the address, its top corner is on the
+        // address, so the wedges and glint go to its right side. The word stays inside the card.
+        const mail = this.parentElement.querySelector('a'), box = this.el.getBoundingClientRect();
+        const under = !!mail && box.top >= mail.getBoundingClientRect().bottom - 2;
+        const card = this.closest('.card'), edge = card ? card.getBoundingClientRect().right - 12 : Infinity;
+        if (under) { FX.ticks(r.x + 8, r.y - 6, { dir: -0.45, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); FX.kira(r.x + 14, r.y + 15, { r: 11, life: 0.7 }); }
+        else { FX.ticks(c.x - 8, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); FX.kira(c.x - 2, c.y + 2, { r: 11, life: 0.7 }); }
+        FX.sfx('kachi', Math.max(r.x + 46, Math.min(r.x + 56, edge - 41)), r.y - 4, { size: 82, rot: -0.12, life: 0.95 });   // right of the button, where the line is empty
       }
       frame(dt) { if (this.sq) this.sq.step(dt); }
     }
@@ -1539,26 +1635,27 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     if (location.hash !== '#' + name) history.replaceState(null, '', location.search + '#' + name);
     const behavior = stay && !instant ? 'auto' : 'instant';                      // 'auto' follows the CSS, so it is smooth unless motion is reduced
     if (sec) sec.scrollIntoView({ block: 'start', behavior }); else window.scrollTo({ top: 0, behavior });
-    held = null; clearTimeout(holdTimer);
+    held = null; clearTimeout(holdTimer); clearTimeout(stillTimer);
     if (sec && spied.some((a) => a.dataset.go === target)) hold(target); else queueSpy();
   }
 
   // The header marks the section you are in: the last one whose top has passed
-  // under the header. This is a state, not an animation. Two cases need more:
+  // under the header, while its end has not. In a section with no link (Stack)
+  // nothing is marked. This is a state, not an animation. Two cases need more:
   // - The last section is short, so on a tall window the page runs out before
   //   its top reaches the header. At the end of the page the last link is marked.
   // - A pressed link is marked at once and held until the scroll settles, so
   //   the links in between don't light up on the way.
   const header = document.querySelector('.site-header');
   const spied = $$('.nav [data-go]').filter((a) => SECTIONS.includes(a.dataset.go));
-  let spyQueued = false, held = null, holdTimer = 0;
+  let spyQueued = false, held = null, holdTimer = 0, stillTimer = 0;
   function spy() {
     spyQueued = false;
     let here = null;
     if (site.dataset.active === 'home') {
       const line = header.getBoundingClientRect().bottom + 64;
       const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const passed = spied.map((a) => a.dataset.go).filter((id) => document.getElementById(id).getBoundingClientRect().top <= line);
+      const passed = spied.map((a) => a.dataset.go).filter((id) => { const box = document.getElementById(id).getBoundingClientRect(); return box.top <= line && box.bottom > line; });
       here = held || (atEnd ? spied[spied.length - 1].dataset.go : passed[passed.length - 1]) || null;
     }
     spied.forEach((a) => {
@@ -1567,8 +1664,25 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     });
   }
   const queueSpy = () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } };
-  const release = () => { if (held) { held = null; clearTimeout(holdTimer); queueSpy(); } };
-  function hold(id) { held = id; clearTimeout(holdTimer); holdTimer = setTimeout(release, 1500); spy(); }   // the timer covers browsers without scrollend
+  // The jump has settled: three wedges fly off the end of the section's
+  // heading, so the eye finds where it landed. It belongs to the press that
+  // started the jump; ordinary scrolling never plays it. Decoration only: the
+  // nav already marks the section. The words are measured, not the box.
+  function land(id) {
+    const title = document.getElementById(id)?.querySelector('h2');
+    if (!FX || !fxOn() || !title) return;
+    const words = document.createRange(); words.selectNodeContents(title);
+    const box = words.getBoundingClientRect(), pad = parseFloat(getComputedStyle(title).paddingRight) || 0;
+    if (box.top < header.getBoundingClientRect().bottom || box.bottom > innerHeight) return;   // not in view: say nothing
+    FX.ticks(box.right + pad + scrollX + 4, box.top + scrollY - 2, { dir: -0.8, n: 3, r: 6, len: 20, fan: 0.4, life: 0.55 });
+  }
+  const release = () => { if (held) { const id = held; held = null; clearTimeout(holdTimer); clearTimeout(stillTimer); queueSpy(); land(id); } };
+  function hold(id) {
+    held = id; clearTimeout(holdTimer); clearTimeout(stillTimer);
+    holdTimer = setTimeout(release, 1500);                                           // covers browsers without scrollend
+    const from = scrollY; stillTimer = setTimeout(() => { if (held === id && scrollY === from) release(); }, 160);   // already there: nothing will scroll
+    spy();
+  }
   window.addEventListener('scroll', queueSpy, { passive: true });
   window.addEventListener('scrollend', release);
   window.addEventListener('resize', queueSpy);
@@ -1582,6 +1696,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     (name === 'width' ? stage : site).dataset[name] = value;
     $$(`[data-set="${name}"]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
     document.body.classList.toggle('fx-off', !fxOn());
+    if (name === 'theme') $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(value === 'dark')));
     if (name === 'carousel') syncCarousel();
     syncFx(); renderTokens();
   }
@@ -1591,12 +1706,14 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     ['paper', 'Page background', 0], ['card', 'Cards and controls', 0], ['chip', 'Chips, code and the scope line', 0],
     ['line', 'Thin lines on cards and lists', 0], ['ink', 'Text and thick outlines', 4.5], ['ink-2', 'Secondary text', 4.5],
     ['muted', 'Meta text and labels', 4.5], ['violet', 'Focus ring, TODO boxes', 3],
-    ['soft', 'Hard shadows, highlights, the Fixed tag', 0], ['pri', 'The main button', 0],
-    ['accent', 'Wedges, the arrow, the Security tag. Never text.', 0]
+    ['soft', 'Hard shadows, screentone, highlights, the Fixed tag', 0], ['pri', 'The main button, the play triangle', 0],
+    ['accent', 'Wedges and the Security tag. Never text.', 0],
+    ['edge', 'Outline of pills and round buttons', 3], ['title-bg', 'The band behind a section title', 0]
   ];
   const PAIRS = [
     ['paper', 'ink', 'Added tag'], ['ink', 'soft', 'Fixed tag and highlighted words'], ['on-accent', 'accent', 'Security tag'],
-    ['on-pri', 'pri', 'Main button label'], ['ink-2', 'chip', 'Chips and the scope line'], ['muted', 'card', 'Labels inside cards']
+    ['on-pri', 'pri', 'Main button label'], ['ink-2', 'chip', 'Chips and the scope line'], ['muted', 'card', 'Labels inside cards'],
+    ['title-ink', 'title-bg', 'Section titles']
   ];
   function pair(name) {
     const m = getComputedStyle(site).getPropertyValue('--' + name).match(/light-dark\(\s*(#[0-9a-f]{6})\s*,\s*(#[0-9a-f]{6})\s*\)/i);
@@ -1650,8 +1767,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   function filter(label) {
     const tag = label.toLowerCase(), all = tag === 'all';
     $$('.tag-group', log).forEach((g) => { g.hidden = !all && g.dataset.tag !== tag; });
-    $$('.rel', log).forEach((r) => { r.hidden = !all && !r.querySelector('.tag-group:not([hidden])'); });
-    $$('.group', log).forEach((g) => { g.hidden = !all; });
+    $$(':scope > .rel', log).forEach((r) => { r.hidden = !all && !r.querySelector('.tag-group:not([hidden])'); });   // roles only: Education has no tags, so it stays
     const n = $$('.tag-group:not([hidden]) li', log).length;
     said.textContent = all ? `${n} entries` : `${n} tagged ${label}`;
   }
@@ -1679,7 +1795,10 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       document.body.append(ta); ta.select(); try { ok = document.execCommand('copy'); } catch {} ta.remove(); btn.focus();
     }
     btn.textContent = ok ? 'Copied' : "Couldn't copy";
-    if (said) said.textContent = ok ? 'Address copied' : "Couldn't copy the address. Select it and copy it yourself.";
+    // When the copy fails the address is selected, so the reader's own copy is one step away.
+    const mail = btn.closest('p')?.querySelector('a');
+    if (!ok && mail) getSelection()?.selectAllChildren(mail);
+    if (said) said.textContent = ok ? 'Address copied' : "Couldn't copy the address. It is selected, so you can copy it yourself.";
     if (ok) btn.closest('rx-copy')?.hit?.();
     wait(2000, () => { if (n === copySeq) { btn.textContent = 'Copy address'; if (said) said.textContent = ''; } });
   }
@@ -1732,7 +1851,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   }
   function stkPause() {
     stkPaused = !stkPaused;
-    const b = stkBtn('pause'); b.setAttribute('aria-pressed', String(stkPaused)); b.setAttribute('aria-label', stkPaused ? 'Play the carousel' : 'Pause the carousel');
+    const b = stkBtn('pause'); b.dataset.paused = String(stkPaused); b.setAttribute('aria-label', stkPaused ? 'Play the carousel' : 'Pause the carousel');   // the label names the state, so there is no aria-pressed to say it twice
   }
   stkView.addEventListener('scroll', stkEnds, { passive: true });
   ['pointerenter', 'focusin'].forEach((type) => stkView.addEventListener(type, () => { stkHeld = true; }));

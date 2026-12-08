@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/arrow";
 import { PathLine } from "@/components/path-line";
 import { getLiveLinks, getMissingLinks, getProjects, showTodos, slugify, type Project } from "@/content";
 import { formatPeriod } from "@/lib/site";
@@ -40,7 +41,7 @@ function ProjectCard({ project }: { project: Project }) {
                   <li key={link.label}>
                     <rx-link>
                       <a className="pill" href={link.url}>
-                        {link.label} <span aria-hidden="true">↗</span>
+                        {link.label} <Arrow to="up-right" />
                       </a>
                     </rx-link>
                   </li>

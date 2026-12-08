@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Arrow } from "@/components/arrow";
 import { NoBreak } from "@/components/no-break";
 import { Tag } from "@/components/tag";
 import { getCurrentRole, getFeaturedEntries, profile } from "@/content";
@@ -40,10 +40,14 @@ export function Hero() {
               Email me
             </a>
           </rx-link>
+          {/* The résumé is a file: public/resume.pdf, printed from /resume by pnpm resume:pdf. */}
           <rx-link>
-            <Link className="sk-btn" href="/resume">
-              Résumé
-            </Link>
+            <a className="sk-btn" href="/resume.pdf" download={`${profile.name.replace(/\s+/g, "-")}-Resume.pdf`}>
+              <svg className="dl-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 3v9.5M6 8.75l4 4 4-4M4 16.5h12" />
+              </svg>
+              <span className="sr-only">Download </span>Résumé
+            </a>
           </rx-link>
         </p>
       </div>
@@ -80,7 +84,7 @@ export function Hero() {
             <p className="acts">
               <rx-link>
                 <a className="pill" href="#experience">
-                  Full experience <span aria-hidden="true">↓</span>
+                  Full experience <Arrow to="down" />
                 </a>
               </rx-link>
             </p>

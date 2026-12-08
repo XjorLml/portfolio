@@ -6,6 +6,7 @@ export const sections: Section[] = [
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   ...(hasAbout ? [{ id: "about", label: "About" }] : []),
+  { id: "contact", label: "Contact" },
 ];
 
 /** Stays in view while the page scrolls. On a phone only the row of links stays. */

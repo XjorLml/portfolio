@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# before/after captures of the UI review: kept on this computer (docs/brief.md, section 18)
+/docs/ui-review-captures/

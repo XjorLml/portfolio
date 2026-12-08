@@ -118,6 +118,8 @@ export const Education = z.object({
   start: Month,
   end: Month,
   honours: Text.optional(),
+  /** The school's seal: a file under public/, shown beside the card's text. */
+  seal: z.string().startsWith("/").optional(),
 });
 export type Education = z.infer<typeof Education>;
 
@@ -125,6 +127,13 @@ export const SkillRow = z.object({
   layer: Text,
   items: z.array(Text).min(1),
 });
+
+/** One group of the Stack carousel. Each item's icon is found by its name. */
+export const StackGroup = z.object({
+  group: Text,
+  items: z.array(Text).min(1),
+});
+export type StackGroup = z.infer<typeof StackGroup>;
 
 export const Profile = z.object({
   name: Text,

@@ -4,8 +4,7 @@ type CustomElement<Extra = object> = DetailedHTMLProps<HTMLAttributes<HTMLElemen
 
 /**
  * The custom elements the pages use: the site's own reactions
- * (src/reactions/elements.ts) and the two Sakuga VFX components
- * (public/sakuga-vfx/).
+ * (src/reactions/elements.ts).
  */
 declare module "react" {
   namespace JSX {
@@ -13,8 +12,6 @@ declare module "react" {
       "rx-link": CustomElement<{ variant?: "primary" }>;
       "rx-path": CustomElement<{ word?: string }>;
       "rx-copy": CustomElement;
-      "sakuga-button": CustomElement<{ variant?: "secondary" }>;
-      "sakuga-tabs": CustomElement<{ label?: string }>;
     }
   }
 }

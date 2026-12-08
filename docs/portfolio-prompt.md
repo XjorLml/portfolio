@@ -165,7 +165,8 @@ The site is one long page. I asked for this on 5 December 2026: a visitor scroll
 | Route | What it does |
 |---|---|
 | `/` | The whole site, in this order: hero and current role, Projects, Experience, About, Stack and Contact. |
-| `/resume.pdf` | The résumé as one A4 page, made at build time from the same data. Its links carry `download="Lemnuel-Lumaban-Resume.pdf"`. |
+| `/resume.pdf` | The résumé as one A4 page, printed from the same data by `pnpm resume:pdf`. Its links carry `download="Lemnuel-Lumaban-Resume.pdf"`. |
+| `/resume` | The sheet the PDF is printed from. Nothing links to it and it is kept out of search. |
 | `/resume.json` | The same data as JSON. |
 | Not found | A 404 that stays in voice. |
 
@@ -175,11 +176,11 @@ Optional pages, decided in the interview: `/notes` (short MDX posts) and `/uses`
 
 - Each part is a `<section>` with its own id (`projects`, `experience`, `about`, `stack`, `contact`) and an `h2`. The page has one `h1`, the headline.
 - Projects comes before Experience, because projects are the focus.
-- The nav links are real links to `/#projects`, `/#experience` and `/#about`, so they work with JavaScript off. The nav has no Résumé link. My name leads to the top, and so does "Back to top" in the footer.
+- The nav links are real links to `/#projects`, `/#experience`, `/#about` and `/#contact`, so they work with JavaScript off. Contact joined on 8 December 2026. The nav has no Résumé link. My name leads to the top, and so does "Back to top" in the footer.
 - The Stack is a carousel of icons, with each item's name under its icon. I asked for this on 7 December 2026. It has seven groups: Languages, Frontend, Backend, Database, Testing & automation, Deployment and Tools. It is a plain sideways scroller with two arrow buttons, so a swipe, the arrow keys and JavaScript-off all work. It drifts on its own and loops, slowly enough to read, with a pause button. It waits while the pointer is on it or it has focus, and never drifts under `prefers-reduced-motion`. Icons come from Simple Icons (CC0) and are drawn in the ink colour. An item with no icon there is lettered, never left out.
-- The résumé is not shown on the page. `/resume.pdf` holds one plain sheet rendered from the same data; the mockup's Résumé PDF screen shows it. Make the PDF at build time from a print-only render of that sheet (Playwright is already a dev dependency), so it never drifts from the data.
-- The header stays in view while the page scrolls. On a phone only the row of links stays, and the row with my name scrolls away.
-- The header marks the link for the section in view (`aria-current="location"`), drawn the same way as the current page. This is a state, not an effect. A pressed link is marked at once, before the scroll finishes. At the end of the page the last link is marked, because on a tall window the last section never reaches the header.
+- The résumé is not shown on the page. `/resume.pdf` holds one plain sheet rendered from the same data; the mockup's Résumé PDF screen shows it. `/resume` is that sheet as a page nothing links to, and `pnpm resume:pdf` prints it to `public/resume.pdf` with headless Chrome, failing unless it is one page (decided 8 December 2026; before that the plan was to make the PDF at build time). Run it whenever the résumé's content changes.
+- The header stays in view while the page scrolls. It is one row from 42rem. Below that only the row of links stays, and the row with my name scrolls away. A jump, and keyboard focus, land clear of it (`scroll-padding-top`).
+- The header marks the link for the section under it (`aria-current="location"`) with an ink line and a tinted fill, and no shadow. This is a state, not an effect. A part of the page with no link of its own, the hero and the Stack, marks nothing. A pressed link is marked at once, before the scroll finishes. At the end of the page the last link is marked, because on a tall window the last section never reaches the header.
 - A jump lands the section's heading clear of the header. It scrolls smoothly, and at once under `prefers-reduced-motion`.
 - If `/projects`, `/experience` or `/about` has ever been published, redirect each to its section. Redirect `/resume` to `/resume.pdf`.
 
@@ -207,9 +208,13 @@ It suits my work because the thread in section 1 is the moment something goes wr
 
 - Colour: white paper, deep indigo ink, one flat lavender for shadows and highlights, violet for the focus ring, and one accent (sakura pink by default). Every shape is two flat tones and a line: no gradients, blur or glass. The dark theme is the same drawing on deep indigo paper. The site opens in the light theme every time, whatever the system setting, and has a toggle for dark.
 - Contrast: all text meets WCAG AA in both themes. The reference's grey-violet is too light for small text (3.7:1), so muted text is darker. The accent is never a text colour, because pink on white is about 2.8:1. For the same reason the focus ring is violet, not pink.
-- Shape: two outline weights. Controls, the current-role card in the hero and the project previews get a thick ink outline (3px) and a hard offset shadow (6px 7px, no blur). Every other card, the two roles in the Experience section included, gets a thin line (1.5px). Education gets a dashed line. Corners are rounded (15px on controls, 18px on cards), and quieter links are pills.
-- Type: an extra-bold italic display face for headings, buttons, tags and path-line outcomes, and a plain sans for reading. The default pairing is Nunito with Inter, loaded through `next/font`. Mono is for code only.
-- Tags: the four words are told apart by fill, not by four hues: solid ink, outline, lavender, and the accent for Security. A tag always shows its word, so fill is never the only signal.
+- Shape: three outline weights. Controls, the current-role card in the hero and the project previews get a thick ink outline (3px). Tags, the small stamp and dashed boxes get 2px. Every other card, the two roles in the Experience section included, gets a thin line (1.5px). Education gets a dashed line. Corners are rounded (15px on controls, 18px on cards, 12px on stamps), and quieter links are pills.
+- Shadows (8 December 2026): a solid hard shadow (6px 7px, no blur) means "press this", so only buttons, the path button and the filter tabs have one. Things that are only printed get the same offset as dotted screentone: the big cards, the stamps and the section titles. Nothing else has a shadow.
+- States: under the pointer a button's shadow turns violet; while pressed its fill changes. Neither is a movement, so both hold under reduced motion and before the effects load. A pill's outline goes from a mid violet-grey that reaches 3:1 (`--edge`) to ink. Pills and round buttons are 2.25rem tall, and 2.75rem on a touch screen.
+- Space: one scale of ten steps (0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3 and 3.5rem) for every margin, padding and gap between parts. The values inside a small part are its own. A card holds its text 1.25rem from its edge, 1.5rem when wide. Two-column blocks all split 1.12 to 0.88.
+- Type: an extra-bold italic display face for headings, buttons, tags and path-line outcomes, and a plain sans for reading. The default pairing is Nunito with Inter, loaded through `next/font`. Mono is for code only. Ten sizes, each a token: the headline (3.375rem wide, 2.25rem on phones), section titles (2.5rem, 1.875rem), a project's name 1.75rem, titles 1.375rem, lead 1.125rem, long reading 1.0625rem, body 1rem, lists 0.9375rem, small 0.875rem and meta 0.8125rem. Nothing is smaller. In the dark theme body text is weight 400, not 500, because light text on dark spreads.
+- Tags: the four words are told apart by fill, not by four hues: solid ink, outline, lavender, and the accent for Security. A tag always shows its word, so fill is never the only signal. The accent appears nowhere else at rest; the wedges of a reaction are the only other pink.
+- Icons: drawn, never typed, with a 2.4 stroke: one arrow turned for each use, a sun and a moon on the theme button, a play triangle on the path button. Section titles sit on a slanted band: ink in the light theme, lilac in the dark one.
 - Layout: phone first, one long page. The hero sits beside the current-role card when there is room. A project preview puts the app on the left and how it is built on the right on wide screens, and stacks them on phones. Experience hangs its dates in a left margin on wide screens and above the card on phones. Each section opens with a large heading and generous space above it, so the page reads as chapters. Case studies sit in one column 60 to 72 characters wide.
 - Images: none required. The design has to look finished with text alone, because I may have no screenshots I'm allowed to show. The one exception is each school's seal on its Education card (7 December 2026), in full colour on a white tile in both themes. The seals are public domain, from Wikimedia Commons, and live in `public/schools/`. Draw each case-study diagram in HTML and CSS as numbered boxes joined by arrows, with an ordered list underneath.
 - The résumé sheet in the PDF is plain and light, and nothing in it reacts.
@@ -226,10 +231,10 @@ It suits my work because the thread in section 1 is the moment something goes wr
 | Control | Reaction |
 |---|---|
 | "Email me" | The full impact. It squashes while held. On release it inverts for one frame, a burst goes off behind it and clouds roll off the corners, with ドン (a heavy impact). |
-| The arrow in a path line (archived with the case studies) | A slash strikes through the problem, then the outcome pops with a burst behind it and one word: カチッ (a click) for "charged once", ズザッ (a skid) for "one-command rollback", シュッ (a swish) for "the change undoes itself", ポン (a pop) for "the call recovers", ドン for "one response shape, logged". |
-| The theme button | A small squash, three wedges and a glint. The theme changes at once. |
-| "Save as PDF" | The Sakuga secondary button as it comes. |
-| A nav link | A small squash and three wedges at its corner. Then the page scrolls to the section. |
+| The play button in a path line, one on each project card (the case-study ones are archived) | A slash strikes through the problem, then the outcome pops with a burst behind it and one word: カチッ (a click) for "charged once", ズザッ (a skid) for "one-command rollback", シュッ (a swish) for "the change undoes itself", ポン (a pop) for "the call recovers", ドン for "one response shape, logged". |
+| The theme button | A small squash, three wedges and a glint. The theme changes at once. It shows a sun in light and a moon in dark, is named "Dark theme" and carries `aria-pressed`. |
+| "Copy address" | A small squash, three wedges, a glint and カチッ, kept off the address and inside the card. The label says "Copied" at once. If the browser refuses the copy, the label says "Couldn't copy" and the address is selected, so the reader can copy it by hand. |
+| A nav link, and "Full experience" | A small squash and three wedges at its corner. Then the page scrolls to the section, and when the scroll settles three wedges fly off the section's heading, so the eye finds where it landed. Ordinary scrolling never plays this. |
 | Every other link | A small squash and three wedges at its corner. |
 
 Nothing else reacts.
@@ -253,7 +258,7 @@ These are popular open-source portfolio templates worth learning from. Star coun
 
 For more examples, browse `emmabostian/developer-portfolios` (27.9k stars).
 
-The theme's reference is a component set, not a template: `finktheartist/sakuga-vfx` (MIT, about 1.5k stars on 5 December 2026). Its files are used as they come. Section 5 says how.
+The theme's reference is a component set, not a template: `finktheartist/sakuga-vfx` (MIT, about 1.5k stars on 5 December 2026). The site's own effects library, `src/vfx/`, grew from its core. Section 5 says how.
 
 ## 5. Stack and engineering rules
 
@@ -265,8 +270,8 @@ The theme's reference is a component set, not a template: `finktheartist/sakuga-
 - **MDX.** Use `@next/mdx`. Don't use `next-mdx-remote`, whose repository is archived, or Contentlayer, which has not shipped since 2023.
 - **Content is data.** Structured content (profile, roles, projects, skills, education) lives in typed modules under `src/content/` and is parsed with Zod on import, so a malformed entry fails the build. A project carries its summary, its description, its "how it's built" points, its stack and optional links. Long-form content (case studies, notes) is MDX with typed metadata. Every entry and case study has a status (draft or published) and a visibility (public, sanitized or private), and only published, non-private items are built. One function decides what is public. Pages, the résumé, the JSON and the social image all read through it, and a unit test proves that a draft or private item reaches none of them. Editing content should never mean editing a component.
 - **Static by default.** Every page is statically generated. Use Server Components, with a Client Component only where the browser is needed.
-- **Few dependencies.** Start from the framework, Tailwind, `@next/mdx` and Zod. The Sakuga VFX files are the one addition the design asks for. Add a component library, animation library or icon pack only if you can justify it in one line in the README.
-- **Tokens first.** Tailwind 4 is configured in CSS. Define colours, type scale, outline weights, radii and the shadow as theme tokens before you build any component, and use them everywhere. Take the values from the mockup.
+- **Few dependencies.** Start from the framework, Tailwind, `@next/mdx` and Zod. The effects library in `src/vfx/` is the one addition the design asks for. It is the site's own code, grown from Sakuga VFX. Add a component library, animation library or icon pack only if you can justify it in one line in the README.
+- **Tokens first.** Tailwind 4 is configured in CSS. Define colours, type scale, spacing scale, outline weights, radii, shadows, the tap height and the layers as theme tokens before you build any component, and use them everywhere. Take the values from the mockup. A token that changes with the window or the pointer is set outside the CSS layers, beside the tokens: a rule inside a layer never overrides the unlayered `:root`.
 - **Accessible.** WCAG 2.2 AA: semantic HTML, a skip link, visible focus, labelled controls, checked contrast and reduced-motion support.
 - **Shareable.** Per-page metadata, canonical URLs from a `SITE_URL` variable, a generated social image in the site's style, a sitemap, robots rules and JSON-LD for a person. Add RSS only if Notes exists.
 - **One gate.** A single `check` script runs lint, type-check, content validation, unit tests and a production build. A Playwright smoke test opens every route against the production build, fails on console errors and runs an axe accessibility scan. GitHub Actions runs both on every push. Set the script and the CI up with the scaffold, so the home page is already checked when you show it to me.
@@ -274,15 +279,16 @@ The theme's reference is a component set, not a template: `finktheartist/sakuga-
 
 **Reactions: how to build them**
 
-- **Use the real files.** Each Sakuga component is one JavaScript file with no dependencies that defines a custom element. `npx shadcn add finktheartist/sakuga-vfx/button` puts it in `public/sakuga-vfx/`, or copy the file by hand. Read the repository's README and its `SKILL.md` before you start. Don't edit, split or bundle a component file, and keep its `LICENSE` beside it.
-- **Load it as a plain script,** after the page is usable, never as a module import. Every component file carries the shared core, which sets `window.SakugaFX`. Load only what the site uses. The mockup uses `button` (and `tabs` for the optional filter).
+- **Use the site's own library.** The effects live in `src/vfx/`: a TypeScript library with no dependencies, grown from the core of Sakuga VFX. Read its `README.md` before you start, and keep its `LICENSE` beside it. I asked for this on 8 December 2026. Before that the site loaded Sakuga's component files unedited from `public/sakuga-vfx/`. The mockup still does, from `docs/vendor/sakuga-vfx/`.
+- **Load it after the page is usable,** as a file of its own, so nothing on the page waits for it. A control must work before it arrives.
 - **No Sakuga toggle.** It carries 43 painted frames and weighs about 500 KB. The theme button is a plain button with the small reaction.
-- **Links stay links.** A Sakuga button is a button, and navigation needs real `<a>` elements that work with JavaScript off. Draw links and the main buttons in the same style with CSS, then add the reaction on top from the core. The mockup's `<rx-link>` and `<rx-path>` are sketches of the two site-specific reactions. Rewrite them as small client components; don't paste them.
-- **Use the core's clock.** Delays go through `SakugaFX.later`, not `setTimeout`, so a test can stop the clock and step a reaction frame by frame.
-- **Effects are drawn on a canvas,** so their colours are set in script (`SakugaFX.P`), not in CSS. Set the palette for each theme. In the dark theme give bursts a dark fill, or light text on a burst becomes unreadable for a moment.
+- **Links stay links.** Navigation needs real `<a>` elements that work with JavaScript off. Draw links and buttons with CSS, then add the reaction on top from the library. Each reaction is a small custom element wrapped around the real control: `<rx-link>`, `<rx-path>` and `<rx-copy>`, in `src/reactions/`. The tag filter is a row of real buttons too.
+- **The keyboard gets the press too.** A control squashes while a pointer holds it and while its key does: Enter, and Space on a button.
+- **Use the library's clock.** Delays go through `vfx.later`, not `setTimeout`, so a test can stop the clock and step a reaction frame by frame.
+- **Effects are drawn on a canvas,** so their colours are set in script (`vfx.palette`), not in CSS. Set the palette for each theme. In the dark theme give bursts a dark fill, or light text on a burst becomes unreadable for a moment.
 - **Measure the words, not the box,** when an effect is placed around text that can wrap.
 - **Ask before you install the Sakuga skill** (`npx skills add finktheartist/sakuga-vfx`) or anything else that changes how you work in this folder.
-- **Credit it.** Name Sakuga VFX and its licence in the footer and the README.
+- **Credit it.** Name Sakuga VFX and its licence in the footer and the README. The sound-effect words are its lettering, kept as data in `src/reactions/words.ts`.
 
 ## 6. Interview
 

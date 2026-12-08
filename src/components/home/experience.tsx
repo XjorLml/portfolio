@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FilteredLog } from "@/components/filtered-log";
 import { NoBreak } from "@/components/no-break";
 import { Tag } from "@/components/tag";
@@ -75,12 +76,20 @@ export function Experience() {
                   {formatMonth(item.start)} – {formatMonth(item.end)}
                 </span>
               </p>
-              <div className="card pre release">
-                <h4 className="release-title">{item.qualification}</h4>
-                <p className="org">
-                  {item.school}
-                  {item.honours && <> · {item.honours}</>}
-                </p>
+              <div className={`card pre release${item.seal ? " school" : ""}`}>
+                {/* The school's name is beside it, so the seal is decoration. */}
+                {item.seal && (
+                  <span className="school-seal">
+                    <Image src={item.seal} alt="" width={44} height={44} />
+                  </span>
+                )}
+                <div>
+                  <h4 className="release-title">{item.qualification}</h4>
+                  <p className="org">
+                    {item.school}
+                    {item.honours && <> · {item.honours}</>}
+                  </p>
+                </div>
               </div>
             </article>
           ))}

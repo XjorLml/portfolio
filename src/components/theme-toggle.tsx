@@ -1,15 +1,29 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 import { THEME_EVENT, THEME_KEY } from "@/lib/theme";
 
-/** The half-moon button. The theme changes at once; the reaction only decorates the press. */
+function watchTheme(changed: () => void) {
+  window.addEventListener(THEME_EVENT, changed);
+  return () => window.removeEventListener(THEME_EVENT, changed);
+}
+const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+
+/**
+ * The theme button: a sun while the page is light, a moon while it is dark,
+ * and pressed while it is dark. The theme changes at once; the reaction only
+ * decorates the press. Which icon shows is CSS (globals.css), read from the
+ * same attribute as the colours, so it is right before the script runs.
+ */
 export function ThemeToggle() {
+  const dark = useSyncExternalStore(watchTheme, isDark, () => false);
+
   // React's dev-only Strict Mode remount can reset the attribute the head script set. No-op in production.
   useLayoutEffect(() => {
     try {
-      if (sessionStorage.getItem(THEME_KEY) === "dark") {
+      if (sessionStorage.getItem(THEME_KEY) === "dark" && !isDark()) {
         document.documentElement.setAttribute("data-theme", "dark");
+        window.dispatchEvent(new Event(THEME_EVENT));
       }
     } catch {
       // Storage can be unavailable (private mode). The page stays light.
@@ -17,9 +31,8 @@ export function ThemeToggle() {
   }, []);
 
   function toggle() {
-    const root = document.documentElement;
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
+    const next = isDark() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
     try {
       sessionStorage.setItem(THEME_KEY, next);
     } catch {
@@ -35,11 +48,15 @@ export function ThemeToggle() {
         className="icon-btn"
         onClick={toggle}
         data-theme-toggle
-        aria-label="Switch between light and dark theme"
+        aria-label="Dark theme"
+        aria-pressed={dark}
       >
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" />
-          <path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor" />
+        <svg className="i-sun" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.4" />
+          <path d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" />
+        </svg>
+        <svg className="i-moon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M16.6 12.1A7 7 0 0 1 7.9 3.4a7 7 0 1 0 8.7 8.7Z" fill="currentColor" />
         </svg>
       </button>
     </rx-link>
