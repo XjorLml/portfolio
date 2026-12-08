@@ -26,7 +26,7 @@
     the three site-specific reactions, built on the Sakuga core.
   - Six additions (5 Dec 2026), each with a switch under Additions in the
     reference bar: a path line on each project card, screentone shadows on
-    the big cards, speed lines behind the current role, the tag filter, a
+    the big cards, speed lines behind the portrait, the tag filter, a
     Copy button for the email address, and title cards on section headings.
 
   URL options, useful for screenshots:
@@ -306,7 +306,7 @@ sakuga-button::part(button) { font-family: var(--font-display); }
 .tag.fixed    { background: var(--soft); color: var(--ink); }
 .tag.security { background: var(--accent); color: var(--on-accent); }
 
-/* Cards: thick outline and shadow for the current role and each project, a thin line for the rest, dashed for education. */
+/* Cards: thick outline and shadow for each project, a thin line for the rest, dashed for education. */
 .card { border: var(--hair) solid var(--line); border-radius: var(--r-card); background: var(--card); }
 .card.major { border: var(--bw) solid var(--ink); box-shadow: var(--shadow); }
 .card.pre { border: var(--bw-sm) dashed var(--line); }
@@ -336,7 +336,16 @@ html:not(.js) .site-header { position: static; }
 .site .brand { display: inline-flex; align-items: center; min-height: var(--name-row); margin-right: auto; font: italic 800 var(--text-title)/1.1 var(--font-display); letter-spacing: -.01em; text-decoration: none; }
 .nav { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--s-1); }
 .nav rx-link { flex: 1 1 auto; }                       /* on a phone the links share one row */
-.nav .pill { width: 100%; justify-content: center; padding-inline: .2rem; }   /* four links still fit one row at 320px */
+.nav .pill { width: 100%; justify-content: center; padding-inline: .2rem; }   /* the links still fit one row at 320px */
+/* Home is the first link. On a phone it is a drawn house and no wider than it
+   is tall, so the row still fits; from 34rem it is the word. The word is
+   always there for a screen reader. */
+.nav rx-link.nav-home { flex: none; }
+.nav .nav-home .pill { width: var(--tap); padding: 0; }
+.nav-home svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nav-home .nav-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Five links are too long for the smallest phones. The house is the one left out there: the name above the row already leads home. */
+@container site (max-width: 22.25rem) { .nav rx-link.nav-home:nth-last-child(n + 5) { display: none; } }
 .site-footer .bar {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-6);
   margin-top: var(--s-7); padding-block: var(--s-5) var(--s-8); border-top: var(--hair) solid var(--line);
@@ -346,7 +355,7 @@ html:not(.js) .site-header { position: static; }
 .site .site-footer code { font-size: 1em; }   /* the footer is already small: its code stays the same size */
 
 /* ---- Home ---- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); padding-block: var(--s-7) var(--s-6); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); padding-block: var(--s-7) var(--s-6); }
 .hero h1 {
   max-width: 17ch;
   font: italic 800 var(--text-display)/1.05 var(--font-display); letter-spacing: -.02em; text-wrap: balance;
@@ -357,6 +366,25 @@ html:not(.js) .site-header { position: static; }
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .hero mark { margin-inline: -.06em; padding-inline: .06em; }
+/* The profile: the portrait as a manga panel, drawn from the photo by
+   pnpm portrait. Above the headline on a phone; from 58rem it is the right
+   half of the hero, where the current-role card was until 8 Dec 2026. It is
+   printed, not pressed, so it gets an ink outline and screentone. The panel
+   is cut a little out of square, as a hand-ruled panel is. The ゴゴゴ is
+   Sakuga's lettering, and it stays still. Until public/profile.jpg exists the
+   panel is a dashed TODO box: the space kept for it. */
+.portrait { position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--s-4); }
+.portrait-frame { --cut: polygon(0 3%, 100% 0, 97% 100%, 2% 97%); position: relative; isolation: isolate; flex: none; width: 9rem; aspect-ratio: 4 / 5; }
+.portrait-frame::before, .portrait-frame::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); pointer-events: none; }
+.portrait-frame::before { translate: 6px 7px; background: var(--tone); }
+.portrait-frame::after { background: var(--ink); }
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; clip-path: polygon(var(--bw) calc(3% + var(--bw)), calc(100% - var(--bw)) var(--bw), calc(97% - var(--bw)) calc(100% - var(--bw)), calc(2% + var(--bw)) calc(97% - var(--bw))); }
+.portrait-sfx { flex: 0 1 6.5rem; min-width: 0; height: auto; fill: var(--soft); }
+.portrait-frame.need { display: grid; place-items: center; align-content: center; gap: .25rem; border: var(--bw-sm) dashed var(--violet); border-radius: var(--r-card); color: var(--violet); }
+.portrait-frame.need::before, .portrait-frame.need::after { content: none; }
+.portrait-frame.need svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.portrait-frame.need b { font: 600 .75rem/1 var(--font-mono); }
+.portrait-frame:not(.need) svg, .portrait-frame:not(.need) b, .portrait-frame.need + .portrait-sfx { display: none; }
 .lede { margin-top: var(--s-4); max-width: 34rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 .where { margin-top: var(--s-3); font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
 .actions { margin-top: var(--s-7); display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-3); }   /* both buttons fit one row on a 360px phone */
@@ -622,14 +650,12 @@ sakuga-tabs:not(:defined) { display: none; }
   background: var(--tone);
 }
 
-/* 3. Speed lines: printed focus lines behind the current-role card, only
-   where the hero sits beside it (see the wide layouts below). Wedges from
-   two repeating cones, so the spacing looks drawn, not ruled. Every line
-   reaches the inner edge (the content box) and the lines in some sectors
-   carry on to the outer edge, so the ends are ragged. They never move, and
-   a paper box under the "Current role" label keeps them off the words.
-   --cx and --cy put the centre of the cones on the card's centre. */
-.site[data-extras~="lines"] .hero .card.major::after, .speed-sample {
+/* 3. Speed lines: printed focus lines behind the portrait, only where it
+   sits beside the headline (see the wide layouts below). Wedges from two
+   repeating cones, so the spacing looks drawn, not ruled. Every line reaches
+   the inner edge (the content box) and the lines in some sectors carry on to
+   the outer edge, so the ends are ragged. They never move. */
+.site[data-extras~="lines"] .portrait:not(:has(.need))::before, .speed-sample {
   padding: 1.5rem; border-radius: 2.25rem;
   background:
     repeating-conic-gradient(from 2deg at var(--cx, 50%) var(--cy, 50%), var(--soft) 0 .4deg, transparent .4deg 6deg),
@@ -667,7 +693,9 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
 @container site (min-width: 34rem) {
   .nav { gap: var(--s-2); }                 /* still its own row, but the links stop stretching */
   .nav rx-link { flex: none; }
-  .nav .pill { width: auto; padding-inline: .9rem; }
+  .nav .pill, .nav .nav-home .pill { width: auto; padding-inline: .9rem; }
+  .nav-home svg { display: none; }
+  .nav-home .nav-word { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .sheet { padding: var(--s-8) var(--s-9); }
   sakuga-tabs { flex: none; }
   sakuga-tabs::part(tab) { flex: none; padding-inline: .9375rem; font-size: var(--text-list); }
@@ -686,6 +714,8 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   /* On .view, not .site: a container cannot restyle itself from its own query. */
   .view { --text-display: 3.375rem; --text-page: 2.5rem; --inset: var(--s-6); }
   .hero { padding-block: var(--s-9) var(--s-7); }
+  .portrait-frame { width: 12rem; }
+  .portrait-sfx { flex-basis: 9.5rem; }
   .rel { grid-template-columns: 9.75rem minmax(0, 46rem); column-gap: var(--s-5); align-items: start; }
   .rel-key { flex-direction: column; align-items: flex-start; gap: var(--s-3); padding-top: var(--s-4); }
   .release { padding-block: var(--s-5) var(--s-4); }
@@ -698,21 +728,22 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   /* A project splits here and not at 46rem, where its columns would be under 24rem. */
   .project { grid-template-columns: var(--split); }
   .p-side { border-top: 0; border-left: var(--hair) solid var(--line); }
-  /* 3. Speed lines. The field reaches 2.25rem into the gap on the left, so it
-     stays clear of the headline, and further out on the other sides. */
-  .site[data-extras~="lines"] .hero .card.major { position: relative; }
-  .site[data-extras~="lines"] .hero .card.major::after {
-    content: ""; position: absolute; z-index: -2; pointer-events: none;
-    inset: -2.75rem -3rem -3rem -2.25rem;
-    --cx: calc(2.25rem + (100% - 5.25rem) / 2); --cy: calc(2.75rem + (100% - 5.75rem) / 2);
-  }
-  .site[data-extras~="lines"] .hero .sec-title { width: fit-content; margin-left: -.5rem; padding-inline: var(--s-2); background: var(--paper); }
+  /* The profile takes the right half. The lettering leaves the row and
+     overlaps the panel's lower left corner, with a paper edge to keep it
+     clear of the picture. */
+  .hero > .portrait { grid-column: 2; grid-row: 1; justify-self: center; }
+  .hero > .hero-text { grid-column: 1; grid-row: 1; }
+  .portrait-frame { width: 18rem; }
+  .portrait-sfx { position: absolute; z-index: 1; left: -3.75rem; bottom: 1.75rem; width: 11rem; stroke: var(--paper); stroke-width: 9; stroke-linejoin: round; paint-order: stroke; }
+  /* 3. Speed lines, 2.25rem out from the panel on every side: clear of the header. */
+  .site[data-extras~="lines"] .portrait:not(:has(.need))::before { content: ""; position: absolute; z-index: -1; inset: -2.25rem; pointer-events: none; }
 }
 
 /* A finger needs a bigger target than a pointer. Last, so it wins over the widths above. */
 @media (pointer: coarse) {
   .site { --tap: 2.75rem; }
   .nav { gap: .375rem; }   /* between two steps on purpose: four finger-sized links still fit one row at 320px */
+  @container site (max-width: 23.4375rem) { .nav rx-link.nav-home:nth-last-child(n + 5) { display: none; } }   /* the finger-sized row of five runs out of room a little sooner */
   .site-footer a { display: inline-block; padding-block: var(--s-2); }
 }
 
@@ -796,11 +827,12 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     <li>The Stack is a carousel of icons (7 Dec 2026; it was a table), in seven groups: Languages, Frontend, Backend, Database, Testing &amp; automation, Deployment and Tools. It drifts on its own and loops, with a pause button (7 Dec 2026). It waits while the pointer is on it or it has focus, and the arrows, a swipe or the arrow keys still move it. Under reduced motion it never drifts. Under Carousel above, Pressed keeps it still until it is moved.</li>
     <li>Each Education card carries its school's seal (7 Dec 2026), in full colour on a white tile so the navy and maroon hold in the dark theme. Both are public domain, from Wikimedia Commons, and the files are in <code>public/schools/</code>.</li>
     <li>24 of the 34 stack items have an icon, from Simple Icons (CC0). The other ten are lettered: C#, SQL Server, Playwright and AWS were withdrawn from that set at their owners' request, and SQL, GORM, RESTful APIs, WebSocket, Server-Sent Events and Agile/Scrum are not brands.</li>
-    <li>The header stays in view as you scroll and marks the section you are in. Until the name and the links fit one row (42rem), only the row of links stays. The nav has a Contact link (8 Dec 2026).</li>
+    <li>The header stays in view as you scroll and marks the section you are in. Until the name and the links fit one row (42rem), only the row of links stays. The nav has a Contact link (8 Dec 2026), and Home as its first link: the word when there is room, a drawn house on a phone. All five links cannot fit one row on the smallest phones (under about 360px, or 375px on a touch screen), so the house is left out there; the name above the row already leads home.</li>
+    <li>The profile is the portrait: <code>public/profile.jpg</code>, drawn from a photo by <code>pnpm portrait</code> as a rough sketch in the site's palette: every line gone over three times, scribbled hatching, colour that misses its outline, and focus lines, brush strokes, scribbles and spatter behind (<code>--style=ink</code> draws the cleaner one it replaced). On a wide screen it is the right half of the hero, with ゴゴゴ across its corner; on a phone it sits above the headline. It replaced the current-role card on 8 Dec 2026: the role is the first entry under Experience. Without the file, this mockup shows a dashed box and the site publishes nothing there.</li>
     <li>The UI review of 8 Dec 2026 (<code>docs/ui-review.md</code>) is applied here: the wide headline size, tabs that fit a phone, screentone on everything that cannot be pressed, a 3:1 outline on pills, hover and pressed states, a play triangle on the path buttons, lilac section titles in the dark theme, one drawn arrow in place of the text arrows, and one spacing scale (the Tokens screen lists it). <code>docs/brief.md</code>, section 18, has the full list.</li>
     <li>Press things. "Email me" gets the full impact. Every other link, and the theme button, gets a small squash and three wedges. Apart from the Stack, nothing moves until you press it. Switch Reactions off above to see the page without them.</li>
     <li>A dashed pill marks a project link I don't have. Send a URL for each, or say which don't exist. SRRV shows none because the client is not named.</li>
-    <li>Six additions, each with a switch under Additions above: a path line on each project card, screentone shadows on the big cards, speed lines behind the current role (wide screens only), the tag filter on Experience, a Copy button beside the email address, and title cards on the section headings.</li>
+    <li>Six additions, each with a switch under Additions above: a path line on each project card, screentone shadows on the big cards, speed lines behind the portrait (wide screens only), the tag filter on Experience, a Copy button beside the email address, and title cards on the section headings.</li>
     <li>The three path lines are drafts written from the project descriptions, and each has to be literally true. Correct any that isn't. The brief still has path lines archived (section 9). It changes if you keep them.</li>
     <li>The site opens in the light theme every time, whatever the system setting. The round button in the header switches to dark: it shows a sun in light and a moon in dark.</li>
     <li>The words are the ones already in the site (<code>src/content</code>) and in <code>docs/brief.md</code>. The build stamp shows example values.</li>
@@ -836,6 +868,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     <div class="wrap"><div class="bar">
       <a class="brand" href="#home" data-go="home">Lemnuel Lumaban</a>
       <nav class="nav" aria-label="Main">
+        <rx-link class="nav-home"><a class="pill" href="#home" data-go="home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.5 10 4l6.5 5.5M5.5 8.25V16h9V8.25"/></svg><span class="nav-word">Home</span></a></rx-link>
         <rx-link><a class="pill" href="#projects" data-go="projects">Projects</a></rx-link>
         <rx-link><a class="pill" href="#experience" data-go="experience">Experience</a></rx-link>
         <rx-link><a class="pill" href="#about" data-go="about">About</a></rx-link>
@@ -852,7 +885,12 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     <div class="wrap">
 
       <div class="hero">
-        <div>
+        <!-- The profile. public/profile.jpg shows here once it exists (pnpm portrait draws it); until then the dashed box keeps its space. -->
+        <div class="portrait">
+          <p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="../public/profile.jpg" alt="Portrait of Lemnuel Lumaban" width="320" height="400" onerror="this.parentNode.classList.add('need'); this.remove()"></p>
+          <svg class="portrait-sfx" viewBox="0 0 520 288" aria-hidden="true"><path d="M1 284C1 281 1 274 1 268L2 257L15 253C22 250 32 247 37 246C42 245 46 244 46 243C47 243 50 217 49 216C48 215 31 222 19 228C4 235 6 235 6 231C7 229 7 229 6 229C4 230 4 231 6 220C8 215 9 208 10 206C10 202 10 201 13 201C15 200 24 197 34 194C43 190 51 187 52 187C52 187 52 189 52 192C52 198 53 199 60 196C66 193 79 190 80 190C80 191 79 198 77 207C73 225 70 242 70 254C69 263 72 261 44 270C28 275 18 279 1 288C0 288 0 286 1 284ZM84 281C84 280 85 273 87 263C88 254 89 245 89 243L88 239L102 234C109 232 122 228 129 226C136 224 143 222 143 222C143 221 149 189 149 187C149 185 148 186 133 192C119 197 105 204 97 209L93 211L93 207C94 203 94 202 93 203C91 203 91 202 93 198C98 186 102 173 102 169C102 167 103 166 103 166C109 164 125 159 137 154C145 151 151 149 152 149C152 149 153 152 154 156C154 160 154 163 155 163C155 163 159 161 164 159C171 156 190 152 191 153C191 153 189 164 185 178C179 205 174 231 174 240L174 245L163 248C157 250 148 253 142 255C131 258 101 271 90 278C85 281 84 281 84 281ZM191 269C191 268 192 260 193 251C195 241 196 230 196 225L196 217L200 216C203 215 217 211 233 206C249 200 263 196 265 196C267 195 268 194 269 194C269 193 276 149 276 148C275 147 241 160 230 166C226 168 219 172 214 175C201 182 202 183 205 165C206 159 208 147 209 140L211 126L215 125C217 125 231 121 247 116C263 110 276 106 278 106C280 105 280 105 281 114C281 122 281 123 283 123C284 122 289 120 294 118C307 113 327 109 327 112C327 113 324 125 321 139C312 173 305 212 307 219L307 223L298 226C293 228 283 231 276 232C259 237 209 259 196 267C192 269 192 269 191 269ZM321 255C321 253 333 202 333 201C334 201 333 199 332 197C330 192 331 191 338 191C342 190 357 187 372 184C387 180 404 176 410 175C415 174 420 173 420 172C421 172 433 117 433 115C433 113 430 114 418 118C396 124 369 136 353 146C348 150 344 152 343 152C343 151 343 148 344 144C346 137 346 136 343 138C340 139 340 139 344 124C349 108 352 94 352 88C352 83 353 81 356 81C359 81 381 75 402 69C421 63 436 59 437 59C437 60 437 65 438 70C438 76 439 81 439 82C440 82 446 80 454 77C466 72 469 72 481 70C500 68 498 68 496 73C496 76 493 84 491 92C489 99 485 112 483 119C478 132 470 167 469 178C468 182 467 187 466 191C465 195 465 200 465 203L464 209L455 211C450 212 441 215 435 216C429 218 420 221 415 223C395 228 372 237 353 246C332 257 332 257 332 254C333 251 331 251 326 254C322 257 321 258 321 255ZM55 179L56 164L64 160C69 158 74 156 74 157C74 157 73 164 71 173L67 188L62 191C59 193 56 194 56 194C55 194 55 187 55 179ZM72 188C72 186 78 162 79 161C80 160 93 155 94 155C95 155 93 162 89 173L85 184L79 186C73 188 72 188 72 188ZM157 140C157 130 157 121 156 119C156 116 156 115 159 115C160 114 166 112 171 109C176 107 181 105 181 106C182 106 181 111 179 116C178 122 176 132 175 138C174 145 173 151 173 151C172 151 158 158 158 158C157 158 157 150 157 140ZM178 149C178 146 185 115 186 114C187 113 202 107 204 107C206 107 205 113 199 131L195 146L188 148C184 149 180 150 179 150C179 150 178 150 178 149ZM285 103C285 95 285 84 285 78C285 67 285 67 288 66C293 65 300 63 308 59C320 54 319 54 315 69C311 81 308 93 306 102C305 108 305 109 302 109C301 110 296 112 292 114C288 115 285 117 285 117C284 117 284 111 285 103ZM311 106C311 105 313 97 316 87C318 77 320 68 321 67C321 66 322 65 323 64C325 63 345 56 346 56C348 56 347 62 341 78C332 104 334 102 323 105C318 106 313 107 312 108C312 108 311 107 311 106ZM443 74C442 73 442 15 442 14C443 14 445 13 447 13C450 13 458 10 466 6C474 3 481 0 481 1C482 1 480 10 478 20C475 30 472 45 470 52C469 60 467 66 467 66C466 66 461 68 455 71C442 76 443 75 443 74ZM475 64C475 64 478 52 481 37L487 11L503 5C512 2 519 0 519 1C521 2 505 55 502 59C502 59 497 61 490 62C484 63 478 64 477 65C476 65 475 65 475 64Z"/></svg>
+        </div>
+        <div class="hero-text">
           <h1>Full-stack developer who owns the parts that <mark>have to work.</mark></h1>
           <p class="lede">I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.</p>
           <p class="where">Manila, PH · UTC+8</p>
@@ -861,23 +899,6 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
             <rx-link><a class="sk-btn" href="../public/resume.pdf" download="Lemnuel-Lumaban-Resume.pdf"><svg class="dl-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5M6 8.75l4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Download </span>Résumé</a></rx-link>
           </p>
         </div>
-
-        <section aria-labelledby="h-role">
-          <h2 class="sec-title" id="h-role">Current role</h2>
-          <article class="card major release">
-            <p class="release-top"><span class="stamp">Now</span><span class="dates">Aug 2025 – now</span></p>
-            <h3 class="release-title">Junior <span class="nb">Full-Stack</span> Developer</h3>
-            <p class="org">Lifesaver Medicords · a healthcare platform</p>
-            <ul class="chips"><li>Next.js</li><li>Go</li><li>MySQL</li><li>Redis</li><li>AWS</li></ul>
-            <ul class="entries">
-              <li><span class="tag added">Added</span><span>Teleconsultation over WebRTC (co-developed)</span></li>
-              <li><span class="tag security">Security</span><span>Idempotent, server-enforced subscription billing</span></li>
-              <li><span class="tag changed">Changed</span><span>Zero-downtime deploys, one-command rollback</span></li>
-              <li><span class="tag fixed">Fixed</span><span>Production timeouts</span></li>
-            </ul>
-            <p class="acts"><rx-link><a class="pill" href="#experience" data-go="experience">Full experience <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v13M4.75 11.25 10 16.5l5.25-5.25"/></svg></a></rx-link></p>
-          </article>
-        </section>
       </div>
 
 
@@ -1404,10 +1425,10 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
           <div class="spec"><small>Pills and round buttons · 1.5px outline in --edge (3:1) · 2.25rem tall, 2.75rem for a finger · the section you are in gets an ink line and a tinted fill, no shadow</small><p class="row-sample"><a class="pill" href="#tokens">Projects</a><a class="pill" href="#tokens" aria-current="page">Experience</a><a class="pill" href="#tokens">GitHub <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5l9-9M7.25 5.5h7.25v7.25"/></svg></a><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></p></div>
           <div class="spec"><small>Stamps · tilted 2 degrees · only for "Now" and the 404 · screentone, not a solid shadow, because they cannot be pressed</small><p class="row-sample"><span class="stamp">Now</span><span class="stamp sm">Now</span></p></div>
           <div class="spec"><small>Tags · solid, outline, shadow tone, accent</small><p class="row-sample"><span class="tag added">Added</span><span class="tag changed">Changed</span><span class="tag fixed">Fixed</span><span class="tag security">Security</span></p></div>
-          <div class="spec"><small>Cards · thick outline for the current role and each project, its shadow printed as screentone dots 8px 9px out · thin line for everything else · dashed for education</small><p class="row-sample"><span class="card major swatch">Current role or project</span><span class="card swatch">Everything else</span><span class="card pre swatch">Education</span></p></div>
+          <div class="spec"><small>Cards · thick outline for each project, its shadow printed as screentone dots 8px 9px out · thin line for everything else · dashed for education</small><p class="row-sample"><span class="card major swatch">Current role or project</span><span class="card swatch">Everything else</span><span class="card pre swatch">Education</span></p></div>
           <div class="spec"><small>A project's links · a pill when there is a URL, a dashed pill while one is missing. The dashed pill is never published.</small><p class="row-sample"><a class="pill" href="#tokens">Repository <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5l9-9M7.25 5.5h7.25v7.25"/></svg></a><span class="pill need">Live demo <b>link needed</b></span></p></div>
           <div class="spec"><small>Path line · grey, the play button, extra-bold italic · stacked on each project card, in a row in a case-study header (archived)</small><p><span class="path row"><span class="from">bad deploy</span><span class="cut-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.5 5l7 5-7 5Z"/></svg></span><span class="to"><span>one-command rollback</span></span></span></p></div>
-          <div class="spec"><small>Speed lines · printed, never moving · behind the current-role card, on wide screens only · never under words</small><p class="speed-sample"><span class="card major swatch">Current role</span></p></div>
+          <div class="spec"><small>Speed lines · printed, never moving · behind the portrait, on wide screens only · never under words</small><p class="speed-sample"><span class="card major swatch">Portrait</span></p></div>
           <div class="spec"><small>Title cards · words on a band slanted 12 degrees, over screentone · ink in light, lilac in dark · the section headings only</small><p class="band-title">Projects</p></div>
           <div class="spec"><small>Link: violet underline, thicker under the pointer · focus ring: 3px violet, 3px offset</small><p class="row-sample"><a href="#tokens">A text link</a><a class="focus-sample" href="#tokens">A focused link</a></p></div>
           <div class="spec"><small>Space · one scale for every margin, padding and gap between parts: 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3 and 3.5rem (--s-1 to --s-10). The values inside a small part (a chip, a tag, a button) are its own. A card holds its text 1.25rem from its edge, 1.5rem when wide.</small><p class="row-sample space-sample"><span style="width:var(--s-1)"></span><span style="width:var(--s-2)"></span><span style="width:var(--s-3)"></span><span style="width:var(--s-4)"></span><span style="width:var(--s-5)"></span><span style="width:var(--s-6)"></span><span style="width:var(--s-7)"></span><span style="width:var(--s-8)"></span><span style="width:var(--s-9)"></span><span style="width:var(--s-10)"></span></p></div>
@@ -1621,7 +1642,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     $$('.ref-note').forEach((n) => n.classList.toggle('is-active', n.dataset.for === name));
     $$('[data-go]').forEach((el) => {
       if (el.closest('.ref-tabs')) el.setAttribute('aria-pressed', String(el.dataset.go === name));
-      else if (el.closest('.nav')) { if (el.dataset.go === name) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }
+      else if (el.closest('.nav') && el.dataset.go !== 'home') { if (el.dataset.go === name) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }
     });
   }
 
@@ -1636,18 +1657,19 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     const behavior = stay && !instant ? 'auto' : 'instant';                      // 'auto' follows the CSS, so it is smooth unless motion is reduced
     if (sec) sec.scrollIntoView({ block: 'start', behavior }); else window.scrollTo({ top: 0, behavior });
     held = null; clearTimeout(holdTimer); clearTimeout(stillTimer);
-    if (sec && spied.some((a) => a.dataset.go === target)) hold(target); else queueSpy();
+    if ((sec || target === 'home') && spied.some((a) => a.dataset.go === target)) hold(target); else queueSpy();
   }
 
   // The header marks the section you are in: the last one whose top has passed
-  // under the header, while its end has not. In a section with no link (Stack)
-  // nothing is marked. This is a state, not an animation. Two cases need more:
+  // under the header, while its end has not. Home is marked in the hero. In a
+  // section with no link (Stack) nothing is marked. This is a state, not an animation. Two cases need more:
   // - The last section is short, so on a tall window the page runs out before
   //   its top reaches the header. At the end of the page the last link is marked.
   // - A pressed link is marked at once and held until the scroll settles, so
   //   the links in between don't light up on the way.
   const header = document.querySelector('.site-header');
-  const spied = $$('.nav [data-go]').filter((a) => SECTIONS.includes(a.dataset.go));
+  const spied = $$('.nav [data-go]').filter((a) => a.dataset.go === 'home' || SECTIONS.includes(a.dataset.go));
+  const part = (id) => (id === 'home' ? document.querySelector('.hero') : document.getElementById(id));   // Home is the hero, not the whole screen
   let spyQueued = false, held = null, holdTimer = 0, stillTimer = 0;
   function spy() {
     spyQueued = false;
@@ -1655,7 +1677,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     if (site.dataset.active === 'home') {
       const line = header.getBoundingClientRect().bottom + 64;
       const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const passed = spied.map((a) => a.dataset.go).filter((id) => { const box = document.getElementById(id).getBoundingClientRect(); return box.top <= line && box.bottom > line; });
+      const passed = spied.map((a) => a.dataset.go).filter((id) => { const box = part(id).getBoundingClientRect(); return box.top <= line && box.bottom > line; });
       here = held || (atEnd ? spied[spied.length - 1].dataset.go : passed[passed.length - 1]) || null;
     }
     spied.forEach((a) => {
@@ -1669,7 +1691,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   // started the jump; ordinary scrolling never plays it. Decoration only: the
   // nav already marks the section. The words are measured, not the box.
   function land(id) {
-    const title = document.getElementById(id)?.querySelector('h2');
+    const title = document.getElementById(id)?.querySelector(':scope > h2');   // a section's own heading; Home has none
     if (!FX || !fxOn() || !title) return;
     const words = document.createRange(); words.selectNodeContents(title);
     const box = words.getBoundingClientRect(), pad = parseFloat(getComputedStyle(title).paddingRight) || 0;

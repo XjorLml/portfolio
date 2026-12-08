@@ -7,7 +7,7 @@ Work in this order. Each step ends with me, so don't run ahead.
 1. Read this whole file, then tell me in a few lines what you understood and anything that looks contradictory.
 2. Interview me (section 6). No site code yet.
 3. Write the brief to `docs/brief.md` and wait for my approval.
-4. Scaffold the project and build the top of the page only: the header, the hero and the current role. Show it to me and wait for feedback.
+4. Scaffold the project and build the top of the page only: the header and the hero with my portrait. Show it to me and wait for feedback.
 5. Build the rest in milestones, verify it and hand over (sections 8 and 9).
 
 If `docs/brief.md` already exists, it holds my answers. Read it, don't repeat the questions it answers, and pick up at the first step that isn't finished.
@@ -120,14 +120,8 @@ call, the retried payment, the bad deploy.
 
 Manila, PH · UTC+8                  [Email me] [↓ Résumé]
 
-CURRENT ROLE
-Aug 2025 – now · Junior Full-Stack Developer
-Lifesaver Medicords · Next.js, Go, MySQL, Redis, AWS
-  ADDED     Teleconsultation over WebRTC (co-developed)
-  SECURITY  Idempotent, server-enforced subscription billing
-  CHANGED   Zero-downtime deploys, one-command rollback
-  FIXED     Production timeouts
-                                       Full experience ↓
+[ my portrait, a manga panel: beside the words on a wide
+  screen, above them on a phone ]
 
 PROJECTS                                          #projects
 One full preview per project, newest first:
@@ -164,7 +158,7 @@ The site is one long page. I asked for this on 5 December 2026: a visitor scroll
 
 | Route | What it does |
 |---|---|
-| `/` | The whole site, in this order: hero and current role, Projects, Experience, About, Stack and Contact. |
+| `/` | The whole site, in this order: hero with my portrait, Projects, Experience, About, Stack and Contact. |
 | `/resume.pdf` | The résumé as one A4 page, printed from the same data by `pnpm resume:pdf`. Its links carry `download="Lemnuel-Lumaban-Resume.pdf"`. |
 | `/resume` | The sheet the PDF is printed from. Nothing links to it and it is kept out of search. |
 | `/resume.json` | The same data as JSON. |
@@ -176,11 +170,11 @@ Optional pages, decided in the interview: `/notes` (short MDX posts) and `/uses`
 
 - Each part is a `<section>` with its own id (`projects`, `experience`, `about`, `stack`, `contact`) and an `h2`. The page has one `h1`, the headline.
 - Projects comes before Experience, because projects are the focus.
-- The nav links are real links to `/#projects`, `/#experience`, `/#about` and `/#contact`, so they work with JavaScript off. Contact joined on 8 December 2026. The nav has no Résumé link. My name leads to the top, and so does "Back to top" in the footer.
+- The nav links are real links to `#top`, `/#projects`, `/#experience`, `/#about` and `/#contact`, so they work with JavaScript off. Contact joined on 8 December 2026, and Home, the first link, on the same day. Home is the word from 34rem and a drawn house on a phone, with the word kept for a screen reader. Where five links cannot fit one row (the smallest phones, once About has text), the house is left out. The nav has no Résumé link. My name leads to the top as well, and so does "Back to top" in the footer.
 - The Stack is a carousel of icons, with each item's name under its icon. I asked for this on 7 December 2026. It has seven groups: Languages, Frontend, Backend, Database, Testing & automation, Deployment and Tools. It is a plain sideways scroller with two arrow buttons, so a swipe, the arrow keys and JavaScript-off all work. It drifts on its own and loops, slowly enough to read, with a pause button. It waits while the pointer is on it or it has focus, and never drifts under `prefers-reduced-motion`. Icons come from Simple Icons (CC0) and are drawn in the ink colour. An item with no icon there is lettered, never left out.
 - The résumé is not shown on the page. `/resume.pdf` holds one plain sheet rendered from the same data; the mockup's Résumé PDF screen shows it. `/resume` is that sheet as a page nothing links to, and `pnpm resume:pdf` prints it to `public/resume.pdf` with headless Chrome, failing unless it is one page (decided 8 December 2026; before that the plan was to make the PDF at build time). Run it whenever the résumé's content changes.
 - The header stays in view while the page scrolls. It is one row from 42rem. Below that only the row of links stays, and the row with my name scrolls away. A jump, and keyboard focus, land clear of it (`scroll-padding-top`).
-- The header marks the link for the section under it (`aria-current="location"`) with an ink line and a tinted fill, and no shadow. This is a state, not an effect. A part of the page with no link of its own, the hero and the Stack, marks nothing. A pressed link is marked at once, before the scroll finishes. At the end of the page the last link is marked, because on a tall window the last section never reaches the header.
+- The header marks the link for the section under it (`aria-current="location"`) with an ink line and a tinted fill, and no shadow. This is a state, not an effect. The hero marks Home. A part of the page with no link of its own, the Stack, marks nothing. A pressed link is marked at once, before the scroll finishes. At the end of the page the last link is marked, because on a tall window the last section never reaches the header.
 - A jump lands the section's heading clear of the header. It scrolls smoothly, and at once under `prefers-reduced-motion`.
 - If `/projects`, `/experience` or `/about` has ever been published, redirect each to its section. Redirect `/resume` to `/resume.pdf`.
 
@@ -208,15 +202,15 @@ It suits my work because the thread in section 1 is the moment something goes wr
 
 - Colour: white paper, deep indigo ink, one flat lavender for shadows and highlights, violet for the focus ring, and one accent (sakura pink by default). Every shape is two flat tones and a line: no gradients, blur or glass. The dark theme is the same drawing on deep indigo paper. The site opens in the light theme every time, whatever the system setting, and has a toggle for dark.
 - Contrast: all text meets WCAG AA in both themes. The reference's grey-violet is too light for small text (3.7:1), so muted text is darker. The accent is never a text colour, because pink on white is about 2.8:1. For the same reason the focus ring is violet, not pink.
-- Shape: three outline weights. Controls, the current-role card in the hero and the project previews get a thick ink outline (3px). Tags, the small stamp and dashed boxes get 2px. Every other card, the two roles in the Experience section included, gets a thin line (1.5px). Education gets a dashed line. Corners are rounded (15px on controls, 18px on cards, 12px on stamps), and quieter links are pills.
+- Shape: three outline weights. Controls, the portrait panel in the hero and the project previews get a thick ink outline (3px). Tags, the small stamp and dashed boxes get 2px. Every other card, the two roles in the Experience section included, gets a thin line (1.5px). Education gets a dashed line. Corners are rounded (15px on controls, 18px on cards, 12px on stamps), and quieter links are pills.
 - Shadows (8 December 2026): a solid hard shadow (6px 7px, no blur) means "press this", so only buttons, the path button and the filter tabs have one. Things that are only printed get the same offset as dotted screentone: the big cards, the stamps and the section titles. Nothing else has a shadow.
 - States: under the pointer a button's shadow turns violet; while pressed its fill changes. Neither is a movement, so both hold under reduced motion and before the effects load. A pill's outline goes from a mid violet-grey that reaches 3:1 (`--edge`) to ink. Pills and round buttons are 2.25rem tall, and 2.75rem on a touch screen.
 - Space: one scale of ten steps (0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3 and 3.5rem) for every margin, padding and gap between parts. The values inside a small part are its own. A card holds its text 1.25rem from its edge, 1.5rem when wide. Two-column blocks all split 1.12 to 0.88.
 - Type: an extra-bold italic display face for headings, buttons, tags and path-line outcomes, and a plain sans for reading. The default pairing is Nunito with Inter, loaded through `next/font`. Mono is for code only. Ten sizes, each a token: the headline (3.375rem wide, 2.25rem on phones), section titles (2.5rem, 1.875rem), a project's name 1.75rem, titles 1.375rem, lead 1.125rem, long reading 1.0625rem, body 1rem, lists 0.9375rem, small 0.875rem and meta 0.8125rem. Nothing is smaller. In the dark theme body text is weight 400, not 500, because light text on dark spreads.
 - Tags: the four words are told apart by fill, not by four hues: solid ink, outline, lavender, and the accent for Security. A tag always shows its word, so fill is never the only signal. The accent appears nowhere else at rest; the wedges of a reaction are the only other pink.
 - Icons: drawn, never typed, with a 2.4 stroke: one arrow turned for each use, a sun and a moon on the theme button, a play triangle on the path button. Section titles sit on a slanted band: ink in the light theme, lilac in the dark one.
-- Layout: phone first, one long page. The hero sits beside the current-role card when there is room. A project preview puts the app on the left and how it is built on the right on wide screens, and stacks them on phones. Experience hangs its dates in a left margin on wide screens and above the card on phones. Each section opens with a large heading and generous space above it, so the page reads as chapters. Case studies sit in one column 60 to 72 characters wide.
-- Images: none required. The design has to look finished with text alone, because I may have no screenshots I'm allowed to show. The one exception is each school's seal on its Education card (7 December 2026), in full colour on a white tile in both themes. The seals are public domain, from Wikimedia Commons, and live in `public/schools/`. Draw each case-study diagram in HTML and CSS as numbered boxes joined by arrows, with an ordered list underneath.
+- Layout: phone first, one long page. The hero's words sit beside my portrait when there is room (from 58rem), and under it on a phone. Until 8 December 2026 a current-role card held that place; the current role is now only the first entry under Experience. A project preview puts the app on the left and how it is built on the right on wide screens, and stacks them on phones. Experience hangs its dates in a left margin on wide screens and above the card on phones. Each section opens with a large heading and generous space above it, so the page reads as chapters. Case studies sit in one column 60 to 72 characters wide.
+- Images: none required. The design has to look finished with text alone, because I may have no screenshots I'm allowed to show. The one exception is each school's seal on its Education card (7 December 2026), in full colour on a white tile in both themes. The seals are public domain, from Wikimedia Commons, and live in `public/schools/`. The second exception is my portrait in the hero (8 December 2026): a manga panel, 4:5 and cut a little out of square, with an ink outline and screentone, not a pressable part. It is 18rem wide beside the headline on a wide screen, with printed speed lines behind it, and 9rem wide above the headline on a phone. The picture is drawn from a photo by `pnpm portrait` in the site's palette as a rough, chaotic sketch (lines gone over three times, scribbled hatching, colour off its outline, focus lines, brush strokes and ink spatter behind); `--style=ink` draws the cleaner flat-colour version instead, and the traced ゴゴゴ lettering sits still across its lower corner (beside it on a phone). It is always `public/profile.jpg`, and the page asks for it with a fingerprint of the file (`/profile.jpg?v=…`, set in `next.config.ts`), so a redrawn picture is never served from a cache. While the file is missing the site publishes nothing in that space, and development shows a dashed box. Draw each case-study diagram in HTML and CSS as numbered boxes joined by arrows, with an ordered list underneath.
 - The résumé sheet in the PDF is plain and light, and nothing in it reacts.
 
 **Reactions.** The rules come from the reference:
@@ -234,7 +228,7 @@ It suits my work because the thread in section 1 is the moment something goes wr
 | The play button in a path line, one on each project card (the case-study ones are archived) | A slash strikes through the problem, then the outcome pops with a burst behind it and one word: カチッ (a click) for "charged once", ズザッ (a skid) for "one-command rollback", シュッ (a swish) for "the change undoes itself", ポン (a pop) for "the call recovers", ドン for "one response shape, logged". |
 | The theme button | A small squash, three wedges and a glint. The theme changes at once. It shows a sun in light and a moon in dark, is named "Dark theme" and carries `aria-pressed`. |
 | "Copy address" | A small squash, three wedges, a glint and カチッ, kept off the address and inside the card. The label says "Copied" at once. If the browser refuses the copy, the label says "Couldn't copy" and the address is selected, so the reader can copy it by hand. |
-| A nav link, and "Full experience" | A small squash and three wedges at its corner. Then the page scrolls to the section, and when the scroll settles three wedges fly off the section's heading, so the eye finds where it landed. Ordinary scrolling never plays this. |
+| A nav link | A small squash and three wedges at its corner. Then the page scrolls to the section, and when the scroll settles three wedges fly off the section's heading, so the eye finds where it landed. Ordinary scrolling never plays this. |
 | Every other link | A small squash and three wedges at its corner. |
 
 Nothing else reacts.
@@ -312,7 +306,7 @@ Ask before you build. The rules:
 
 1. ★ Give me your read of my profile and three headline options, then let me pick or edit. Include these two: "Full-stack developer who owns the parts that have to work." and "I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy."
 2. Voice: plain and direct, warm, or a little dry humour? (Default: plain and direct.)
-3. How should the site handle "junior"? (Default: show my exact title on Experience, the résumé and the current-role card, keep it out of the headline, and let the work show the scope.)
+3. How should the site handle "junior"? (Default: show my exact title on Experience and the résumé, keep it out of the headline, and let the work show the scope.)
 4. ★ I'm currently employed. May the site say I'm open to roles? (Default: no availability line.)
 
 **C. Naming and confidentiality**
@@ -373,7 +367,7 @@ These apply to every file in the repository, not only to pages. The repository m
 ## 8. How to work
 
 - **Brief first.** After the interview, write `docs/brief.md`: my answers, every default you applied, the tag for each entry, each project's summary, description and links, and the open `TODO(content)` list. Wait for my approval.
-- **The top of the page before the rest.** Build the header with its jump links, the hero and the current role, with real content and their reactions, run it and show me: screenshots at 360px and 1280px in light and dark if you can take them, otherwise the local URL. Then wait. This is the cheapest moment to change direction.
+- **The top of the page before the rest.** Build the header with its jump links and the hero with my portrait, with real content and their reactions, run it and show me: screenshots at 360px and 1280px in light and dark if you can take them, otherwise the local URL. Then wait. This is the cheapest moment to change direction.
 - **Then milestones,** with a commit after each: the Projects section, the Experience section, About with Stack and Contact, the résumé PDF and JSON, SEO and sharing, tests and CI, README and decision records.
 - **Look at your own work.** Open each page in a browser at phone and desktop widths, in both themes, before you call it done. For a reaction, stop the clock and read the frames: the hit is clear, nothing stays on top of text, and each effect leaves by shrinking.
 - **Ask when the choice is mine:** content, taste, money, or anything public. Otherwise take the simpler option and note it in the brief.

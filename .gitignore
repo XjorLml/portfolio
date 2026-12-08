@@ -42,3 +42,6 @@ next-env.d.ts
 
 # before/after captures of the UI review: kept on this computer (docs/brief.md, section 18)
 /docs/ui-review-captures/
+
+# the photo the portrait is drawn from: kept on this computer (pnpm portrait)
+/docs/portrait/source.*

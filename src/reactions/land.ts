@@ -11,7 +11,8 @@ import { getVfx } from "./vfx";
  */
 export function land(sectionId: string): void {
   const vfx = getVfx();
-  const title = document.getElementById(sectionId)?.querySelector("h2");
+  // A section's own heading. The top of the page has none, so Home plays nothing.
+  const title = document.getElementById(sectionId)?.querySelector(":scope > h2");
   if (!vfx || !title) return;
 
   // The words are measured, not the box: a plain heading is as wide as its column.

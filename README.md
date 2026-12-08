@@ -45,6 +45,28 @@ pnpm resume:pdf
 
 The script builds the site, starts it on a free port, prints `/resume` with headless Chrome and stops the site. It fails if the résumé no longer fits one A4 page. It looks for Chrome in `CHROME_PATH`, then in Playwright's browsers, then in the usual install places. Under WSL a Windows `chrome.exe` works.
 
+## The portrait
+
+The portrait in the hero shows `public/profile.jpg`. That picture is drawn from a photo:
+
+```bash
+pnpm portrait                     # from docs/portrait/source.jpg, in the sketch style
+pnpm portrait path/to/photo       # from another photo
+pnpm portrait --style=ink         # the cleaner style
+pnpm portrait --out=compare.jpg   # write somewhere else, to compare
+```
+
+The script (`scripts/portrait.mjs`) has two styles, both in the site's palette:
+
+- `sketch`, the default: a rough, chaotic sketch. Every line is gone over three times and never in quite the same place, tone is scribbled hatching, the colour misses its outline, and focus lines, brush strokes, scribbles and ink spatter fill the space behind.
+- `ink`: flat colour, solid inked shadows, one clean outline and a ruled sunburst.
+
+Its numbers were tuned for one studio photo on a blue backdrop; another photo needs its own crop and probably its own thresholds, which are the `look` settings at the top of the script. `look.sketch.seed` gives another drawing of the same photo. The source photo is in `.gitignore` and stays on this computer.
+
+Any 4:5 picture saved as `public/profile.jpg` works in its place, for example one drawn by hand. While the file is missing, the built site shows the hero's words alone and `pnpm dev` shows a dashed box.
+
+The page asks for the picture as `/profile.jpg?v=<fingerprint>`, and `next.config.ts` works the fingerprint out from the file when the site starts or builds. A redrawn picture is therefore a new address, and no cache serves the old one. After redrawing it, rebuild, or restart `pnpm dev`.
+
 ## Credits
 
 The reactions grew from [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) by Justin Finkelman (finktheartist), which is under the MIT licence.

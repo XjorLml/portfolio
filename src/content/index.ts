@@ -69,7 +69,11 @@ export function getCurrentRole(): Role | undefined {
   return getRoles().find((role) => role.end === undefined);
 }
 
-/** The entries on the Current role card, in the order their `featured` numbers give. */
+/**
+ * The entries the hero's Current role card showed, in the order their
+ * `featured` numbers give. Nothing uses this since the portrait took the
+ * card's place (docs/brief.md, section 22); it is kept in case the card returns.
+ */
 export function getFeaturedEntries(role: Role): Entry[] {
   return role.entries
     .filter((entry) => entry.featured !== undefined)

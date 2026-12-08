@@ -530,7 +530,7 @@
     color: var(--on-accent);
   }
 
-  /* Cards: a thick outline for the current role and each project, a thin
+  /* Cards: a thick outline for each project, a thin
      line for the rest, dashed for education. */
   .card {
     border: var(--hair) solid var(--line);
@@ -688,11 +688,51 @@
     flex: 1 1 auto;
   }
 
-  /* Four links still fit one row at 320px. */
+  /* The links still fit one row at 320px. */
   .nav .pill {
     width: 100%;
     justify-content: center;
     padding-inline: 0.2rem;
+  }
+
+  /* Home is the first link. On a phone it is a drawn house and no wider than
+     it is tall, so the row still fits; from 34rem it is the word. The word is
+     always there for a screen reader. */
+  .nav rx-link.nav-home {
+    flex: none;
+  }
+
+  .nav .nav-home .pill {
+    width: var(--tap);
+    padding: 0;
+  }
+
+  .nav-home svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nav-home .nav-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Five links are too long for the smallest phones (the fifth is About, once
+     it has text). The house is the one left out there: the name above the row
+     already leads home. */
+  @media (max-width: 22.25rem) {
+    .nav rx-link.nav-home:nth-last-child(n + 5) {
+      display: none;
+    }
   }
 
   .site-footer .bar {
@@ -721,7 +761,7 @@
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-8);
+    gap: var(--s-5);
     padding-block: var(--s-7) var(--s-6);
   }
 
@@ -744,6 +784,99 @@
   .hero mark {
     margin-inline: -0.06em;
     padding-inline: 0.06em;
+  }
+
+  /* The profile: the portrait as a manga panel, drawn from the photo by
+     pnpm portrait. Above the headline on a phone; from 58rem it is the right
+     half of the hero, where the current-role card was until 8 Dec 2026. It is
+     printed, not pressed, so it gets an ink outline and screentone. The panel
+     is cut a little out of square, as a hand-ruled panel is. The ゴゴゴ is
+     Sakuga's lettering, and it stays still. The site shows the panel once
+     public/profile.jpg exists; until then development shows a dashed TODO
+     box in its place (.need). */
+  .portrait {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+  }
+
+  .portrait-frame {
+    --cut: polygon(0 3%, 100% 0, 97% 100%, 2% 97%);
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    width: 9rem;
+    aspect-ratio: 4 / 5;
+  }
+
+  .portrait-frame::before,
+  .portrait-frame::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    clip-path: var(--cut);
+    pointer-events: none;
+  }
+
+  .portrait-frame::before {
+    translate: 6px 7px;
+    background: var(--tone);
+  }
+
+  .portrait-frame::after {
+    background: var(--ink);
+  }
+
+  /* The picture sits inside the ink by the width of an outline. */
+  .portrait-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(
+      var(--bw) calc(3% + var(--bw)),
+      calc(100% - var(--bw)) var(--bw),
+      calc(97% - var(--bw)) calc(100% - var(--bw)),
+      calc(2% + var(--bw)) calc(97% - var(--bw))
+    );
+  }
+
+  .portrait-sfx {
+    flex: 0 1 6.5rem;
+    min-width: 0;
+    height: auto;
+    fill: var(--soft);
+  }
+
+  .portrait-frame.need {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.25rem;
+    border: var(--bw-sm) dashed var(--violet);
+    border-radius: var(--r-card);
+    color: var(--violet);
+  }
+
+  .portrait-frame.need::before,
+  .portrait-frame.need::after {
+    content: none;
+  }
+
+  .portrait-frame.need svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .portrait-frame.need b {
+    font: 600 0.75rem/1 var(--font-code);
   }
 
   .lede {
@@ -1660,9 +1793,22 @@
       flex: none;
     }
 
-    .nav .pill {
+    .nav .pill,
+    .nav .nav-home .pill {
       width: auto;
       padding-inline: 0.9rem;
+    }
+
+    .nav-home svg {
+      display: none;
+    }
+
+    .nav-home .nav-word {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
     }
 
     .sheet {
@@ -1711,6 +1857,14 @@
 
   /* The wide type sizes and --inset are set beside the tokens. */
   @media (min-width: 46rem) {
+    .portrait-frame {
+      width: 12rem;
+    }
+
+    .portrait-sfx {
+      flex-basis: 9.5rem;
+    }
+
     .hero {
       padding-block: var(--s-9) var(--s-7);
     }
@@ -1753,6 +1907,41 @@
       gap: var(--s-9);
     }
 
+    /* Without a portrait the words have the hero to themselves. */
+    .hero.solo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The profile takes the right half. The lettering leaves the row and
+       overlaps the panel's lower left corner, with a paper edge to keep it
+       clear of the picture. */
+    .hero > .portrait {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+    }
+
+    .hero > .hero-text {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .portrait-frame {
+      width: 18rem;
+    }
+
+    .portrait-sfx {
+      position: absolute;
+      z-index: 1;
+      left: -3.75rem;
+      bottom: 1.75rem;
+      width: 11rem;
+      stroke: var(--paper);
+      stroke-width: 9;
+      stroke-linejoin: round;
+      paint-order: stroke;
+    }
+
     /* A project splits here and not at 46rem, where its columns would be
        under 24rem. */
     .project {
@@ -1764,37 +1953,26 @@
       border-left: var(--hair) solid var(--line);
     }
 
-    /* Speed lines: printed focus lines behind the current-role card, only
-       where the hero sits beside it. Wedges from two repeating cones, so the
+    /* Speed lines: printed focus lines behind the portrait, only where it
+       sits beside the headline. Wedges from two repeating cones, so the
        spacing looks drawn, not ruled. Every line reaches the inner edge (the
        content box) and the lines in some sectors carry on to the outer edge,
-       so the ends are ragged. They never move, and a paper box under the
-       "Current role" label keeps them off the words. --cx and --cy put the
-       centre of the cones on the card's centre. The field reaches 2.25rem
-       into the gap on the left, so it stays clear of the headline. */
-    .hero .card.major::after {
+       so the ends are ragged. They never move. The field is 2.25rem out
+       from the panel on every side, clear of the header; the dashed TODO box gets none. */
+    .portrait:not(:has(.need))::before {
       content: "";
       position: absolute;
-      z-index: -2;
-      inset: -2.75rem -3rem -3rem -2.25rem;
+      z-index: -1;
+      inset: -2.25rem;
       padding: 1.5rem;
       border-radius: 2.25rem;
       pointer-events: none;
-      --cx: calc(2.25rem + (100% - 5.25rem) / 2);
-      --cy: calc(2.75rem + (100% - 5.75rem) / 2);
       background:
-        repeating-conic-gradient(from 2deg at var(--cx) var(--cy), var(--soft) 0 0.4deg, transparent 0.4deg 6deg),
-        repeating-conic-gradient(from 0deg at var(--cx) var(--cy), var(--soft) 0 0.65deg, transparent 0.65deg 9.5deg);
+        repeating-conic-gradient(from 2deg, var(--soft) 0 0.4deg, transparent 0.4deg 6deg),
+        repeating-conic-gradient(from 0deg, var(--soft) 0 0.65deg, transparent 0.65deg 9.5deg);
       mask:
         linear-gradient(#000 0 0) content-box,
-        repeating-conic-gradient(from 4deg at var(--cx) var(--cy), #000 0 8deg, transparent 8deg 19deg) border-box;
-    }
-
-    .hero .sec-title {
-      width: fit-content;
-      margin-left: -0.5rem;
-      padding-inline: var(--s-2);
-      background: var(--paper);
+        repeating-conic-gradient(from 4deg, #000 0 8deg, transparent 8deg 19deg) border-box;
     }
   }
 
@@ -1804,6 +1982,13 @@
     /* Between two steps on purpose: four finger-sized links still fit one row at 320px. */
     .nav {
       gap: 0.375rem;
+    }
+
+    /* The finger-sized row of five runs out of room a little sooner. */
+    @media (max-width: 23.4375rem) {
+      .nav rx-link.nav-home:nth-last-child(n + 5) {
+        display: none;
+      }
     }
 
     .site-footer a {

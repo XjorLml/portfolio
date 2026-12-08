@@ -473,3 +473,123 @@ You asked whether the project has micro-interactions, and for some to be added w
 1. Whether the landing wedges earn their place. They are one call in `src/components/header-bar.tsx` (`land(id)`) and one in the mockup's `release`; removing the call removes them.
 
 **Where it stands.** In the mockup and the site. Lint, types and the production build pass. Checked in headless Chrome: the wedges play once per jump, at the end of the heading's words, also when the page is already at the section; they do not play on plain scrolling or under reduced motion.
+
+## 20. A Home link and a space for the portrait · 8 Dec 2026
+
+You asked for a Home link in the nav and a space for your profile picture.
+
+**Home**
+
+- Home is the first link in the nav. It scrolls to the top, as your name and "Back to top" already do.
+- It is the word Home when there is room (from 34rem) and a drawn house on a phone, where five words do not fit one row. A screen reader hears "Home" either way.
+- The header marks Home while the hero is under it. Before this, the hero marked nothing. The Stack still marks nothing.
+- A jump to Home plays no landing wedges: the top of the page has no section heading for them to fly off.
+
+**The portrait**
+
+- It sits above the headline: a square with rounded corners, 72px on a phone and 96px from 46rem, with an ink outline and screentone. Screentone and not a solid shadow, because it cannot be pressed.
+- To add the photo, save it as `public/profile.jpg`. Nothing else needs changing. A square photo of at least 400px works best; another shape is cropped to a square from its centre. For another file name, change `photo` in `src/content/profile.ts`.
+- While the file is missing, the built site shows nothing there. The mockup and `pnpm dev` show a dashed box marked "photo", so the space is visible while you work.
+- The mockup reads the same file, so the photo appears in both at once.
+
+**One thing I had to settle.** The site has four links today, and they fit one row at every width. Once About has text there are five, and the row is then too long for the smallest phones: it needs 316px and a 320px screen has 280px. There, the house is left out, because your name directly above it does the same job. In numbers: with five links the house is hidden up to 356px wide, and up to 375px on a touch screen, where the links are finger-sized. A 390px phone shows all five.
+
+**Not changed.** The résumé PDF has no photo. The social sharing image and the site icon are as they were.
+
+**Still yours to decide**
+
+1. The photo itself. Until `public/profile.jpg` exists the live site has no portrait.
+2. The five-link row on the smallest phones. Leaving the house out is my choice, not yours. The other ways are a row that scrolls sideways, or a shorter label somewhere (for example "Work" for Experience).
+3. Whether the résumé PDF should carry the photo too. It does not, which suits most applicant-tracking software.
+
+**Where it stands.** In the mockup and the site, with the prompt and the README following. Lint, types and the production build pass. Checked in headless Chrome on the built site and the mockup: one row of links at 320px to 1280px with four links and with five, also with a touch screen emulated; Home is marked at the top and nothing is marked in the Stack; the Home link scrolls to the top and plays no landing wedges. The portrait was checked with a stand-in image in both themes at 360px and 1280px, and the stand-in was then removed. The dashed box was checked in the mockup and under `pnpm dev`. Nothing is committed.
+
+## 21. The portrait, drawn as a manga panel · 8 Dec 2026
+
+You sent your photo and asked for a space in the home section for it, edited in Araki's style.
+
+**What it is, plainly.** The picture is your photo run through a filter I wrote, not a drawing. It takes what can be taken from that style by rule: flat colour in place of skin tones, shadows filled with ink, an ink outline, hatching across the deeper shadows, coloured lips, a sunburst behind the head, and ゴゴゴ beside the panel. It does not redraw your face in his line, and no filter can. For that, the space takes any 4:5 picture: save a hand-drawn or generated one as `public/profile.jpg` and nothing else changes.
+
+**The picture**
+
+- `pnpm portrait` draws it from `docs/portrait/source.jpg` and writes `public/profile.jpg` (640×800, about 90 KB).
+- The colours are the site's own: ink, the two violets, lavender and white. No pink: pink stays the Security colour.
+- The backdrop is found by its blue and replaced with a sunburst. The suit and hair become ink, with violet where the hair shines and along the lapels.
+- Your photo was not sent anywhere. The filter runs on this computer with sharp, the image library Next.js already installs.
+- The source photo is in `.gitignore`, so the unedited photo does not go to the public repository. `public/profile.jpg`, the drawn one, is meant to be committed.
+
+**The space**
+
+- The portrait is now a manga panel above the headline, in place of the small square of section 20: 4:5, 112px wide on a phone and 160px from 46rem, cut a little out of square as a hand-ruled panel is, with an ink outline and screentone. Screentone, because it cannot be pressed.
+- ゴゴゴ sits beside it in lavender. It is Sakuga's traced lettering, already in the project and unused until now, so it looks the same on every device. It does not move, and a screen reader skips it.
+- The hero is about 33px taller on a wide screen than with the small square.
+- Without the file, the built site still shows nothing there, and the mockup and `pnpm dev` show the dashed box in the new shape.
+
+**Not changed.** The résumé PDF, the sharing image and the site icon have no portrait.
+
+**Still yours to decide**
+
+1. Whether the filter is close enough to what you had in mind. If you want a true redraw, commission or generate one and save it as `public/profile.jpg`.
+2. The look. Each choice is one number in `look` at the top of `scripts/portrait.mjs`: how much of the face is in shadow (`shade`), how heavy the hatching is, how many rays.
+3. ゴゴゴ. It is one `<svg>` in `src/components/home/hero.tsx` and one in the mockup; removing it removes it.
+4. sharp is used through Next.js and is not listed in `package.json`. I tried to add it as a dev dependency and the session's permission check declined, so I left the dependencies alone. Adding it yourself (`pnpm add -D sharp`) would make the script independent of how Next.js installs it.
+
+**Where it stands.** In the mockup and the site, with the prompt and the README following. Lint, types and the production build pass. Checked in headless Chrome on the built site at 320px, 360px, 760px and 1280px in the light theme and at 1280px in the dark theme, and in the mockup at 360px and 1280px: the panel and lettering fit, nothing scrolls sideways, and the picture is served at 384px and at 640px for sharper screens. The dashed box was checked in the mockup by removing the picture. Nothing is committed.
+
+## 22. The portrait takes the current role's place · 8 Dec 2026
+
+You asked to remove the current role from the home section and put your profile there.
+
+**What changed**
+
+- The Current role card is gone from the hero, with its "Full experience" link. The role itself is unchanged where it always was: the first entry under Experience, which the nav reaches.
+- The portrait is now the right half of the hero on a wide screen (from 58rem): 288px wide, with the printed speed lines the card had behind it, and ゴゴゴ across its lower left corner with a paper edge.
+- Below 58rem it sits above the headline with ゴゴゴ beside it: 144px wide on a phone, 192px from 46rem.
+- The hero is shorter. At 1280px it went from 657px to 440px, so Projects starts on the first screen. On a 360px phone it went from 1,354px to 622px.
+- If `public/profile.jpg` is ever missing, the published hero is the words alone across one column, with no empty half.
+
+**Not changed.** The picture itself (section 21), the headline, the two buttons, the nav. The mockup's Speed lines switch still works; it now switches the lines behind the portrait.
+
+**Left in place, unused.** The card's content: the `short` wording and `featured` order on each entry in `src/content/roles.ts`, and `getCurrentRole` and `getFeaturedEntries` in `src/content/index.ts`. They cost nothing and bring the card back in a few lines.
+
+**Still yours to decide**
+
+1. Whether the hero should say your current title somewhere. It no longer does: the headline says "Full-stack developer", and "Junior Full-Stack Developer at Lifesaver Medicords" first appears under Experience. A recruiter skimming the first screen sees the portrait and no employer. One line under the location would restore it.
+2. Whether to delete the unused card content above.
+
+**Where it stands.** In the mockup and the site, with the prompt and the README following. Lint, types and the production build pass. Checked in headless Chrome on the built site at 320px, 360px, 760px, 900px, 960px, 1280px and 1920px: nothing scrolls sideways, the speed lines stay clear of the header and the headline, and Home is still marked at the top. Both themes were checked at 1280px, the dark theme also at 360px, and the mockup at 360px and 1280px. Nothing is committed.
+
+## 23. The portrait redrawn as a rough, chaotic sketch · 8 Dec 2026
+
+You asked for the photo in a "sketchy" and chaotic anime style.
+
+**What it is, plainly.** Still a filter over your photo, not a drawing by hand (section 21). The look is a rough key-animation sketch, which suits a site named for sakuga.
+
+**What the new style does**
+
+- Every edge is drawn three times: a violet under-drawing and two passes of ink, each straying its own way, so no line is clean.
+- Nothing is filled flat. Tone is scribbled hatching: one layer for a little shade, up to three crossing layers in the hair. Each stroke has its own weight and stops where it likes.
+- The colour misses its outline by a few pixels, and skips in places, like a marker used fast.
+- Only the brows, eyes and nostrils stay solid ink, so the face still reads as you.
+- Behind you: hand-drawn focus lines, four dry brush strokes, three scribbles and ink spatter, on white paper in place of the sunburst.
+- The colours are still the site's own, with no pink.
+
+**The script**
+
+- `pnpm portrait` now draws this style. `pnpm portrait --style=ink` draws the earlier one, unchanged to the byte, so nothing is lost.
+- `--out=some/file.jpg` writes somewhere else, to compare two looks before choosing.
+- `look.sketch.seed` in `scripts/portrait.mjs` gives a different drawing of the same photo: other wobble, other strokes, other spatter.
+
+**A fault found on the way, and fixed.** After the picture was redrawn the site went on showing the old one. Next.js keeps an optimized copy of an image by its address, and the address had not changed. The page now asks for `/profile.jpg?v=<fingerprint of the file>`, worked out in `next.config.ts`, and only that one fingerprint is accepted. This would have bitten on every future change to the picture, on your computer and possibly on the host.
+
+- Because the config has to know the file by name, the portrait is now always `public/profile.jpg`. The `photo` setting in `src/content/profile.ts`, added in section 20, is gone.
+
+**Not changed.** The panel, the speed lines and ゴゴゴ around the picture. In the dark theme the picture keeps its white paper, as the school seals keep their white tiles.
+
+**Still yours to decide**
+
+1. Which style stays: this one, or `--style=ink`.
+2. How chaotic. The spatter count, the focus lines and the wobble are numbers in `look.sketch`; the brush strokes and scribbles are six lines in `paintSketch`.
+3. The file is heavier, about 285 KB against 93 KB, because scribble does not compress. Visitors get a resized copy from the site (384px or 640px wide), so only the mockup loads the full file.
+
+**Where it stands.** In the site and the mockup, which read the same file. Lint, types and the production build pass. Checked in headless Chrome on the built site at 360px and 1280px in the light theme and 1280px in the dark theme, and in the mockup at 1280px. The optimizer answers the current fingerprint and refuses a wrong one. Nothing is committed.
