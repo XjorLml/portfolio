@@ -26,8 +26,10 @@
     the three site-specific reactions, built on the Sakuga core.
   - Six additions (5 Dec 2026), each with a switch under Additions in the
     reference bar: a path line on each project card, screentone shadows on
-    the big cards, speed lines behind the portrait, the tag filter, a
-    Copy button for the email address, and title cards on section headings.
+    the big cards, speed lines behind the portrait, the changelog (each
+    role's tagged entries, with the tag filter), a Copy button for the email
+    address, and title cards on section headings. The changelog is off to
+    start with (10 Dec 2026): each role shows a one-paragraph summary.
 
   URL options, useful for screenshots:
     #home | #tokens | #pdf | #case (archived)           the screens
@@ -35,8 +37,8 @@
     ?theme=light|dark          &accent=sakura|tangerine|mint
     &type=nunito|figtree|jakarta   &fx=on|off   &width=full|phone
     &carousel=auto|press       how the stack carousel moves
-    &portrait=sketch|anime|chibi|araki   which drawing of the portrait shows
-    &extras=path,tone,lines,filter,copy,titles|none   the six additions (all on)
+    &portrait=sketch|anime|chibi|araki|photo   which drawing of the portrait shows, or the photo itself
+    &extras=path,tone,lines,filter,copy,titles|none   the six additions (all on but filter, the changelog)
     &fire=hero|cut|tabs|tap|theme|copy &n=0 &at=0.15   plays one reaction and stops
                                                   the clock that many seconds in
 -->
@@ -56,7 +58,7 @@
      and the focus ring, which is violet because pink is under 3:1 on white. */
   --paper:     light-dark(#FFFFFF, #14122B);  /* page background */
   --card:      light-dark(#FFFFFF, #1B1938);  /* cards and controls */
-  --chip:      light-dark(#F4F3FC, #252250);  /* chips, code, the scope line */
+  --chip:      light-dark(#F4F3FC, #252250);  /* chips and code */
   --line:      light-dark(#DCDAF0, #37336B);  /* thin lines */
   --ink:       light-dark(#1D1A4A, #F1F0FF);  /* text and thick outlines */
   --ink-2:     light-dark(#4A4680, #CDCAF0);  /* secondary text */
@@ -94,7 +96,7 @@
   --hair:      1.5px;                     /* thin line: every other card and list */
   --r-control: 15px;                      /* buttons, the tabs, icon tiles */
   --r-card:    18px;
-  --r-chip:    12px;                      /* stamps, the scope line, TODO boxes */
+  --r-chip:    12px;                      /* stamps and TODO boxes */
   --shadow:    6px 7px 0 var(--soft);
   --shadow-sm: 4px 5px 0 var(--soft);
   --shadow-xs: 3px 4px 0 var(--soft);
@@ -375,7 +377,10 @@ html:not(.js) .site-header { position: static; }
    Sakuga's lettering, and it stays still. The picture is one of four
    drawings of the same photo, docs/portrait/<style>.jpg, chosen under
    Portrait in the reference bar; the site shows the sketch. While a drawing's
-   file is missing the panel is a dashed TODO box: the space kept for it. */
+   file is missing the panel is a dashed TODO box: the space kept for it.
+   Photo, the fifth choice there (10 Dec 2026), is the photo itself with
+   nothing done to it: docs/portrait/source.jpg, which git ignores. The panel
+   shows the same head and shoulders the drawings are made from. */
 .portrait { position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--s-4); }
 .portrait-frame { --cut: polygon(0 3%, 100% 0, 97% 100%, 2% 97%); position: relative; isolation: isolate; flex: none; width: 9rem; aspect-ratio: 4 / 5; }
 .portrait-frame::before, .portrait-frame::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); pointer-events: none; }
@@ -383,6 +388,11 @@ html:not(.js) .site-header { position: static; }
 .portrait-frame::after { background: var(--ink); }
 .portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; clip-path: polygon(var(--bw) calc(3% + var(--bw)), calc(100% - var(--bw)) var(--bw), calc(97% - var(--bw)) calc(100% - var(--bw)), calc(2% + var(--bw)) calc(97% - var(--bw))); }
 .portrait-sfx { flex: 0 1 6.5rem; min-width: 0; height: auto; fill: var(--soft); }
+/* The photo itself is the whole picture, 2925 by 4095. The view box is the
+   drawings' crop (pnpm portrait: 550 across, 80 down, 2000 by 2500), written
+   as what to leave off each side. A browser without object-view-box shows the
+   full width of the photo from its top edge: the same person, standing further back. */
+.portrait-frame img[src$="source.jpg"] { object-position: 50% 0; object-view-box: inset(80px 375px 1515px 550px); }
 .portrait-frame.need { display: grid; place-items: center; align-content: center; gap: .25rem; border: var(--bw-sm) dashed var(--violet); border-radius: var(--r-card); color: var(--violet); }
 .portrait-frame.need::before, .portrait-frame.need::after { content: none; }
 .portrait-frame.need svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -395,6 +405,7 @@ html:not(.js) .site-header { position: static; }
 .portrait-samples figcaption { font: 500 var(--text-meta)/1.4 var(--font-body); color: var(--muted); }
 .portrait-samples figcaption b { display: block; font-weight: 700; color: var(--ink); }
 .lede { margin-top: var(--s-4); max-width: 34rem; font-size: var(--text-lead); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.lede span { display: inline-block; }   /* the line under the headline is my motto: each sentence keeps to its own line where there is room */
 .where { margin-top: var(--s-3); font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
 .actions { margin-top: var(--s-7); display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-3); }   /* both buttons fit one row on a 360px phone */
 
@@ -408,7 +419,6 @@ html:not(.js) .site-header { position: static; }
 .release-top + .release-title { margin-top: var(--s-3); }
 .org { margin-top: var(--s-1); font-size: var(--text-list); color: var(--ink-2); }
 .release .chips { margin-top: var(--s-3); }
-.scope { margin-top: var(--s-4); padding: var(--s-2) var(--s-3); border-radius: var(--r-chip); background: var(--chip); font-size: var(--text-list); line-height: 1.45; color: var(--ink-2); }
 .entries { margin-top: var(--s-4); }
 .entries li {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1) var(--s-3); align-items: start;
@@ -443,19 +453,36 @@ html:not(.js) .site-header { position: static; }
    and its links on one side; how it is built and the stack on the other. */
 .projects { display: grid; gap: var(--s-7); padding-top: var(--s-3); }
 .project { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* The Projects deck: one preview on top, the other two tucked behind it as
+   card edges. Prev and Next deal through them and wrap around. Nothing slides:
+   the top card changes at once. All three stay in the page: with scripting
+   off every preview is listed and the controls are not shown. */
+.deck-no { margin-left: auto; font: 600 var(--text-small)/1.3 var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums; }   /* 1 / 3, on each card */
+.deck-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-7); }
+.deck-name { display: none; }   /* the project a press brings up: shown from 46rem. The button's label always says it. */
+html:not(.js) .deck-ctl { display: none; }
+html.js .deck { --pile-x: 7px; --pile-y: 8px; }   /* how far each tucked card shows, across and down */
+html.js .deck-slot:not([data-top]) { display: none; }
+html.js .deck-slot { position: relative; isolation: isolate; padding: 0 calc(2 * var(--pile-x)) calc(2 * var(--pile-y)) 0; }
+html.js .deck-slot::before, html.js .deck-slot::after {
+  content: ""; position: absolute; z-index: -1; inset: 0 calc(2 * var(--pile-x)) calc(2 * var(--pile-y)) 0; translate: var(--pile-x) var(--pile-y);
+  border: var(--bw) solid var(--ink); border-radius: var(--r-card); background: var(--card); pointer-events: none;
+}
+html.js .deck-slot::after { z-index: -2; translate: calc(2 * var(--pile-x)) calc(2 * var(--pile-y)); box-shadow: var(--shadow); }
+html.js .deck-slot > .card.major { box-shadow: none; }   /* the shadow belongs to the last card of the pile */
 .p-main, .p-side { padding: var(--s-5) var(--inset) var(--s-5); }
 .p-side { border-top: var(--hair) solid var(--line); }
 .project-title { margin-top: var(--s-3); font: italic 800 var(--text-head)/1.15 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
 .p-sum { margin-top: var(--s-2); font: 600 var(--text-lead)/1.4 var(--font-body); text-wrap: pretty; }
-.p-desc { margin-top: var(--s-3); max-width: 36rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .p-label { margin-top: var(--s-6); font: 600 var(--text-small)/1.4 var(--font-body); color: var(--muted); }
 .p-side .p-label:first-child { margin-top: 0; }
 .p-label + * { margin-top: var(--s-2); }
+/* The summary, on a project and on a role: one paragraph in my own words on
+   what the work was for and my part in it. No labels. */
+.p-say { font-size: var(--text-list); line-height: 1.55; text-wrap: pretty; }
+.release .p-say, .release .p-say + .chips { margin-top: var(--s-4); }
 .p-links { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .p-none { font-size: var(--text-list); color: var(--ink-2); }
-.p-points li { position: relative; padding-left: 1.1em; font-size: var(--text-list); line-height: 1.5; }
-.p-points li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
-.p-points li + li { margin-top: var(--s-2); }
 /* A link that is still missing. Like a TODO box, it never reaches the published site. */
 .pill.need { border: var(--bw-sm) dashed var(--violet); color: var(--ink-2); cursor: default; }
 .pill.need b { font: 600 .75rem/1 var(--font-mono); color: var(--violet); }
@@ -552,12 +579,34 @@ sakuga-tabs::part(tab)::after { content: attr(data-value); display: block; heigh
 sakuga-tabs::part(tab):focus-visible { outline: 3px solid var(--violet); outline-offset: -5px; border-radius: 9px; }
 sakuga-tabs:not(:defined) { display: none; }
 .said { min-height: 1.5em; font-size: var(--text-small); color: var(--muted); }
-.log { padding-top: var(--s-4); }
-.group { padding-top: var(--s-7); }
-.group > .sec-title { padding-bottom: var(--s-2); border-bottom: var(--hair) solid var(--line); margin-bottom: var(--s-6); }
-.rel { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
+/* Experience is a timeline: one ink line, and a dot on it for each entry, beside
+   the entry's dates. On a narrow screen the line runs down the left and every
+   entry sits to its right. From 58rem it runs down the middle and the entries
+   take turns, left then right, each right-hand one a step lower. The schools
+   follow the roles on the same line, which nothing breaks: each says
+   "education" beside its dates, and the heading over them is kept for screen
+   readers only. It is printed, not pressed: no shadow, and nothing moves. */
+.log {
+  --tl-dot: .875rem;                       /* a dot's width */
+  --tl-x: calc(var(--tl-dot) / 2);         /* the middle of the line, from the left edge */
+  --tl-gap: 1.125rem;                      /* from the middle of the line to an entry's edge */
+  --tl-step: calc(2 * var(--s-9));         /* how much lower a right-hand entry starts */
+  position: relative; padding-top: var(--s-4); padding-left: calc(var(--tl-x) + var(--tl-gap));
+}
+.log::before {
+  content: ""; position: absolute; top: var(--s-3); bottom: 0; left: var(--tl-x); width: var(--bw); translate: -50% 0;   /* starts clear of the filter's shadow */
+  border-radius: 999px; background: var(--ink);
+}
+.group { padding-top: var(--s-7); }   /* the schools start as far under the last role as one entry is from the next */
+.rel { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); max-width: 46rem; }
 .rel + .rel { margin-top: var(--s-7); }
-.rel-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+.rel-key { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
+.rel-key::before, .tl-dot {   /* an entry's dot */
+  content: ""; width: var(--tl-dot, 1.125rem); aspect-ratio: 1;
+  border: var(--bw) solid var(--ink); border-radius: 50%; background: var(--paper);
+}
+.rel-key::before { position: absolute; top: 50%; left: calc(-1 * var(--tl-gap)); translate: -50% -50%; }
+.rel-key:has(.stamp)::before, .tl-dot.now { background: var(--pri); }   /* the current role's dot is filled */
 
 /* ---- Case study ---- */
 .crumb { padding-top: var(--s-6); }
@@ -629,6 +678,7 @@ sakuga-tabs:not(:defined) { display: none; }
 .spec .hero-sample { font: italic 800 var(--text-display)/1.05 var(--font-display); letter-spacing: -.02em; }
 .spec .row-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; padding-bottom: .35rem; }
 .swatch { padding: .55rem 1rem; font: 600 var(--text-small)/1.3 var(--font-body); }
+.spec .tl-sample { width: fit-content; padding: 0 1.25rem; background: linear-gradient(var(--ink), var(--ink)) center / 100% var(--bw) no-repeat; }   /* a length of the timeline, on its side */
 .space-sample { gap: .5rem; align-items: flex-end; }
 .space-sample span { height: 1.5rem; border-radius: 3px; background: var(--soft); }
 .focus-sample { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
@@ -640,11 +690,10 @@ sakuga-tabs:not(:defined) { display: none; }
 /* ---- The six additions. Each has a switch in the reference bar, which
    takes its word out of data-extras on .site. ---- */
 
-/* 1. A path line on each project card, between the summary and the
-   description. Stacked and left-aligned, so the word lands in the space
+/* 1. A path line on each project card, under its one-line description.
+   Stacked and left-aligned, so the word lands in the space
    right of the arrow. */
 .p-path { margin-top: var(--s-5); }
-.p-path + .p-desc { margin-top: var(--s-5); }
 .path.stack { align-items: flex-start; gap: var(--s-2); text-align: left; }
 .site:not([data-extras~="path"]) .p-path { display: none; }
 
@@ -658,6 +707,9 @@ sakuga-tabs:not(:defined) { display: none; }
   border-radius: var(--r-card); pointer-events: none;
   background: var(--tone);
 }
+/* In the deck the screentone moves down to the last card of the pile. */
+html.js .site[data-extras~="tone"] .deck-slot::after { box-shadow: none; }
+html.js .site[data-extras~="tone"] .deck-slot > .card.major::before { z-index: -3; translate: calc(2 * var(--pile-x) + 8px) calc(2 * var(--pile-y) + 9px); }
 
 /* 3. Speed lines: printed focus lines behind the portrait, only where it
    sits beside the headline (see the wide layouts below). Wedges from two
@@ -675,8 +727,10 @@ sakuga-tabs:not(:defined) { display: none; }
 }
 .speed-sample { display: grid; place-items: center; width: min(100%, 26rem); height: 9rem; }
 
-/* 4. The tag filter on Experience: the Sakuga tabs, styled further up. */
-.site:not([data-extras~="filter"]) .filter { display: none; }
+/* 4. The changelog on Experience: each role's entries under their tags, and
+   the tag filter (the Sakuga tabs, styled further up). Off to start with:
+   a role then shows only its summary. */
+.site:not([data-extras~="filter"]) :is(.filter, .tag-groups) { display: none; }
 
 /* 5. Copy the address: the label says "Copied" at once, and the reaction
    only decorates it. It needs scripting, so it is hidden without. */
@@ -723,10 +777,9 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   /* On .view, not .site: a container cannot restyle itself from its own query. */
   .view { --text-display: 3.375rem; --text-page: 2.5rem; --inset: var(--s-6); }
   .hero { padding-block: var(--s-9) var(--s-7); }
+  .deck-name { display: inline; }
   .portrait-frame { width: 12rem; }
   .portrait-sfx { flex-basis: 9.5rem; }
-  .rel { grid-template-columns: 9.75rem minmax(0, 46rem); column-gap: var(--s-5); align-items: start; }
-  .rel-key { flex-direction: column; align-items: flex-start; gap: var(--s-3); padding-top: var(--s-4); }
   .release { padding-block: var(--s-5) var(--s-4); }
   .card.pre.release { padding-bottom: var(--s-5); }
   .p-main, .p-side { padding-block: var(--s-6) var(--s-7); }
@@ -740,6 +793,19 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   /* The profile takes the right half. The lettering leaves the row and
      overlaps the panel's lower left corner, with a paper edge to keep it
      clear of the picture. */
+  /* The timeline's line moves to the middle. Entries take turns, left then
+     right; a right-hand one starts a step lower, and a new pair starts under
+     the longer of the two before it. Each entry's dates hug the line. A card
+     is half as wide here, so a tag sits above its entries, as on a phone. */
+  .log { --tl-dot: 1.125rem; --tl-x: 50%; --tl-gap: var(--s-7); padding-left: 0; }
+  .log, .log > .group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7) calc(2 * var(--tl-gap)); align-items: start; }
+  .log > .group { grid-column: 1 / -1; padding-top: 0; }   /* the schools' own pair of columns, lined up with the roles' */
+  .log .rel { margin-top: 0; }
+  .log .rel:nth-of-type(odd) { grid-column: 1; }
+  .log .rel:nth-of-type(even) { grid-column: 2; margin-top: var(--tl-step); }
+  .log .rel:nth-of-type(odd) > .rel-key { flex-direction: row-reverse; }
+  .log .rel:nth-of-type(odd) > .rel-key::before { left: auto; right: calc(-1 * var(--tl-gap)); translate: 50% -50%; }
+  .log .tag-group { grid-template-columns: minmax(0, 1fr); }
   .hero > .portrait { grid-column: 2; grid-row: 1; justify-self: center; }
   .hero > .hero-text { grid-column: 1; grid-row: 1; }
   .portrait-frame { width: 18rem; }
@@ -811,7 +877,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       <button type="button" data-extra="path" aria-pressed="true">Path lines</button>
       <button type="button" data-extra="tone" aria-pressed="true">Screentone</button>
       <button type="button" data-extra="lines" aria-pressed="true">Speed lines</button>
-      <button type="button" data-extra="filter" aria-pressed="true">Filter</button>
+      <button type="button" data-extra="filter" aria-pressed="false">Changelog</button>
       <button type="button" data-extra="copy" aria-pressed="true">Copy</button>
       <button type="button" data-extra="titles" aria-pressed="true">Title cards</button>
     </div>
@@ -831,6 +897,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       <button type="button" data-set="portrait" data-value="anime" aria-pressed="false">Realistic</button>
       <button type="button" data-set="portrait" data-value="chibi" aria-pressed="false">Chibi</button>
       <button type="button" data-set="portrait" data-value="araki" aria-pressed="false">Araki</button>
+      <button type="button" data-set="portrait" data-value="photo" aria-pressed="false">Photo</button>
     </div>
   </div>
 </header>
@@ -844,11 +911,15 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     <li>Each Education card carries its school's seal (7 Dec 2026), in full colour on a white tile so the navy and maroon hold in the dark theme. Both are public domain, from Wikimedia Commons, and the files are in <code>public/schools/</code>.</li>
     <li>24 of the 34 stack items have an icon, from Simple Icons (CC0). The other ten are lettered: C#, SQL Server, Playwright and AWS were withdrawn from that set at their owners' request, and SQL, GORM, RESTful APIs, WebSocket, Server-Sent Events and Agile/Scrum are not brands.</li>
     <li>The header stays in view as you scroll and marks the section you are in. Until the name and the links fit one row (42rem), only the row of links stays. The nav has a Contact link (8 Dec 2026), and Home as its first link: the word when there is room, a drawn house on a phone. All five links cannot fit one row on the smallest phones (under about 360px, or 375px on a touch screen), so the house is left out there; the name above the row already leads home.</li>
-    <li>The profile is the portrait, drawn from a photo by <code>pnpm portrait</code> in the site's palette. Four drawings of it are under Portrait above (9 Dec 2026): <b>Sketchy</b>, a rough and chaotic sketch (every line gone over three times, scribbled hatching, colour that misses its outline, focus lines, scribbles and spatter behind); <b>Realistic</b>, the photo's own colours smoothed into soft two-tone anime shading, with thin lines, glossy hair and a glowing backdrop; <b>Chibi</b>, a big head, big eyes and a small body, drawn as a flat sticker with a white border; and <b>Araki</b>, flat colour, solid inked shadows, hatching and a ruled sunburst. All four are filters run over the one photo; none is drawn by hand. The Tokens screen shows them side by side. The site shows Sketchy, as <code>public/profile.jpg</code>; <code>pnpm portrait --style=anime</code> (or <code>chibi</code>, <code>araki</code>) redraws that file in another, and <code>pnpm portrait --all</code> redraws the four in <code>docs/portrait/</code> that this mockup reads. On a wide screen the portrait is the right half of the hero, with ゴゴゴ across its corner; on a phone it sits above the headline. It replaced the current-role card on 8 Dec 2026: the role is the first entry under Experience. Where a drawing's file is missing, this mockup shows a dashed box; without <code>public/profile.jpg</code> the site publishes nothing there.</li>
+    <li>The profile is the portrait, drawn from a photo by <code>pnpm portrait</code> in the site's palette. Four drawings of it are under Portrait above (9 Dec 2026): <b>Sketchy</b>, a rough and chaotic sketch (every line gone over three times, scribbled hatching, colour that misses its outline, focus lines, scribbles and spatter behind); <b>Realistic</b>, the photo's own colours smoothed into soft two-tone anime shading, with thin lines, glossy hair and a glowing backdrop; <b>Chibi</b>, a big head, big eyes and a small body, drawn as a flat sticker with a white border; and <b>Araki</b>, flat colour, solid inked shadows, hatching and a ruled sunburst. All four are filters run over the one photo; none is drawn by hand. The Tokens screen shows them side by side. The site shows Sketchy, as <code>public/profile.jpg</code>; <code>pnpm portrait --style=anime</code> (or <code>chibi</code>, <code>araki</code>) redraws that file in another, and <code>pnpm portrait --all</code> redraws the four in <code>docs/portrait/</code> that this mockup reads. On a wide screen the portrait is the right half of the hero, with ゴゴゴ across its corner; on a phone it sits above the headline. It replaced the current-role card on 8 Dec 2026: the role is the first entry under Experience. Where a drawing's file is missing, this mockup shows a dashed box; without <code>public/profile.jpg</code> the site publishes nothing there. <b>Photo</b>, the fifth choice under Portrait (10 Dec 2026), is the photo itself with nothing done to it, to compare with the drawings. It is <code>docs/portrait/source.jpg</code>, which git ignores, so a copy of this folder without that file shows the dashed box. The panel shows the same head and shoulders the drawings are made from; a browser without <code>object-view-box</code> (Firefox and Safari at the time) shows the whole width of the photo. It is in the mockup only.</li>
+    <li>The line under the headline is my motto (10 Dec 2026). Each of its two sentences keeps to its own line where there is room. It took the place of "I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.", which the résumé and the page's description still use. Earlier the same day the motto sat under the buttons, and a professional summary sat under the lede; both were taken out.</li>
+    <li>Projects are a deck (10 Dec 2026; they were listed one under another). One preview is on top and the other two are tucked behind it, drawn as two card edges. Prev and Next under the deck deal through them and wrap around, and from 46rem each says which project it brings up. Nothing slides: the top card changes at once. Each card says where it is in the deck, 1 / 3. With scripting off all three are listed and there are no controls.</li>
+    <li>Experience is a timeline (10 Dec 2026; each role had its dates in a column on its left). One ink line carries a dot for each entry, beside the entry's dates, and the current role's dot is filled. From 58rem the line runs down the middle and the entries take turns, left then right, each right-hand one a step lower; below that it runs down the left with every entry to its right. The two schools follow the roles on the same line, and nothing breaks it: each school says "education" beside its dates. (Earlier the same day an "Education" heading sat on the line and cut it in two; the heading is still there for screen readers.) Nothing moves, and the tag filter, when the Changelog is switched on, works as before. <b>This is in the mockup only: the site still has the dates column.</b></li>
     <li>The UI review of 8 Dec 2026 (<code>docs/ui-review.md</code>) is applied here: the wide headline size, tabs that fit a phone, screentone on everything that cannot be pressed, a 3:1 outline on pills, hover and pressed states, a play triangle on the path buttons, lilac section titles in the dark theme, one drawn arrow in place of the text arrows, and one spacing scale (the Tokens screen lists it). <code>docs/brief.md</code>, section 18, has the full list.</li>
     <li>Press things. "Email me" gets the full impact. Every other link, and the theme button, gets a small squash and three wedges. Apart from the Stack, nothing moves until you press it. Switch Reactions off above to see the page without them.</li>
     <li>A dashed pill marks a project link I don't have. Send a URL for each, or say which don't exist. SRRV shows none because the client is not named.</li>
-    <li>Six additions, each with a switch under Additions above: a path line on each project card, screentone shadows on the big cards, speed lines behind the portrait (wide screens only), the tag filter on Experience, a Copy button beside the email address, and title cards on the section headings.</li>
+    <li>Six additions, each with a switch under Additions above: a path line on each project card, screentone shadows on the big cards, speed lines behind the portrait (wide screens only), the changelog on Experience (each role's entries under Added, Changed, Fixed and Security, with the tag filter), a Copy button beside the email address, and title cards on the section headings. The changelog is off to start with (10 Dec 2026); the other five are on.</li>
+    <li>Each role and each project has a summary (10 Dec 2026): one paragraph in the first person and in plain words, on what the work was for and my part in it. It has no labels; earlier the same day it was two parts headed Goal and Contribution. On a role it took the place of the line about leading decisions and of the list of tagged entries, which is now behind the Changelog switch above. On a project it took the place of the description and of "How it's built", and sits on the right, over the stack and the links. What each piece of work was for is a draft written from the old entries: correct any that is wrong. <b>This is in the mockup only: the site and the résumé still have the old words.</b></li>
     <li>The three path lines are drafts written from the project descriptions, and each has to be literally true. Correct any that isn't. The brief still has path lines archived (section 9). It changes if you keep them.</li>
     <li>The site opens in the light theme every time, whatever the system setting. The round button in the header switches to dark: it shows a sun in light and a moon in dark.</li>
     <li>The words are the ones already in the site (<code>src/content</code>) and in <code>docs/brief.md</code>. The build stamp shows example values.</li>
@@ -878,7 +949,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
 
 <!-- ============================ THE SITE ============================ -->
 <div class="stage" data-width="full">
-<div class="site" data-theme="light" data-accent="sakura" data-type="nunito" data-fx="on" data-extras="path tone lines filter copy titles" data-carousel="auto" data-portrait="sketch" data-active="home">
+<div class="site" data-theme="light" data-accent="sakura" data-type="nunito" data-fx="on" data-extras="path tone lines copy titles" data-carousel="auto" data-portrait="sketch" data-active="home">
 
   <header class="site-header">
     <div class="wrap"><div class="bar">
@@ -901,14 +972,14 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
     <div class="wrap">
 
       <div class="hero">
-        <!-- The profile. One of the four drawings in docs/portrait/ shows here (pnpm portrait --all draws them); Portrait in the reference bar picks which. The site shows the sketch, as public/profile.jpg. While a file is missing the dashed box keeps its space. -->
+        <!-- The profile. One of the four drawings in docs/portrait/ shows here (pnpm portrait --all draws them), or the photo itself; Portrait in the reference bar picks which. The site shows the sketch, as public/profile.jpg. While a file is missing the dashed box keeps its space. -->
         <div class="portrait">
           <p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img data-portrait-img src="portrait/sketch.jpg" alt="Portrait of Lemnuel Lumaban" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p>
           <svg class="portrait-sfx" viewBox="0 0 520 288" aria-hidden="true"><path d="M1 284C1 281 1 274 1 268L2 257L15 253C22 250 32 247 37 246C42 245 46 244 46 243C47 243 50 217 49 216C48 215 31 222 19 228C4 235 6 235 6 231C7 229 7 229 6 229C4 230 4 231 6 220C8 215 9 208 10 206C10 202 10 201 13 201C15 200 24 197 34 194C43 190 51 187 52 187C52 187 52 189 52 192C52 198 53 199 60 196C66 193 79 190 80 190C80 191 79 198 77 207C73 225 70 242 70 254C69 263 72 261 44 270C28 275 18 279 1 288C0 288 0 286 1 284ZM84 281C84 280 85 273 87 263C88 254 89 245 89 243L88 239L102 234C109 232 122 228 129 226C136 224 143 222 143 222C143 221 149 189 149 187C149 185 148 186 133 192C119 197 105 204 97 209L93 211L93 207C94 203 94 202 93 203C91 203 91 202 93 198C98 186 102 173 102 169C102 167 103 166 103 166C109 164 125 159 137 154C145 151 151 149 152 149C152 149 153 152 154 156C154 160 154 163 155 163C155 163 159 161 164 159C171 156 190 152 191 153C191 153 189 164 185 178C179 205 174 231 174 240L174 245L163 248C157 250 148 253 142 255C131 258 101 271 90 278C85 281 84 281 84 281ZM191 269C191 268 192 260 193 251C195 241 196 230 196 225L196 217L200 216C203 215 217 211 233 206C249 200 263 196 265 196C267 195 268 194 269 194C269 193 276 149 276 148C275 147 241 160 230 166C226 168 219 172 214 175C201 182 202 183 205 165C206 159 208 147 209 140L211 126L215 125C217 125 231 121 247 116C263 110 276 106 278 106C280 105 280 105 281 114C281 122 281 123 283 123C284 122 289 120 294 118C307 113 327 109 327 112C327 113 324 125 321 139C312 173 305 212 307 219L307 223L298 226C293 228 283 231 276 232C259 237 209 259 196 267C192 269 192 269 191 269ZM321 255C321 253 333 202 333 201C334 201 333 199 332 197C330 192 331 191 338 191C342 190 357 187 372 184C387 180 404 176 410 175C415 174 420 173 420 172C421 172 433 117 433 115C433 113 430 114 418 118C396 124 369 136 353 146C348 150 344 152 343 152C343 151 343 148 344 144C346 137 346 136 343 138C340 139 340 139 344 124C349 108 352 94 352 88C352 83 353 81 356 81C359 81 381 75 402 69C421 63 436 59 437 59C437 60 437 65 438 70C438 76 439 81 439 82C440 82 446 80 454 77C466 72 469 72 481 70C500 68 498 68 496 73C496 76 493 84 491 92C489 99 485 112 483 119C478 132 470 167 469 178C468 182 467 187 466 191C465 195 465 200 465 203L464 209L455 211C450 212 441 215 435 216C429 218 420 221 415 223C395 228 372 237 353 246C332 257 332 257 332 254C333 251 331 251 326 254C322 257 321 258 321 255ZM55 179L56 164L64 160C69 158 74 156 74 157C74 157 73 164 71 173L67 188L62 191C59 193 56 194 56 194C55 194 55 187 55 179ZM72 188C72 186 78 162 79 161C80 160 93 155 94 155C95 155 93 162 89 173L85 184L79 186C73 188 72 188 72 188ZM157 140C157 130 157 121 156 119C156 116 156 115 159 115C160 114 166 112 171 109C176 107 181 105 181 106C182 106 181 111 179 116C178 122 176 132 175 138C174 145 173 151 173 151C172 151 158 158 158 158C157 158 157 150 157 140ZM178 149C178 146 185 115 186 114C187 113 202 107 204 107C206 107 205 113 199 131L195 146L188 148C184 149 180 150 179 150C179 150 178 150 178 149ZM285 103C285 95 285 84 285 78C285 67 285 67 288 66C293 65 300 63 308 59C320 54 319 54 315 69C311 81 308 93 306 102C305 108 305 109 302 109C301 110 296 112 292 114C288 115 285 117 285 117C284 117 284 111 285 103ZM311 106C311 105 313 97 316 87C318 77 320 68 321 67C321 66 322 65 323 64C325 63 345 56 346 56C348 56 347 62 341 78C332 104 334 102 323 105C318 106 313 107 312 108C312 108 311 107 311 106ZM443 74C442 73 442 15 442 14C443 14 445 13 447 13C450 13 458 10 466 6C474 3 481 0 481 1C482 1 480 10 478 20C475 30 472 45 470 52C469 60 467 66 467 66C466 66 461 68 455 71C442 76 443 75 443 74ZM475 64C475 64 478 52 481 37L487 11L503 5C512 2 519 0 519 1C521 2 505 55 502 59C502 59 497 61 490 62C484 63 478 64 477 65C476 65 475 65 475 64Z"/></svg>
         </div>
         <div class="hero-text">
           <h1>Full-stack developer who owns the parts that <mark>have to work.</mark></h1>
-          <p class="lede">I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.</p>
+          <p class="lede"><span>A shipped, imperfect thing gets real information.</span> <span>An unshipped, 'perfect' thing gets only your imagination.</span></p>
           <p class="where">Manila, PH · UTC+8</p>
           <p class="actions">
             <rx-link primary><a class="sk-btn primary" href="mailto:lumaban.lemnuel.1@gmail.com">Email me</a></rx-link>
@@ -921,11 +992,13 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
       <section class="band" id="projects" aria-labelledby="h-proj">
         <h2 class="band-title" id="h-proj">Projects</h2>
         <p class="band-intro">Things I built on my own time, and one for a client. Newest first.</p>
-        <div class="projects">
+        <!-- The deck: one preview on top, the other two tucked behind it. Prev and Next deal through them and wrap around. With scripting off all three are listed. -->
+        <div class="projects deck">
 
+        <div class="deck-slot" data-top>
         <article class="card major project">
           <div class="p-main">
-            <p class="release-top"><span class="kind">personal</span><span class="dates">Nov 2026</span></p>
+            <p class="release-top"><span class="kind">personal</span><span class="dates">Nov 2026</span><span class="deck-no">1 / 3</span></p>
             <h3 class="project-title">Duewise</h3>
             <p class="p-sum">An offline bill and due-date tracker for Android.</p>
             <p class="p-path">
@@ -936,29 +1009,24 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
                 <span class="to"><span>the reminder still fires</span></span>
               </rx-path>
             </p>
-            <p class="p-desc">Duewise tracks bills, subscriptions and recurring payments, with a dashboard, a calendar and data backup. It sends local reminders with quick payment actions, and it works fully without a connection.</p>
+          </div>
+          <div class="p-side">
+            <p class="p-say">I wanted an app that keeps my bills, subscriptions and recurring payments in one place, and still reminds me when the phone has no connection. I planned and built it on my own, with AI assistance: the acceptance criteria and the tests came before the code. I kept the business logic apart from the screens and the data, and set up automated tests and a signed Android release.</p>
+            <h4 class="p-label">Stack</h4>
+            <ul class="chips"><li>C#</li><li>.NET 10 MAUI</li><li>SQLite</li><li>xUnit</li><li>GitHub Actions</li></ul>
             <h4 class="p-label">Links</h4>
             <ul class="p-links">
               <li><span class="pill need">Repository <b>link needed</b></span></li>
               <li><span class="pill need">Download <b>link needed</b></span></li>
             </ul>
           </div>
-          <div class="p-side">
-            <h4 class="p-label">How it's built</h4>
-            <ul class="p-points">
-              <li>A layered MVVM design that keeps business logic apart from the UI and data layers.</li>
-              <li>Versioned database migrations.</li>
-              <li>Automated tests with xUnit, CI on GitHub Actions and a signed release pipeline for Android builds.</li>
-              <li>Built spec-first with AI assistance: acceptance criteria, decision records and tests first.</li>
-            </ul>
-            <h4 class="p-label">Stack</h4>
-            <ul class="chips"><li>C#</li><li>.NET 10 MAUI</li><li>SQLite</li><li>xUnit</li><li>GitHub Actions</li></ul>
-          </div>
         </article>
+        </div>
 
+        <div class="deck-slot">
         <article class="card major project">
           <div class="p-main">
-            <p class="release-top"><span class="kind">freelance</span><span class="dates">Jun – Jul 2026</span></p>
+            <p class="release-top"><span class="kind">freelance</span><span class="dates">Jun – Jul 2026</span><span class="deck-no">2 / 3</span></p>
             <h3 class="project-title">SRRV visa platform</h3>
             <p class="p-sum">A visa management platform, built for a client.</p>
             <p class="p-path">
@@ -969,24 +1037,21 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
                 <span class="to"><span>the change undoes itself</span></span>
               </rx-path>
             </p>
-            <p class="p-desc">The platform serves applicants, admins and super admins. SRRV is the Special Resident Retiree's Visa, a Philippine visa for retirees. Its admin side has live KPI dashboards, split-view application review, document review with zoom and signed URLs, and payment analytics with CSV export. The central admin dashboard cut processing time.</p>
+          </div>
+          <div class="p-side">
+            <p class="p-say">A client needed one place to handle applications for the Special Resident Retiree's Visa (SRRV), a Philippine visa for retirees. I built the access rules for applicants, admins and super admins, and the admin side: dashboards, application and document review, and payment reports with CSV export. A change shows at once and undoes itself if the save fails.</p>
+            <h4 class="p-label">Stack</h4>
+            <ul class="chips"><li>Next.js</li><li>Supabase</li></ul>
             <h4 class="p-label">Links</h4>
             <p class="p-none">Client work, so there is no public link.</p>
           </div>
-          <div class="p-side">
-            <h4 class="p-label">How it's built</h4>
-            <ul class="p-points">
-              <li>Layered role-based access: three-tier role resolution, route gating in middleware, and Server Action wrappers with structured error handling.</li>
-              <li>Optimistic updates for document status and plan toggles, rolled back automatically on failure.</li>
-            </ul>
-            <h4 class="p-label">Stack</h4>
-            <ul class="chips"><li>Next.js</li><li>Supabase</li></ul>
-          </div>
         </article>
+        </div>
 
+        <div class="deck-slot">
         <article class="card major project">
           <div class="p-main">
-            <p class="release-top"><span class="kind">personal</span><span class="dates">May 2026</span></p>
+            <p class="release-top"><span class="kind">personal</span><span class="dates">May 2026</span><span class="deck-no">3 / 3</span></p>
             <h3 class="project-title">Inventory Management PWA</h3>
             <p class="p-sum">A Progressive Web App for household inventory.</p>
             <p class="p-path">
@@ -997,30 +1062,32 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
                 <span class="to"><span>it's on the list</span></span>
               </rx-path>
             </p>
-            <p class="p-desc">It tracks stock levels, alerts you when something runs low and generates the shopping list. A conversational assistant streams answers from your live inventory data, such as "what can I cook?" and "what should I buy?"</p>
+          </div>
+          <div class="p-side">
+            <p class="p-say">I wanted an app that tracks what we have at home, warns me when something runs low and writes the shopping list. I built it on my own: the inventory, the shopping list, and an assistant that answers questions such as "what can I cook?" from the live inventory data. I also added sign-in with protected routes, and tests with Jest and React Testing Library.</p>
+            <h4 class="p-label">Stack</h4>
+            <ul class="chips"><li>Next.js</li><li>Supabase</li><li>Gemini</li></ul>
             <h4 class="p-label">Links</h4>
             <ul class="p-links">
               <li><span class="pill need">Repository <b>link needed</b></span></li>
               <li><span class="pill need">Live demo <b>link needed</b></span></li>
             </ul>
           </div>
-          <div class="p-side">
-            <h4 class="p-label">How it's built</h4>
-            <ul class="p-points">
-              <li>Server-side authentication, with session refresh in middleware and role-based route protection.</li>
-              <li>Tests with Jest 30 and React Testing Library, plus a custom automated QA agent for reporting.</li>
-            </ul>
-            <h4 class="p-label">Stack</h4>
-            <ul class="chips"><li>Next.js</li><li>Supabase</li><li>Gemini</li></ul>
-          </div>
         </article>
+        </div>
 
         </div>
+        <!-- The deck's controls. Each says which project it brings up; the name shows from 46rem and is always in the label. -->
+        <p class="deck-ctl">
+          <rx-link><button class="pill" type="button" data-deck="prev" aria-label="Previous project: Inventory Management PWA"><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10h-13M8.75 4.75 3.5 10l5.25 5.25"/></svg><span>Prev<span class="deck-name">: Inventory Management PWA</span></span></button></rx-link>
+          <rx-link><button class="pill" type="button" data-deck="next" aria-label="Next project: SRRV visa platform"><span>Next<span class="deck-name">: SRRV visa platform</span></span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13M11.25 4.75 16.5 10l-5.25 5.25"/></svg></button></rx-link>
+        </p>
+        <p class="sr" id="deck-said" aria-live="polite"></p>
       </section>
 
       <section class="band" id="experience" aria-labelledby="h-exp">
         <h2 class="band-title" id="h-exp">Experience</h2>
-        <p class="band-intro">Newest first. Each entry is tagged the way software changelogs are: Added, Changed, Fixed or Security.</p>
+        <p class="band-intro">Newest first. For each job: what we were building, and my part in it.</p>
         <div class="filter">
           <sakuga-tabs label="Filter entries by tag"><option>All</option><option>Added</option><option>Changed</option><option>Fixed</option><option>Security</option></sakuga-tabs>
           <p class="said" id="filter-said" aria-live="polite"></p>
@@ -1031,10 +1098,10 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         <article class="rel">
           <p class="rel-key"><span class="stamp sm">Now</span><span class="dates">Aug 2025 – present</span></p>
           <div class="card release">
-            <h3 class="release-title">Junior <span class="nb">Full-Stack</span> Developer · Lifesaver Medicords</h3>
+            <h3 class="release-title">Junior <span class="nb">Full-Stack</span> Developer&nbsp;· Lifesaver Medicords</h3>
             <p class="org">A healthcare platform. Quezon City.</p>
+            <p class="p-say">I'm part of the team building a platform where patients can see a doctor online, get a digital prescription and pay for their subscription. With my teammates I built the online consultations over WebRTC, including recovery when a call drops. I also work on prescriptions, sign-in, billing, tests and deploys, and I help plan our sprints.</p>
             <ul class="chips"><li>Next.js</li><li>Go</li><li>MySQL</li><li>Redis</li><li>AWS</li></ul>
-            <p class="scope">I lead technical decisions on my team, define feature requirements and plan our Scrum sprints.</p>
             <div class="tag-groups">
               <section class="tag-group" data-tag="added">
                 <h4><span class="tag added">Added</span></h4>
@@ -1079,10 +1146,10 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         <article class="rel">
           <p class="rel-key"><span class="dates">Dec 2024 – Aug 2025</span></p>
           <div class="card release">
-            <h3 class="release-title">Intern and <span class="nb">Part-Time</span> .NET Developer · Sunshine Multi Plus Corporation</h3>
+            <h3 class="release-title">Intern and <span class="nb">Part-Time</span> .NET Developer&nbsp;· Sunshine Multi Plus Corporation</h3>
             <p class="org">A desktop ERP system. Quezon City.</p>
+            <p class="p-say">I was part of the team building a desktop ERP system that handles inventory, sales, purchasing and dispatch in one place. I worked on the Inventory, Sales, Purchasing and Dispatching modules, and built the Item Entry and Canvass Sheet modules. I also reworked database views and stored procedures, added Redis caching, and helped new interns get started.</p>
             <ul class="chips"><li>WinForms</li><li>Go</li><li>SQL Server</li><li>Redis</li></ul>
-            <p class="scope">I worked through the full Scrum cycle, and mentored and onboarded new interns.</p>
             <div class="tag-groups">
               <section class="tag-group" data-tag="added">
                 <h4><span class="tag added">Added</span></h4>
@@ -1107,10 +1174,10 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         </article>
 
         <section class="group" aria-labelledby="g-edu">
-          <h3 class="sec-title" id="g-edu">Education</h3>
+          <h3 class="sr" id="g-edu">Education</h3>
 
           <article class="rel">
-            <p class="rel-key"><span class="dates">Apr 2023 – Jun 2025</span></p>
+            <p class="rel-key"><span class="kind">education</span><span class="dates">Apr 2023 – Jun 2025</span></p>
             <div class="card pre release school">
               <span class="school-seal"><img src="../public/schools/national-university.svg" alt="" width="44" height="44"></span>
               <div>
@@ -1121,7 +1188,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
           </article>
 
           <article class="rel">
-            <p class="rel-key"><span class="dates">Jun 2019 – Oct 2022</span></p>
+            <p class="rel-key"><span class="kind">education</span><span class="dates">Jun 2019 – Oct 2022</span></p>
             <div class="card pre release school">
               <span class="school-seal"><img src="../public/schools/pup.svg" alt="" width="44" height="44"></span>
               <div>
@@ -1427,7 +1494,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
         <div>
           <div class="spec"><small><span data-font="display">Nunito</span> · display · 800 italic · 3.375rem wide, 2.25rem on phones · -0.02em. Section titles: 2.5rem wide, 1.875rem on phones.</small><p class="hero-sample">Owns the parts that have to work.</p></div>
           <div class="spec"><small><span data-font="display">Nunito</span> · title · 800 italic · 1.375rem. A project's name: 1.75rem. Buttons and the address: 1.125rem.</small><p class="release-title">Junior Full-Stack Developer</p></div>
-          <div class="spec"><small><span data-font="body">Inter</span> · lead · 500 · 1.125rem / 1.5</small><p class="lede" style="margin-top:0">I build for the moment things go wrong.</p></div>
+          <div class="spec"><small><span data-font="body">Inter</span> · lead · 500 · 1.125rem / 1.5</small><p class="lede" style="margin-top:0">A shipped, imperfect thing gets real information.</p></div>
           <div class="spec"><small><span data-font="body">Inter</span> · body · 500 · 1rem / 1.55. Case-study prose is 400 · 1.0625rem / 1.65.</small><p>Zero-downtime deploys to AWS EC2, with one-command rollback.</p></div>
           <div class="spec"><small><span data-font="body">Inter</span> · meta · 600 · 0.875rem · tabular figures. Lists inside cards: 0.9375rem. Chips, tags and the footer: 0.8125rem.</small><p class="dates">Aug 2025 – present · Quezon City</p></div>
           <div class="spec"><small>System monospace · code only</small><p><code>/resume.json</code></p></div>
@@ -1442,9 +1509,10 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
           <div class="spec"><small>Stamps · tilted 2 degrees · only for "Now" and the 404 · screentone, not a solid shadow, because they cannot be pressed</small><p class="row-sample"><span class="stamp">Now</span><span class="stamp sm">Now</span></p></div>
           <div class="spec"><small>Tags · solid, outline, shadow tone, accent</small><p class="row-sample"><span class="tag added">Added</span><span class="tag changed">Changed</span><span class="tag fixed">Fixed</span><span class="tag security">Security</span></p></div>
           <div class="spec"><small>Cards · thick outline for each project, its shadow printed as screentone dots 8px 9px out · thin line for everything else · dashed for education</small><p class="row-sample"><span class="card major swatch">Current role or project</span><span class="card swatch">Everything else</span><span class="card pre swatch">Education</span></p></div>
+          <div class="spec"><small>Timeline · Experience · one 3px ink line, a dot on it for each entry · the current role's dot is filled · printed, so no shadow</small><p class="row-sample tl-sample"><span class="tl-dot now"></span><span class="tl-dot"></span></p></div>
           <div class="spec"><small>A project's links · a pill when there is a URL, a dashed pill while one is missing. The dashed pill is never published.</small><p class="row-sample"><a class="pill" href="#tokens">Repository <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 14.5l9-9M7.25 5.5h7.25v7.25"/></svg></a><span class="pill need">Live demo <b>link needed</b></span></p></div>
           <div class="spec"><small>Path line · grey, the play button, extra-bold italic · stacked on each project card, in a row in a case-study header (archived)</small><p><span class="path row"><span class="from">bad deploy</span><span class="cut-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.5 5l7 5-7 5Z"/></svg></span><span class="to"><span>one-command rollback</span></span></span></p></div>
-          <div class="spec"><small>Portrait · four drawings of one photo, each a filter run by <code>pnpm portrait --style=…</code>, none drawn by hand · the site shows Sketchy · Portrait in the bar above puts each in the hero</small><div class="portrait-samples"><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/sketch.jpg" alt="The portrait in the Sketchy style" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Sketchy</b>Rough and chaotic. The site’s picture.</figcaption></figure><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/anime.jpg" alt="The portrait in the Realistic style" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Realistic</b>The photo’s own colours, soft anime shading.</figcaption></figure><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/chibi.jpg" alt="The portrait in the Chibi style" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Chibi</b>Big head, big eyes, small body, as a sticker.</figcaption></figure><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/araki.jpg" alt="The portrait in the Araki style" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Araki</b>Flat colour, solid shadows, a ruled sunburst.</figcaption></figure></div></div>
+          <div class="spec"><small>Portrait · four drawings of one photo, each a filter run by <code>pnpm portrait --style=…</code>, none drawn by hand · the site shows Sketchy · Portrait in the bar above puts each in the hero · the fifth is the photo itself, to compare</small><div class="portrait-samples"><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/sketch.jpg" alt="The portrait in the Sketchy style" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Sketchy</b>Rough and chaotic. The site’s picture.</figcaption></figure><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/anime.jpg" alt="The portrait in the Realistic style" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Realistic</b>The photo’s own colours, soft anime shading.</figcaption></figure><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/chibi.jpg" alt="The portrait in the Chibi style" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Chibi</b>Big head, big eyes, small body, as a sticker.</figcaption></figure><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/araki.jpg" alt="The portrait in the Araki style" width="320" height="400" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Araki</b>Flat colour, solid shadows, a ruled sunburst.</figcaption></figure><figure><p class="portrait-frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25"/></svg><b>photo</b><img src="portrait/source.jpg" alt="The photo itself, with nothing done to it" width="320" height="400" loading="lazy" onload="this.parentNode.classList.remove('need')" onerror="this.parentNode.classList.add('need')"></p><figcaption><b>Photo</b>The photo itself. Not a drawing, and not in git.</figcaption></figure></div></div>
           <div class="spec"><small>Speed lines · printed, never moving · behind the portrait, on wide screens only · never under words</small><p class="speed-sample"><span class="card major swatch">Portrait</span></p></div>
           <div class="spec"><small>Title cards · words on a band slanted 12 degrees, over screentone · ink in light, lilac in dark · the section headings only</small><p class="band-title">Projects</p></div>
           <div class="spec"><small>Link: violet underline, thicker under the pointer · focus ring: 3px violet, 3px offset</small><p class="row-sample"><a href="#tokens">A text link</a><a class="focus-sample" href="#tokens">A focused link</a></p></div>
@@ -1523,7 +1591,8 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   const VIEWS = ['home', 'tokens', 'pdf', 'case'];                    // pdf: what the download holds; case: archived
   const SECTIONS = ['projects', 'experience', 'about', 'stack', 'contact'];   // parts of the one page, in page order
   const SETTINGS = ['theme', 'accent', 'type', 'fx', 'width', 'carousel', 'portrait'];
-  const PORTRAITS = ['sketch', 'anime', 'chibi', 'araki'];             // the drawings in docs/portrait/, by pnpm portrait --all
+  const PORTRAITS = ['sketch', 'anime', 'chibi', 'araki', 'photo'];    // the drawings in docs/portrait/, by pnpm portrait --all, and the photo itself
+  const PORTRAIT_FILE = { photo: 'source' };                           // the photo is the file the drawings are made from, which git ignores
   const EXTRAS = ['path', 'tone', 'lines', 'filter', 'copy', 'titles'];   // the six additions
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const fxOn = () => site.dataset.fx !== 'off';
@@ -1735,7 +1804,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   function set(name, value) {
     if (name === 'portrait') {
       if (!PORTRAITS.includes(value)) return;
-      $$('[data-portrait-img]').forEach((img) => { img.src = `portrait/${value}.jpg`; });
+      $$('[data-portrait-img]').forEach((img) => { img.src = `portrait/${PORTRAIT_FILE[value] || value}.jpg`; });
     }
     (name === 'width' ? stage : site).dataset[name] = value;
     $$(`[data-set="${name}"]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
@@ -1747,7 +1816,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
 
   // The colour tables read the tokens from the CSS, so they cannot drift from them.
   const TOKENS = [
-    ['paper', 'Page background', 0], ['card', 'Cards and controls', 0], ['chip', 'Chips, code and the scope line', 0],
+    ['paper', 'Page background', 0], ['card', 'Cards and controls', 0], ['chip', 'Chips and code', 0],
     ['line', 'Thin lines on cards and lists', 0], ['ink', 'Text and thick outlines', 4.5], ['ink-2', 'Secondary text', 4.5],
     ['muted', 'Meta text and labels', 4.5], ['violet', 'Focus ring, TODO boxes', 3],
     ['soft', 'Hard shadows, screentone, highlights, the Fixed tag', 0], ['pri', 'The main button, the play triangle', 0],
@@ -1756,7 +1825,7 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   ];
   const PAIRS = [
     ['paper', 'ink', 'Added tag'], ['ink', 'soft', 'Fixed tag and highlighted words'], ['on-accent', 'accent', 'Security tag'],
-    ['on-pri', 'pri', 'Main button label'], ['ink-2', 'chip', 'Chips and the scope line'], ['muted', 'card', 'Labels inside cards'],
+    ['on-pri', 'pri', 'Main button label'], ['ink-2', 'chip', 'Chips'], ['muted', 'card', 'Labels inside cards'],
     ['title-ink', 'title-bg', 'Section titles']
   ];
   function pair(name) {
@@ -1904,10 +1973,31 @@ html:not(.js) rx-copy, .site:not([data-extras~="copy"]) rx-copy { display: none;
   still.addEventListener('change', syncCarousel);
   document.fonts?.ready.then(syncCarousel);          // the names set the strip's width
 
+  // The Projects deck: one preview on top, the rest tucked behind it. Prev and Next deal
+  // through them and wrap around. Nothing slides: the top card changes at once.
+  const deckSlots = $$('.deck .deck-slot');
+  const deckNames = deckSlots.map((slot) => slot.querySelector('.project-title').textContent.trim());
+  let deckTop = 0;
+  function deckMove(step) {
+    const n = deckSlots.length; if (n < 2) return;
+    deckTop = (deckTop + step + n) % n;
+    deckSlots.forEach((slot, i) => slot.toggleAttribute('data-top', i === deckTop));
+    [['prev', 'Previous', n - 1], ['next', 'Next', 1]].forEach(([which, word, by]) => {
+      const name = deckNames[(deckTop + by) % n], button = document.querySelector(`[data-deck="${which}"]`);
+      button.setAttribute('aria-label', `${word} project: ${name}`);
+      button.querySelector('.deck-name').textContent = `: ${name}`;
+    });
+    document.getElementById('deck-said').textContent = `Project ${deckTop + 1} of ${n}: ${deckNames[deckTop]}`;
+    // A card taller than the screen would leave you at its foot: bring its top back under the header.
+    const pile = deckSlots[deckTop], header = document.querySelector('.site-header');
+    if (pile.getBoundingClientRect().top < (header ? header.getBoundingClientRect().bottom : 0)) pile.scrollIntoView({ block: 'start' });
+  }
+
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go], [data-set], [data-extra], [data-copy], [data-theme-toggle], [data-stk]');
+    const t = e.target.closest('[data-go], [data-set], [data-extra], [data-copy], [data-theme-toggle], [data-stk], [data-deck]');
     if (!t) return;
     if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); }
+    else if (t.dataset.deck) deckMove(t.dataset.deck === 'prev' ? -1 : 1);
     else if (t.dataset.stk) { if (t.dataset.stk === 'pause') stkPause(); else stkMove(t.dataset.stk === 'prev' ? -1 : 1); }
     else if (t.dataset.set) set(t.dataset.set, t.dataset.value);
     else if (t.dataset.extra) toggleExtra(t.dataset.extra);

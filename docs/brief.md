@@ -632,3 +632,287 @@ You asked for choices in the design reference: "sketchy" and chaotic, realistic 
 4. The two commands above. One command could write both, if you would rather not remember two.
 
 **Where it stands.** In the mockup only. Lint, types and the production build pass, run on 10 Dec. Checked in headless Chrome on 9 Dec at 1280px and 360px in both themes: each button swaps the hero's picture, and the four samples show on the Tokens screen. Checked again on 10 Dec: each address option shows its own picture and presses its own button, a wrong value leaves Sketchy, all four samples load, and with the files taken away every panel shows the dashed box. The hero was also captured at 1280px with Chibi showing. Committed with this entry and not pushed.
+
+## 25. A professional summary and a motto in the hero · 10 Dec 2026
+
+You asked me to suggest a professional summary for the homepage, and to leave one line there: "A shipped, imperfect thing gets real information. An unshipped, 'perfect' thing gets only your imagination."
+
+**The summary.** It sits under the lede, at body size:
+
+> I'm a Junior Full-Stack Developer at Lifesaver Medicords, a healthcare platform, where I lead my team's technical decisions and own the release process. I co-developed its teleconsultation over WebRTC and secured its subscription billing. I work in TypeScript and Go, with Next.js, MySQL, Redis and AWS.
+
+- It is a suggestion: your voice, my words. Every claim in it comes from the Experience entries in `src/content/roles.ts`, and none is new. Correct anything that isn't literally true.
+- It answers the question left open in section 22: the first screen now says your title and your employer.
+- It is `summary` in `src/content/profile.ts`. Leave it out and the hero closes up.
+
+**Two other wordings**, if the first is not you:
+
+- Shorter, without the title: "At Lifesaver Medicords, a healthcare platform, I lead my team's technical decisions and own the release process: zero-downtime deploys with one-command rollback. Before that I built ERP modules in .NET. I work in TypeScript, Go and C#."
+- Résumé style: "Full-stack developer across healthcare and ERP software. Real-time features over WebRTC and WebSocket, secure subscription billing, and zero-downtime releases on AWS. TypeScript, Go and C#."
+
+**The motto.** Your line, word for word, under the two buttons.
+
+- It is set in the display face, italic, at body size, with a lavender rule down its left. It is printed, not pressable, so it has no shadow.
+- Each sentence keeps to its own line where there is room: two lines on a wide screen, four on a phone.
+- It is `motto` in `src/content/profile.ts`. Leave it out and nothing shows.
+
+**What it costs.** The hero is taller. At 1280px it went from 440px to 650px, and Projects still starts on the first screen. On a 360px phone it went from 622px to about 965px, and the two buttons moved from about 660px down the page to about 880px, which is below the first screen on most phones.
+
+**Not changed.** The headline and the lede. The résumé PDF, `/resume.json` and the page's description still use the headline and the lede, not the summary.
+
+**Still yours to decide**
+
+1. The wording. It is your summary, and the three above are starting points.
+2. "Junior". It is your title, so the summary says it. The second wording leaves it out.
+3. Whose line the motto is. It shows without a name, as yours. If you are quoting someone, tell me who and I will credit them under it.
+4. The phone. A shorter summary, or the summary placed after the buttons, would bring the buttons back onto the first screen.
+5. Whether the résumé should carry the summary too. It still opens with the lede, and it has to fit one page.
+
+**Where it stands.** In the mockup and the site, with the prompt following. Lint, types and the production build pass. Checked in headless Chrome on the built site at 320px, 360px, 760px, 960px and 1280px in the light theme and at 360px and 1280px in the dark theme, and in the mockup at 1280px in light and 360px in dark: nothing scrolls sideways, the mockup and the site measure the same, and the summary and the motto take their colours from the theme. Nothing is committed.
+
+## 26. The summary comes out · 10 Dec 2026
+
+You asked me to remove the professional summary, to suggest other headlines, and whether I would use the unedited photo in place of the edited ones.
+
+**The summary**
+
+- It is gone from the mockup and the site, with its `summary` setting in `src/content/profile.ts` and its style. The motto stays under the buttons.
+- The hero is 514px tall at 1280px. It was 650px with the summary and 440px before the motto. On a 360px phone it is 743px: it was about 965px with the summary and 622px before the motto. The two buttons are back at about 660px down the page on a phone.
+- The question from section 22 is open again: the first screen does not say your title or your employer.
+
+**Headlines.** The headline is unchanged: "Full-stack developer who owns the parts that have to work." These five are suggestions, and none is in the site. The words in brackets are the ones the highlight band would sit behind.
+
+1. "Full-stack developer who ships it, then keeps it running." (keeps it running.) My pick. It pairs with the motto under it, and it is what you do: you build the features and you own the release, the rollback and the production fixes.
+2. "Full-stack developer who leads technical decisions and owns the release." (owns the release.) It carries what the summary said, in one line.
+3. "Full-stack developer, from the first commit to the rollback plan." (the rollback plan.) It says the range of the work.
+4. "I build software for the day things go wrong." (things go wrong.) The closest to the lede, so the lede would shorten to "The dropped call, the retried payment, the bad deploy."
+5. "Full-stack developer building healthcare software that has to stay up." (has to stay up.) It names your field. It also narrows you to it, and your own projects are not healthcare.
+
+A headline is `headline` and `headlineMark` in `src/content/profile.ts`, and one line in the mockup. The page's description and `/resume.json` are built from the headline, so they change with it.
+
+**The photo.** I would keep a drawn one.
+
+- The page is ink, lavender and white. The photo is a studio portrait on a blue backdrop, and it would sit in a manga panel with ゴゴゴ and speed lines that were made for a drawing.
+- The unedited photo has been kept out of the public repository on purpose. Using it on the site publishes it, on the site and on GitHub.
+- If being recognised matters more than the style, the Realistic drawing is the middle way: it keeps your own colours and your likeness. A lightly edited photo is another: the real photo cropped to the panel with only the backdrop changed to lavender. I can add that to the Portrait switch in the mockup so you can compare the five side by side.
+
+**Still yours to decide**
+
+1. The headline: keep it, or one of the five.
+2. The picture: Sketchy as now, another drawing, or the photo.
+3. Whether the first screen should say your title, now that the summary is gone.
+
+**Where it stands.** In the mockup and the site, with the prompt following. Lint, types and the production build pass. Checked in headless Chrome on the built site at 320px, 360px, 760px and 1280px, with both themes at 360px and 1280px, and in the mockup at 1280px in light and 360px in dark: the summary is gone, the motto is in place, nothing scrolls sideways, and the mockup and the site measure the same. Nothing is committed.
+
+## 27. The motto takes the lede's place · 10 Dec 2026
+
+You asked to change the line under the headline from "I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy." to "A shipped, imperfect thing gets real information. An unshipped, 'perfect' thing gets only your imagination."
+
+**What changed**
+
+- The motto is now the line under the headline, in the lede's own style. It no longer sits under the buttons: the same line twice would say nothing new.
+- Each sentence keeps to its own line where there is room: two lines on a wide screen, four on a phone.
+- The hero is 440px tall at 1280px again, as it was before today. On a 360px phone it is 649px, 27px more than before today, because the new line runs to four lines there and the old one to three.
+
+**One thing I had to settle.** The old line was also the summary on the résumé and half of the page's description, the text a search result or a shared link shows. I left both as they are: you asked about the line on the page, and the old line still says what you do. So it stays in `src/content/profile.ts` as `subline`, and the new one is `motto`. The hero shows the motto, and falls back to the subline if the motto is ever removed.
+
+**Not changed.** The headline, the résumé PDF, `/resume.json` and the page's description.
+
+**Still yours to decide**
+
+1. Whether the résumé and the description should take the new line too. Put the new line in `subline` and run `pnpm resume:pdf` to print the résumé again.
+2. The old line. It said the site's thread, things going wrong and what happens instead, which the path lines on the project cards play out. It is no longer on the first screen. Headline 4 in section 26 would say it again.
+3. Whose line the motto is (section 25).
+4. The headline and the picture (section 26) are still open.
+
+**Where it stands.** In the mockup and the site, with the prompt following. Lint, types and the production build pass. Checked in headless Chrome on the built site at 320px, 360px, 760px and 1280px, with both themes at 360px and 1280px, and in the mockup at 1280px in light and 360px in dark: the new line is under the headline, nothing is under the buttons, nothing scrolls sideways, and the mockup and the site measure the same. Nothing is committed.
+
+## 28. Projects become a deck · 10 Dec 2026
+
+You asked to convert the projects into stacks. I asked which of four things that meant, and you chose stacked cards: a deck.
+
+**What changed**
+
+- One preview is on top. The other two are tucked behind it, drawn as two card edges, each 7px across and 8px down from the one above, with the screentone under the last.
+- Prev and Next sit under the deck. They deal through the previews and wrap around: Next from the third comes back to the first.
+- From 46rem each button says which project it brings up, for example "Next: SRRV visa platform". On a phone they say Prev and Next. The label a screen reader hears always has the name, and after a press it is told which project is showing: "Project 2 of 3: SRRV visa platform".
+- Each card says where it is in the deck: 1 / 3.
+- Nothing slides. The top card changes at once, so there is nothing to switch off under reduced motion.
+- The previews differ in length. A press at the foot of a long one, which is where the buttons are on a phone, brings the next card's top back under the header.
+- The buttons are quiet pills with the drawn arrow, turned left and right. The deck is the thing to look at, so they do not get the solid shadow of the two hero buttons.
+
+**With scripting off.** All three previews are listed one under another, each with its number, and there are no controls. This is what the site did before today. Every preview is always in the page: which one is on top is one attribute, and CSS hides the others only where scripting is on.
+
+**What it costs**
+
+- One project shows at a time, and Projects are the focus of the site. A visitor who never presses Next sees Duewise only. The two edges, the 1 / 3 and the names on the buttons say the others are there, and each is one press away.
+- A browser's find-in-page does not look inside the two tucked previews.
+- The page is two cards shorter, and what is under the deck moves a little on a press, because the previews are not the same height.
+- A browser from before late 2023 does not know the scripting test the deck is hidden with. It lists all three previews, as with scripting off, and shows two buttons that change nothing it can see.
+
+**Not changed.** The previews themselves, their order (newest first), and every other section.
+
+**Still yours to decide**
+
+1. Whether the trade is right for you: a tidier page against two projects behind a press. The list comes back by rendering the cards without the deck, one change in `src/components/home/projects.tsx`.
+2. Which project is on top. It is the newest. The order is the order in `src/content/projects.ts`.
+3. A swipe on a phone. Today it is the two buttons only.
+
+**Where it stands.** In the mockup and the site, with the prompt following. Lint, types and the production build pass. Checked in headless Chrome on the built site at 320px, 360px, 760px and 1280px, with both themes at 360px and 1280px, and in the mockup at 1280px in light and 360px in dark, and once with Screentone switched off: one preview shows, Next three times comes back to the first, Prev from the first goes to the last, the buttons name the right projects, a press at the foot of a long card on a phone lands the next one under the header, nothing scrolls sideways, and no script error is reported. With scripting off, read from a capture at 1280px: three previews listed, no buttons. Nothing is committed.
+
+## 29. Experience becomes a timeline, in the mockup only · 10 Dec 2026
+
+You sent a picture of a timeline: a line down the middle, a dot for each entry, and the entries taking turns on its left and right. You asked for Experience to become one, in the mockup only.
+
+**What changed** (in `docs/design-reference.html`)
+
+- One ink line, 3px thick, carries a dot for each of the four entries: the two roles and the two schools. A dot sits beside its entry's dates. The current role's dot is filled with the button colour (`--pri`). The others are paper with an ink outline. No pink.
+- From 58rem the line runs down the middle and the entries take turns, left then right. A right-hand entry starts 6rem lower than the one on its left, and a new pair starts under the longer of the two before it. Each entry's dates hug the line, with the Now stamp next to its dot.
+- Below 58rem the line runs down the left and every entry sits to its right. A card gives up 25px of width to it.
+- "Education" sits on the line and breaks it: in the middle when wide, at the left when narrow. It had a thin rule under it, which is gone.
+- The column of dates on the left of each role (46rem and up) is gone. The dates are a row above the card at every width.
+- A card is half as wide from 58rem, 31rem at most, so there a tag sits above its entries, as it does on a phone, and not in a column beside them.
+- The two role titles now wrap there. The "·" stays at the end of the first line.
+- The Tokens screen has a sample of the line and its two dots. The notes at the top of the mockup say the timeline is in the mockup only.
+- Nothing moves and nothing new can be pressed. The filter works as before: a role with no matching entry leaves, and its side of the line stays empty.
+
+**What it costs**
+
+- From 58rem the two roles sit side by side, the older one 6rem down, and not one under the other. "Newest first" is read from the dots and the dates.
+- The right-hand side is empty under the shorter role: about 320px at 1280px.
+- A line of a role's entries is about 55 characters long, down from about 80, so the cards are taller. The current role's card is 1,192px tall at 1280px. At 760px, where a card is close to its old width, it is 927px.
+
+**Not changed.** The site (`src/`), `docs/portfolio-prompt.md` and `README.md`. The site still shows each role with its dates in a column on its left, so the mockup and the site differ here on purpose. The words of every entry, their order, the tags and the filter are as they were.
+
+**Still yours to decide**
+
+1. Whether the site follows. It uses the same class names, so it is the Experience rules in `src/app/globals.css` and one no-break space in the title in `src/components/home/experience.tsx`. The prompt and the README would follow it.
+2. The step. A right-hand entry starts 6rem lower. The other way is for each entry to start halfway down the one before it. That is closer to your picture when entries are short, but beside these two roles it would leave the top right empty for about 600px.
+3. Whether Education belongs on the same line as the roles. It is on it now, under them, as a label.
+
+**Where it stands.** In the mockup only. Lint, types and the build were not run, because nothing they read has changed. Checked in headless Chrome in the mockup at 320px, 360px, 760px, 960px and 1280px, in both themes at 360px, 760px and 1280px: the line is in the middle at 960px and 1280px and on the left below, the four dots sit on it in date order, the entries go left, right, left, right when wide, "Education" covers the line, no text spills out of a card, nothing scrolls sideways, the filter still hides and shows entries (Fixed, Security and Changed were pressed), and no script error is reported. With scripting off, read from a capture at 1280px: the same timeline, without the filter. The Tokens sample was read at 1280px in light and 360px in dark. Nothing is committed.
+
+## 30. The schools share the line with the roles · 10 Dec 2026
+
+You said the education should also share the line with the roles. In section 29 the "Education" heading sat on the line and cut it in two, so the schools had a length of line to themselves. I read your note as: one line, with the schools on it like the roles.
+
+**What changed** (in `docs/design-reference.html`)
+
+- The line runs unbroken from the current role to the older school: one line, four dots.
+- The two schools are the next two entries after the roles. When wide they go left, then right and 6rem lower, as the roles do. When narrow they come under the roles. The space between the last role and the first school is the space between any two entries, 2rem.
+- The "Education" heading is no longer shown. It is still in the page for screen readers and still names the schools' group.
+- Each school says "education" beside its dates, in the small chip that says "personal" or "freelance" on a project. With the dashed card and the seal, that is what tells a school from a role.
+- The section is about 70px shorter at 1280px.
+
+**Not changed.** The site, the prompt and the README, as in section 29. The roles, the dots, the step and the filter.
+
+**For the site, if it follows.** The schools count left and right from their own first entry. With two roles that continues the roles' turns. With an odd number of roles the first school would start on the same side as the last role, so the site should count across both lists.
+
+**Still yours to decide**
+
+1. The label. It is the word "education" in a chip, lower case like the chips on the projects. A shown "Education" heading can come back beside the line, without breaking it, if you want one.
+2. From section 29, still open: whether the site follows, and the size of the step.
+
+**Where it stands.** In the mockup only. Lint, types and the build were not run, because nothing they read has changed. Checked in headless Chrome in the mockup at 320px, 360px, 760px, 960px and 1280px, in both themes at 360px and 1280px: the line runs from above the first dot to the foot of the last card with nothing drawn across it, the four dots sit on it in date order, the schools go left then right when wide, the heading is hidden and still names its group, no text spills out of a card, nothing scrolls sideways, and no script error is reported. With the filter pressed (Fixed at 1280px and 360px, Security at 760px) the schools follow the one role that stays. With scripting off, read from a capture at 1280px: the same timeline, without the filter. Nothing is committed.
+
+## 31. A goal and a contribution for each role and project, in the mockup only · 10 Dec 2026
+
+You sent a picture of work entries with one short paragraph each. You asked for the work and the projects to be summarised as a goal and a contribution, in the first person, and said the wording of the work experience looks boastful.
+
+**What changed** (in `docs/design-reference.html`)
+
+- Each role and each project has two short parts, Goal and Contribution, a sentence or two each, written as "I" or "we".
+- On a role they take the place of the line about leading decisions and of the list of tagged entries. The stack chips moved under them. At 1280px the current role's card is 385px tall, where it was 1,192px, and the whole of Experience fits one screen.
+- On a project they take the place of the description and of "How it's built". The goal is on the left, under the path line. The contribution, the stack and the links are on the right. On a phone the order is goal, contribution, stack, links.
+- The tagged entries and the tag filter are not deleted. They are behind a switch in the mockup's reference bar, Changelog (it was Filter), which is off to start with. Switched on, each role shows its entries under the goal and contribution, and the filter comes back.
+- Experience now opens with "Newest first. For each job: what we were building, and my part in it."
+
+**The words**
+
+- Lifesaver Medicords. Goal: "We are building a platform where patients can see a doctor online, get a digital prescription and pay for their subscription." Contribution: "With my team I built the online consultations over WebRTC, including recovery when a call drops. I also work on prescriptions, sign-in, billing, tests and deploys, and I help plan our sprints."
+- Sunshine Multi Plus Corporation. Goal: "The team was building a desktop ERP system that handles inventory, sales, purchasing and dispatch in one place." Contribution: "I worked on the Inventory, Sales, Purchasing and Dispatching modules, and built the Item Entry and Canvass Sheet modules. I also reworked database views and stored procedures, added Redis caching, and helped new interns get started."
+- Duewise. Goal: "I wanted an app that keeps my bills, subscriptions and recurring payments in one place, and still reminds me when the phone has no connection." Contribution: "I planned and built it on my own, with AI assistance: the acceptance criteria and the tests came before the code. I kept the business logic apart from the screens and the data, and set up automated tests and a signed Android release."
+- SRRV visa platform. Goal: "The client needed one place to handle applications for the Special Resident Retiree's Visa (SRRV), a Philippine visa for retirees: reviewing applications and documents, and keeping track of payments." Contribution: "I built the access rules for applicants, admins and super admins, and the admin side: dashboards, application and document review, and payment reports with CSV export. A change shows at once and undoes itself if the save fails."
+- Inventory Management PWA. Goal: "I wanted an app that tracks what we have at home, warns me when something runs low and writes the shopping list." Contribution: "I built it on my own: the inventory, the shopping list, and an assistant that answers questions such as "what can I cook?" from the live inventory data. I also added sign-in with protected routes, and tests with Jest and React Testing Library."
+
+**How the wording was toned down.** I only weakened a claim or left it out. Nothing says more than the old entries did.
+
+- "I lead technical decisions on my team, define feature requirements and plan our Scrum sprints" became "I help plan our sprints". Leading decisions and defining requirements are left out.
+- "Co-developed" became "With my team I built".
+- "I own the release process" became "I also work on … deploys".
+- "The Dispatching module, which I led" became "I worked on the … Dispatching modules".
+- "Mentored and onboarded new interns" became "helped new interns get started".
+- "The central admin dashboard cut processing time" is left out.
+- The claims that read like a specification (HIPAA-aligned, zero-downtime, idempotent) are left out of the summary. They are in the changelog and the résumé.
+
+**What is my guess, and yours to correct**
+
+- Every goal. I wrote each from what the old entries say the product does. Only you know what the work was for.
+- "On my own" for the two personal projects, and "I built" for the client's platform. Say if anyone else worked on them.
+- "My bills" and "what we have at home": that the two apps were made for your own use.
+
+**Not changed.** The site (`src/`), `src/content/roles.ts` and `projects.ts`, `docs/portfolio-prompt.md`, `README.md`, and the résumé, both the PDF and its sheet in the mockup. The résumé still says "Lead technical decisions", "Own the release process" and "led the Dispatching module".
+
+**Still yours to decide**
+
+1. The words. Each is a draft in your voice.
+2. What happens to the changelog on the site: gone from the page and kept in the résumé, which is what the mockup shows; or behind a press under each role; or as it is. The Changelog switch in the mockup shows the second next to the first.
+3. Whether the site follows, and whether the résumé is toned down too. A résumé usually speaks more firmly than a page, so I left it.
+4. The two labels. "Goal" and "Contribution" are your words. "What it was for" and "My part" would say the same less formally.
+
+**Where it stands.** In the mockup only. Lint, types and the build were not run, because nothing they read has changed. Checked in headless Chrome in the mockup at 320px, 360px, 760px, 960px and 1280px, in both themes at 360px and 1280px: each role and each project shows Goal, then Contribution; the old description, list and scope line are nowhere in the page; the tagged lists are hidden and the Changelog switch is unpressed; all three projects were dealt through the deck and nothing spills out of a card; a project is two columns at 960px and 1280px and one column below; nothing scrolls sideways; no script error is reported. With Changelog switched on, at 1280px and 360px: the lists and the filter show, and pressing Fixed and Security hides and shows entries as before. With scripting off, read from two captures at 1280px: three projects listed and the timeline, each with its goal and contribution, and no lists. Nothing is committed.
+
+## 32. The goal and contribution become one paragraph · 10 Dec 2026
+
+You asked for a full paragraph in place of the two parts, with the words Goal and Contribution removed.
+
+**What changed** (in `docs/design-reference.html`)
+
+- Each role and each project has one summary paragraph and no labels. It still says what the work was for and then my part in it, in the first person.
+- On a role the paragraph is under the line that says what the company makes, and the stack chips are under it.
+- On a project the paragraph is at the top of the right-hand side, over the stack and the links. The left-hand side keeps the name, the one-line description and the path line.
+- At 1280px the current role's card is 314px tall, where the two parts made it 385px.
+
+**The words**
+
+- Lifesaver Medicords: "I'm part of the team building a platform where patients can see a doctor online, get a digital prescription and pay for their subscription. With my teammates I built the online consultations over WebRTC, including recovery when a call drops. I also work on prescriptions, sign-in, billing, tests and deploys, and I help plan our sprints."
+- Sunshine Multi Plus Corporation: "I was part of the team building a desktop ERP system that handles inventory, sales, purchasing and dispatch in one place. I worked on the Inventory, Sales, Purchasing and Dispatching modules, and built the Item Entry and Canvass Sheet modules. I also reworked database views and stored procedures, added Redis caching, and helped new interns get started."
+- Duewise: "I wanted an app that keeps my bills, subscriptions and recurring payments in one place, and still reminds me when the phone has no connection. I planned and built it on my own, with AI assistance: the acceptance criteria and the tests came before the code. I kept the business logic apart from the screens and the data, and set up automated tests and a signed Android release."
+- SRRV visa platform: "A client needed one place to handle applications for the Special Resident Retiree's Visa (SRRV), a Philippine visa for retirees. I built the access rules for applicants, admins and super admins, and the admin side: dashboards, application and document review, and payment reports with CSV export. A change shows at once and undoes itself if the save fails."
+- Inventory Management PWA: "I wanted an app that tracks what we have at home, warns me when something runs low and writes the shopping list. I built it on my own: the inventory, the shopping list, and an assistant that answers questions such as "what can I cook?" from the live inventory data. I also added sign-in with protected routes, and tests with Jest and React Testing Library."
+
+The claims are the ones in section 31, joined up. The first sentence of each role is new wording ("I'm part of the team building", "I was part of the team building") so that the paragraph starts with you. What section 31 lists as my guesses still are.
+
+**Not changed.** The site, the content files, the prompt, the README and the résumé, as in section 31. The Changelog switch still shows the tagged entries under the paragraph.
+
+**Still yours to decide.** Items 1 to 3 of section 31. Item 4, the two labels, no longer applies.
+
+**Where it stands.** In the mockup only. Lint, types and the build were not run, because nothing they read has changed. Checked in headless Chrome in the mockup at 320px, 360px, 760px, 960px and 1280px, in both themes at 360px and 1280px: each role and each project has one paragraph and no Goal or Contribution label; a project's only labels are Stack and Links; all three projects were dealt through the deck and nothing spills out of a card; nothing scrolls sideways; no script error is reported. Also read at 1280px with the path lines switched off, and with Changelog switched on and Fixed pressed. With scripting off, read from a capture at 1280px: three projects listed, each with its paragraph, and the timeline under them. Nothing is committed.
+
+## 33. The site waits, and the photo itself joins the portraits · 10 Dec 2026
+
+You said the site stays behind and the prototype comes first. You also asked to try the photo that has not been edited, in the prototype.
+
+**Decided.** Design and wording go into the mockup only, until you say to carry them over. This answers "whether the site follows" in sections 29 to 32: not yet. Those sections list what the site will be missing.
+
+**What changed** (in `docs/design-reference.html`)
+
+- Portrait in the reference bar has a fifth choice, Photo. It puts the photo itself in the hero's panel, with nothing done to it. `?portrait=photo` does the same.
+- It is the file the drawings are made from, `docs/portrait/source.jpg`. No copy was made. Git ignores that file, so the photo is still not in the repository, and a copy of this folder without it shows the dashed box.
+- The panel shows the same head and shoulders as the drawings. The mockup tells the browser which part of the photo to show: the crop that `pnpm portrait` uses. Chrome and Edge do this. Firefox and Safari did not have the property when this was written, and show the whole width of the photo from its top edge.
+- The Tokens screen shows the photo as a fifth sample beside the four drawings.
+- The mockup still opens with Sketchy.
+
+**What it costs**
+
+- The file is 2.8 MB, 2925 by 4095. That is fine for a file opened from disk. A site would need a cropped, smaller copy.
+- The panel's dressing (the slanted frame, the speed lines, the ゴゴゴ) was drawn to go round a drawing. Round a studio photo it reads as stickers on a photograph. That is the thing to judge when you compare.
+
+**Not changed.** The site, which shows the sketch (`public/profile.jpg`). The script, the four drawings and `.gitignore`.
+
+**Still yours to decide**
+
+1. Which picture: one of the four drawings, or the photo. What I said in section 26 stands: a drawing fits the theme, and the photo is the one a recruiter will know you by. If it is the photo, I would take the lettering and the speed lines off it. Speed lines under Additions shows it without the lines.
+2. If it is the photo: a cropped copy would have to go into git and onto the public site. That makes the photo public, which the original has not been.
+
+**Where it stands.** In the mockup only. Lint, types and the build were not run, because nothing they read has changed. Checked in headless Chrome in the mockup: it opens with Sketchy; pressing Photo at 1280px loads the photo into the panel with the drawings' crop, and pressing Sketchy brings the sketch back; `?portrait=photo` was read at 360px and 760px in light and at 1280px in dark; the Tokens screen shows five samples; nothing scrolls sideways; no script error is reported. Firefox and Safari were not run: what they show is read from the CSS, not from a capture. `git status` does not list the photo. Nothing is committed.
