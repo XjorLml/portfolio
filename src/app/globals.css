@@ -888,6 +888,12 @@
     text-wrap: pretty;
   }
 
+  /* The line under the headline is my motto: each sentence keeps to its own
+     line where there is room. */
+  .lede span {
+    display: inline-block;
+  }
+
   .where {
     margin-top: var(--s-3);
     font: 600 var(--text-small) / 1.4 var(--font-body);
@@ -1090,6 +1096,82 @@
   .project {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ---- The Projects deck: one preview on top, the others tucked behind it
+     as card edges. Prev and Next deal through them and wrap around. Nothing
+     slides: the top card changes at once. Every preview stays in the page:
+     where scripting is on, CSS shows the one on top; where it is off, they
+     are all listed and the controls are not shown. ---- */
+  .deck-no {
+    margin-left: auto; /* 1 / 3, at the end of each card's first row */
+    font: 600 var(--text-small) / 1.3 var(--font-body);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .deck-ctl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-3);
+    margin-top: var(--s-7);
+  }
+
+  /* The project a press brings up: shown from 46rem. The button's label
+     always says it. */
+  .deck-name {
+    display: none;
+  }
+
+  @media (scripting: enabled) {
+    .deck {
+      --pile-x: 7px; /* how far each tucked card shows, across */
+      --pile-y: 8px; /* and down */
+      --behind: 2; /* how many show: two, or one when there are two projects */
+    }
+
+    .deck[data-behind="1"] {
+      --behind: 1;
+    }
+
+    .deck-slot:not([data-top]) {
+      display: none;
+    }
+
+    .deck-slot {
+      position: relative;
+      isolation: isolate;
+      padding: 0 calc(var(--behind) * var(--pile-x)) calc(var(--behind) * var(--pile-y)) 0;
+    }
+
+    .deck-slot::before,
+    .deck-slot::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 calc(var(--behind) * var(--pile-x)) calc(var(--behind) * var(--pile-y)) 0;
+      translate: var(--pile-x) var(--pile-y);
+      border: var(--bw) solid var(--ink);
+      border-radius: var(--r-card);
+      pointer-events: none;
+      background: var(--card);
+    }
+
+    .deck-slot::after {
+      z-index: -2;
+      translate: calc(2 * var(--pile-x)) calc(2 * var(--pile-y));
+    }
+
+    .deck[data-behind="1"] .deck-slot::after {
+      display: none;
+    }
+
+    /* The screentone moves down to the last card of the pile. */
+    .deck-slot > .card.major::before {
+      z-index: -3;
+      translate: calc(var(--behind) * var(--pile-x) + 8px) calc(var(--behind) * var(--pile-y) + 9px);
+    }
   }
 
   .p-main,
@@ -1857,6 +1939,10 @@
 
   /* The wide type sizes and --inset are set beside the tokens. */
   @media (min-width: 46rem) {
+    .deck-name {
+      display: inline;
+    }
+
     .portrait-frame {
       width: 12rem;
     }

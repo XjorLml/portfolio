@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
+import { Fragment } from "react";
 import { profile, showTodos } from "@/content";
 import { words } from "@/reactions/words";
 
@@ -67,6 +68,26 @@ function Portrait() {
   );
 }
 
+/**
+ * The line under the headline: my motto, or the subline when there is none.
+ * Each sentence is its own span, so it keeps to its own line where there is
+ * room.
+ */
+function Lede() {
+  const line = profile.motto ?? profile.subline;
+  const sentences = line.split(/(?<=[.!?])\s+/);
+  return (
+    <p className="lede">
+      {sentences.map((sentence, i) => (
+        <Fragment key={sentence}>
+          {i > 0 ? " " : null}
+          <span>{sentence}</span>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
 /** The top of the page: who I am and how to reach me, beside my portrait. */
 export function Hero() {
   // With no portrait to show, the words have the hero to themselves.
@@ -77,7 +98,7 @@ export function Hero() {
       <Portrait />
       <div className="hero-text">
         <Headline />
-        <p className="lede">{profile.subline}</p>
+        <Lede />
         <p className="where">
           {profile.locationShort} · {profile.timezone}
         </p>

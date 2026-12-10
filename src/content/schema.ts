@@ -141,7 +141,10 @@ export const Profile = z.object({
   headline: Text,
   /** The closing words of the headline that get the highlight band. */
   headlineMark: Text.optional(),
+  /** One line on what I do. The résumé and the page's description use it. The hero shows it only when there is no motto. */
   subline: Text,
+  /** One line of mine. The hero shows it under the headline, in the subline's place. */
+  motto: Text.optional(),
   location: Text,
   locationShort: Text,
   timezone: Text,

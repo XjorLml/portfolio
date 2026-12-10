@@ -7,6 +7,8 @@ export const profile = Profile.parse({
   headlineMark: "have to work.",
   subline:
     "I build for the moment things go wrong: the dropped call, the retried payment, the bad deploy.",
+  motto:
+    "A shipped, imperfect thing gets real information. An unshipped, 'perfect' thing gets only your imagination.",
   location: "Manila, Philippines",
   locationShort: "Manila, PH",
   timezone: "UTC+8",
