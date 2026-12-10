@@ -593,3 +593,42 @@ You asked for the photo in a "sketchy" and chaotic anime style.
 3. The file is heavier, about 285 KB against 93 KB, because scribble does not compress. Visitors get a resized copy from the site (384px or 640px wide), so only the mockup loads the full file.
 
 **Where it stands.** In the site and the mockup, which read the same file. Lint, types and the production build pass. Checked in headless Chrome on the built site at 360px and 1280px in the light theme and 1280px in the dark theme, and in the mockup at 1280px. The optimizer answers the current fingerprint and refuses a wrong one. Nothing is committed.
+
+## 24. Four portrait styles to choose from in the design reference · 9 Dec 2026
+
+You asked for choices in the design reference: "sketchy" and chaotic, realistic anime, chibi anime, and Araki's style.
+
+**What they are, plainly.** Four filters run over the one photo, not four drawings by hand (section 21). Each keeps the photo's pose and likeness and changes only how it is rendered. Two are the styles you already had: Sketchy is the site's picture (section 23), and Araki is the first style (section 21), called `ink` until now. Realistic and Chibi are new.
+
+**The switch**
+
+- The reference bar has a new group, Portrait, with four buttons: Sketchy, Realistic, Chibi and Araki. Pressing one puts that drawing in the hero's panel. It opens on Sketchy, which is what the site shows.
+- The Tokens screen shows the four side by side, each with a line saying what it is.
+- `?portrait=sketch`, `anime`, `chibi` or `araki` in the address opens the mockup on that drawing, as the other switches do. Any other value is ignored.
+- A drawing whose file is missing shows the dashed "photo" box, as before.
+
+**The two new styles**
+
+- Realistic (`anime`) keeps the photo's own skin colours and smooths them into two soft tones, with thin dark lines, glossy hair, the suit and shirt in the site's violets, and a glowing lavender backdrop with soft discs of light. It stays closest to the photo, and it is the only one of the four that keeps colours from it.
+- Chibi enlarges and widens the head, enlarges the eyes, and shrinks the lower face and the body. It is then drawn flat, as a sticker: a thick outline, a white border, a blush on each cheek, sparkles, and a spotted disc behind. The blush is lavender: pink stays the Security colour.
+
+**The script**
+
+- `pnpm portrait --style=anime` (or `chibi`, `araki`, `sketch`) draws `public/profile.jpg` in that style. With no style it draws Sketchy, as before.
+- `--style=ink` still works. It is the old name for `araki`.
+- `pnpm portrait --all` draws all four into `docs/portrait/`, the files the mockup reads: about 285 KB for Sketchy and 70 to 96 KB for each of the others.
+- The Sketchy file it writes is the same, byte for byte, as `public/profile.jpg`. The site's picture has not changed.
+- Chibi has to know where the face is. The eyes, nose, mouth, chin and crown are positions in `look.chibi`, measured on this photo. Another photo needs its own.
+
+**One thing I had to settle.** The mockup's hero used to read `public/profile.jpg`, the site's own file. It has to show four now, so it reads `docs/portrait/` instead. The mockup and the site are no longer one file: after changing the photo or the script, run both `pnpm portrait` (the site) and `pnpm portrait --all` (the mockup).
+
+**Not changed.** The site. It shows the sketch, and nothing under `src/` was touched. The résumé PDF, the sharing image and the site icon still have no portrait.
+
+**Still yours to decide**
+
+1. Which style the site uses. It is still Sketchy. `pnpm portrait --style=chibi` (or `anime`, `araki`) and a build change it.
+2. Whether Chibi is good enough. It is the weakest of the four. The head works. The body does not read as a small body: it is a narrow dark column with one hand at the bottom edge, because a filter can only shrink the body in the photo, not draw a new one. A hand-drawn or generated chibi saved as `docs/portrait/chibi.jpg` takes its place in the mockup.
+3. Whether the four previews belong in the repository. They are committed with this entry, about 540 KB together, so the mockup works for anyone who opens it. They are drawn pictures of you, as `public/profile.jpg` already is, and the unedited photo is still ignored. To keep them out, add `/docs/portrait/` to `.gitignore`; the mockup then shows the dashed box to everyone but you.
+4. The two commands above. One command could write both, if you would rather not remember two.
+
+**Where it stands.** In the mockup only. Lint, types and the production build pass, run on 10 Dec. Checked in headless Chrome on 9 Dec at 1280px and 360px in both themes: each button swaps the hero's picture, and the four samples show on the Tokens screen. Checked again on 10 Dec: each address option shows its own picture and presses its own button, a wrong value leaves Sketchy, all four samples load, and with the files taken away every panel shows the dashed box. The hero was also captured at 1280px with Chibi showing. Committed with this entry and not pushed.

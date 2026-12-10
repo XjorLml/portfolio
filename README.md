@@ -52,14 +52,21 @@ The portrait in the hero shows `public/profile.jpg`. That picture is drawn from 
 ```bash
 pnpm portrait                     # from docs/portrait/source.jpg, in the sketch style
 pnpm portrait path/to/photo       # from another photo
-pnpm portrait --style=ink         # the cleaner style
+pnpm portrait --style=chibi       # another style: sketch, anime, chibi or araki
 pnpm portrait --out=compare.jpg   # write somewhere else, to compare
+pnpm portrait --all               # all four, to docs/portrait/<style>.jpg
 ```
 
-The script (`scripts/portrait.mjs`) has two styles, both in the site's palette:
+The script (`scripts/portrait.mjs`) has four styles. Three use only the site's palette; `anime` also keeps the photo's skin colours:
 
-- `sketch`, the default: a rough, chaotic sketch. Every line is gone over three times and never in quite the same place, tone is scribbled hatching, the colour misses its outline, and focus lines, brush strokes, scribbles and ink spatter fill the space behind.
-- `ink`: flat colour, solid inked shadows, one clean outline and a ruled sunburst.
+- `sketch`, the default, "sketchy and chaotic": a rough sketch. Every line is gone over three times and never in quite the same place, tone is scribbled hatching, the colour misses its outline, and focus lines, brush strokes, scribbles and ink spatter fill the space behind.
+- `anime`, "realistic anime": the photo's own colours, smoothed into soft two-tone shading, with thin lines, glossy hair and a soft glowing backdrop.
+- `chibi`: the head enlarged and widened, the eyes enlarged, the body shrunk, drawn as a flat sticker with a thick outline, a blush and a white border.
+- `araki`: flat colour, solid inked shadows, hatching, one clean outline and a ruled sunburst. `--style=ink` is its old name and still works.
+
+All four are filters run over the one photo. None is drawn by hand, so each keeps the photo's pose and likeness and only changes how it is rendered.
+
+The site shows whichever style was last written to `public/profile.jpg`: at present the sketch. The design reference (`docs/design-reference.html`) has a Portrait switch that shows each of the four in the hero, and its Tokens screen shows them side by side. It reads the four files `pnpm portrait --all` writes to `docs/portrait/`, so run that again after changing the script or the photo.
 
 Its numbers were tuned for one studio photo on a blue backdrop; another photo needs its own crop and probably its own thresholds, which are the `look` settings at the top of the script. `look.sketch.seed` gives another drawing of the same photo. The source photo is in `.gitignore` and stays on this computer.
 
