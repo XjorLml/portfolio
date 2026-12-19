@@ -963,7 +963,7 @@ Waiting on you:
 Mine to build. None needs a decision from you:
 
 9. **Sharing and search.** *Done · 11 Dec 2026, see section 36. You gave the site's address on 19 Dec 2026 and it is in.* A 1200×630 share image, a sitemap, robots, a theme colour, and Person and ProfilePage structured data. `src/app/layout.tsx` has a title and a description and nothing else, so a link pasted into an application shows no card. Section 1 lists the image, the sitemap and robots as baseline. The theme colour and the structured data are page metadata in the same files.
-10. **Checks.** *Built · 11 Dec 2026, see section 36. The `check` script and the smoke test pass on this computer. The CI workflow is written and has not run, because nothing is pushed. It stays open on that one point.* The `check` script, a Playwright smoke test with an accessibility scan, and GitHub Actions CI, all from section 1. Playwright is installed and there is no test.
+10. **Checks.** *Done · 19 Dec 2026. Built on 11 Dec 2026, see section 36. You had the branch pushed on 19 Dec 2026, and the CI workflow ran on GitHub for the first time and passed: the check script and all 58 smoke tests.* The `check` script, a Playwright smoke test with an accessibility scan, and GitHub Actions CI, all from section 1. Playwright is installed and there is no test.
 11. **The README.** *Done · 11 Dec 2026, see section 36.* It still opens with the scaffolder's text. It should say what the site is, how to run it and that it was built with an AI coding agent from a written brief (section 3), and point to the decision records.
 12. **Stale lines in the mockup.** *Done · 11 Dec 2026, see section 36.* The Tools row of its résumé sheet has fallen behind the real PDF, and the comment at the top of the file still calls the résumé the last section of the page.
 
@@ -1100,7 +1100,7 @@ You said to start items 9 to 12 of section 34. They were mine to build and neede
 **Still yours to decide**
 
 1. **The site's address.** *Settled 19 Dec 2026: `https://portfolio.xjor.dev`. See the end of this section.* Until `SITE_URL` is set, the canonical address, the share picture's address, the sitemap, `robots.txt` and the structured data all say `http://localhost:3000`. This is the domain question from section 35, and it has to be answered before the site is public.
-2. **The first push.** Nothing is pushed, so GitHub Actions has never run the workflow. Before a first push I list every file that would become public, as section 8 of the prompt asks.
+2. **The first push.** *Settled 19 Dec 2026: you said to push, and CI passed on GitHub.* Nothing is pushed, so GitHub Actions has never run the workflow. Before a first push I list every file that would become public, as section 8 of the prompt asks.
 3. **Which title the share picture and the structured data carry.** They follow the content files, so they change when you settle item 5.
 4. **"Prev" or "Previous".** If the first button should be read out as "Previous", the word on it has to say "Previous" too. That is a change to the wording, so it is yours.
 5. **Your email in the structured data.** It is already on the page as a link and in `/resume.json`. Say so if it should come out of this one.
