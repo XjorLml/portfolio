@@ -142,6 +142,7 @@ The portrait in the hero shows `public/profile.jpg`. That picture is drawn from 
 pnpm portrait                     # from docs/portrait/source.jpg, in the sketch style
 pnpm portrait path/to/photo       # from another photo
 pnpm portrait --style=chibi       # another style: sketch, anime, chibi or araki
+pnpm portrait --style=photo       # the photo itself, cropped like the drawings
 pnpm portrait --out=compare.jpg   # write somewhere else, to compare
 pnpm portrait --all               # all four, to docs/portrait/<style>.jpg
 ```
@@ -155,9 +156,11 @@ The script (`scripts/portrait.mjs`) has four styles. Three use only the site's p
 
 All four are filters run over the one photo. None is drawn by hand, so each keeps the photo's pose and likeness and only changes how it is rendered.
 
-The site shows whichever style was last written to `public/profile.jpg`: at present the sketch. The design reference (`docs/design-reference.html`) has a Portrait switch that shows each of the four in the hero, and its Tokens screen shows them side by side. It reads the four files `pnpm portrait --all` writes to `docs/portrait/`, so run that again after changing the script or the photo.
+`--style=photo` draws nothing. It writes the photo itself, cropped like the drawings and at their size, with the camera's own data left out of the file. `--all` does not include it.
 
-Its numbers were tuned for one studio photo on a blue backdrop; another photo needs its own crop and probably its own thresholds, which are the `look` settings at the top of the script. `look.sketch.seed` gives another drawing of the same photo. The source photo is in `.gitignore` and stays on this computer.
+The site shows whichever style was last written to `public/profile.jpg`: at present the photo itself. The design reference (`docs/design-reference.html`) has a Portrait switch that shows each of the four in the hero, and its Tokens screen shows them side by side. It reads the four files `pnpm portrait --all` writes to `docs/portrait/`, so run that again after changing the script or the photo.
+
+Its numbers were tuned for one studio photo on a blue backdrop; another photo needs its own crop and probably its own thresholds, which are the `look` settings at the top of the script. `look.sketch.seed` gives another drawing of the same photo. The source photo is in `.gitignore` and stays on this computer. Only the cropped copy in `public/profile.jpg` is public.
 
 Any 4:5 picture saved as `public/profile.jpg` works in its place, for example one drawn by hand. While the file is missing, the built site shows the hero's words alone and `pnpm dev` shows a dashed box.
 

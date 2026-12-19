@@ -21,7 +21,7 @@ function Headline() {
 
 /**
  * The profile: my portrait as a manga panel with ゴゴゴ across it. The picture
- * is public/profile.jpg, drawn from a photo by pnpm portrait. Until that file
+ * is public/profile.jpg, made from a photo by pnpm portrait. Until that file
  * exists development shows a dashed box in its place, like any other TODO,
  * and the published site shows nothing.
  */

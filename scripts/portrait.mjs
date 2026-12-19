@@ -18,6 +18,10 @@
  *                         clean outline and a ruled sunburst. (--style=ink
  *                         is its old name and still works.)
  *
+ *   photo                 The photo itself, cropped like the drawings and
+ *                         saved at their size. Nothing is drawn. It is not
+ *                         one of the four, so --all leaves it out.
+ *
  *   pnpm portrait                     from docs/portrait/source.jpg
  *   pnpm portrait path/to/photo       from another photo
  *   pnpm portrait --style=chibi       another style
@@ -47,8 +51,8 @@ const STYLES = ["sketch", "anime", "chibi", "araki"];
 const asked = option("style") ?? "sketch";
 const style = asked === "ink" ? "araki" : asked;
 
-if (!STYLES.includes(style)) {
-  console.error(`No style called "${asked}". Use one of: ${STYLES.join(", ")}.`);
+if (style !== "photo" && !STYLES.includes(style)) {
+  console.error(`No style called "${asked}". Use one of: ${STYLES.join(", ")}, photo.`);
   process.exit(1);
 }
 
@@ -322,6 +326,13 @@ async function loadChibi() {
     }
   }
   return data;
+}
+
+// The photo itself: the drawings' crop at the saved size. sharp leaves the camera's own data (EXIF) out of the file.
+if (style === "photo") {
+  const info = await sharp(source).rotate().extract(look.crop).resize(W / 2, H / 2, { kernel: "lanczos3" }).jpeg({ quality: 88 }).toFile(out);
+  console.log(`Wrote ${out.startsWith(root) ? out.slice(root.length + 1) : out}, the photo itself: ${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB.`);
+  process.exit(0);
 }
 
 const data = style === "chibi" ? await loadChibi() : await loadCrop();
