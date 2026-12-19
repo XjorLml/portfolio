@@ -15,6 +15,10 @@ Amended 7 Dec 2026: the résumé leaves the page and becomes a PDF download. See
 Amended 8 Dec 2026: the site's effects come from its own library, `src/vfx/`. See section 17.
 Amended 8 Dec 2026: the UI review's findings are fixed, and the carousel, the seals and the résumé download are built. See section 18.
 Amended 8 Dec 2026: three small responses are added where a press gave none. See section 19.
+Amended 11 Dec 2026: what is lacking is finished before anything new is added. See section 34.
+Amended 11 Dec 2026: the five project links are in, and SRRV links to its client's site. See section 35.
+Amended 11 Dec 2026: the site can be shared and found, it has its checks, and the README is written. See section 36.
+Amended 19 Dec 2026: the site's address is `https://portfolio.xjor.dev`. See the end of section 36.
 
 ## 1. Baseline: what ships first
 
@@ -61,10 +65,10 @@ You've already chosen these. I'll build them once the baseline is approved and w
 - **Main buttons:** [Email me] and [Résumé]. Email is a plain link everywhere.
 - **Voice:** plain and direct. No availability line, and no freelance line.
 - **Title:** "Junior Full-Stack Developer" appears exactly, but only in the timeline, résumé and the Current role block. Never in the headline.
-- **Naming:** the employers are named. The SRRV client is not. Third parties are described generically (no PhilHealth or Maya by name). No numbers anywhere.
+- **Naming:** the employers are named. The SRRV client is not named in words, and since 11 Dec 2026 the project links to the client's own site, with their agreement (was "The SRRV client is not.", see section 35). Third parties are described generically (no PhilHealth or Maya by name). No numbers anywhere.
 - **Concept:** a dated timeline with four tags: Added, Changed, Fixed, Security. No version numbers.
 - **Look:** anime-inspired, after Sakuga VFX: white paper, indigo ink, hard lavender shadows, one pink accent, and controls that react when you press them. All text passes AA in both themes. Changed on 5 Dec 2026 from "one text column, IBM Plex Sans + Mono, vermilion accent". See section 8.
-- **Hosting:** Vercel free tier, public repository, no domain yet (`SITE_URL`), no analytics.
+- **Hosting:** Vercel free tier, public repository, the address `https://portfolio.xjor.dev` (was "no domain yet (`SITE_URL`)" until 19 Dec 2026, see section 36), no analytics.
 - **README:** says the site was built with an AI coding agent from a written brief.
 
 ## 4. Home page
@@ -916,3 +920,199 @@ You said the site stays behind and the prototype comes first. You also asked to 
 2. If it is the photo: a cropped copy would have to go into git and onto the public site. That makes the photo public, which the original has not been.
 
 **Where it stands.** In the mockup only. Lint, types and the build were not run, because nothing they read has changed. Checked in headless Chrome in the mockup: it opens with Sketchy; pressing Photo at 1280px loads the photo into the panel with the drawings' crop, and pressing Sketchy brings the sketch back; `?portrait=photo` was read at 360px and 760px in light and at 1280px in dark; the Tokens screen shows five samples; nothing scrolls sideways; no script error is reported. Firefox and Safari were not run: what they show is read from the CSS, not from a capture. `git status` does not list the photo. Nothing is committed.
+
+## 34. Gaps before features · 11 Dec 2026
+
+You asked what a recruiter and a senior full-stack developer would say about the prototype. Then you sent six ideas taken from a reference portfolio, asked for them to go into the plan, and set a rule: what is lacking here gets finished before any new feature is added.
+
+**The rule**
+
+- Nothing new is built while an item under "Lacking" below is open. That holds for the mockup and for the site.
+- Lacking means one of three things: a part of the page promises something it does not have, this brief lists it as baseline and it is not built, or a reader would find it wrong. A feature is a new part, control, interaction or page.
+- An item that waits on you is still open. I ask for it. I do not build something new to stand in for it.
+- Closing an item, and fixing what is already there, is always allowed.
+- A new idea goes under "Parked" with a line on what it is for. It does not start.
+- An item leaves the list when it is done and checked, or when you strike it off. Only you lift the rule, for one feature or for good.
+- The rule is also in `AGENTS.md`, which every session reads first, and in section 8 of `docs/portfolio-prompt.md`.
+
+**Where the six ideas went**
+
+| Idea from the reference | Where it is now |
+|---|---|
+| Social image, sitemap, robots and structured data | Lacking, item 9 |
+| All three projects seen without a press | Lacking, item 6. The index above the deck is parked |
+| A picture per project | Lacking, item 2. The drawn title cards are parked |
+| The portrait as a pile | Parked |
+| The About formula | Lacking, item 3 |
+| One line per role | Lacking, item 8 |
+
+**Lacking: finish these first**
+
+Waiting on you:
+
+1. **Project links.** *Done · 11 Dec 2026: all five links are in, see section 35.* Duewise and the Inventory PWA each show two "link needed" pills. Send the addresses (repository, download, live demo), or say which do not exist. Open since section 6. The published site leaves the pills out, so today it would show three projects and not one link.
+2. **A picture for each project.** The cards are words only. In the reference every project row has a picture. Send one screenshot of each. Open since section 2.
+3. **The About text.** The section is empty, so it and its nav link are left out when published. The reference's formula is about 80 words: how I got into this, what I still like most, one line of stack. The story has to come from you. I shape it.
+4. **What the first screen says about you.** It gives your name, "Full-stack developer", the motto and Manila. It does not give your title, your employer or your stack. Open since section 22. With it, the line under the headline: the headline promises "the parts that have to work" and the motto praises a shipped, imperfect thing. A reader can turn one against the other.
+5. **One voice for the page and the résumé.** There are three titles: "Full-stack developer" in the headline, "Junior Full-Stack Developer" under Experience, and "Full-Stack Software Developer" on the résumé. The résumé says "Lead technical decisions" and "Own the release process". The mockup says "I'm part of the team" and "I help plan our sprints". Section 31, item 3.
+6. **All three projects without a press.** The deck shows Duewise, and a visitor who never presses Next sees nothing else. Section 28, item 1. Listing the three is one change and adds nothing new. An index above the deck is new, and is parked below.
+7. **Facts to confirm or correct.** ".NET Framework" is under Frontend. The .NET role's stack is WinForms, Go, SQL Server and Redis: no C#, and Go is not explained. "HIPAA-aligned" describes a Philippine platform, where a reader may expect the Data Privacy Act. Express.js, Material UI and React Query are in the Stack and in no role or project. SQLite, xUnit and Jest are in a project and not in the Stack.
+8. **The site follows the mockup.** The site still has the dates column and the tagged changelog. The mockup has the timeline and one paragraph for each role and project. The reference agrees with the mockup: each role is a company, its years, a title and one sentence. Held by section 33 until you say.
+
+Mine to build. None needs a decision from you:
+
+9. **Sharing and search.** *Done · 11 Dec 2026, see section 36. You gave the site's address on 19 Dec 2026 and it is in.* A 1200×630 share image, a sitemap, robots, a theme colour, and Person and ProfilePage structured data. `src/app/layout.tsx` has a title and a description and nothing else, so a link pasted into an application shows no card. Section 1 lists the image, the sitemap and robots as baseline. The theme colour and the structured data are page metadata in the same files.
+10. **Checks.** *Built · 11 Dec 2026, see section 36. The `check` script and the smoke test pass on this computer. The CI workflow is written and has not run, because nothing is pushed. It stays open on that one point.* The `check` script, a Playwright smoke test with an accessibility scan, and GitHub Actions CI, all from section 1. Playwright is installed and there is no test.
+11. **The README.** *Done · 11 Dec 2026, see section 36.* It still opens with the scaffolder's text. It should say what the site is, how to run it and that it was built with an AI coding agent from a written brief (section 3), and point to the decision records.
+12. **Stale lines in the mockup.** *Done · 11 Dec 2026, see section 36.* The Tools row of its résumé sheet has fallen behind the real PDF, and the comment at the top of the file still calls the résumé the last section of the page.
+
+**Parked: new, and not started**
+
+- **An index above the project deck.** Three rows: name, kind and one-line summary. Pressing a row deals that card to the top, so the deck stays. From the reference, which shows every project at once as a row. It is one way to close item 6.
+- **A drawn title card for each project.** In ink and screentone, with the path line as its caption. A stand-in for item 2. It moves up only if you say no screenshots are coming.
+- **The portrait as a pile.** The reference stacks five prints at slight angles and captions them. Here, pressing the panel would deal the next of the four drawn styles in `docs/portrait/`, with a caption naming it. It keeps to the rule that nothing moves until it is pressed.
+- **From section 2,** chosen earlier and not started: the command palette, `/llms.txt`, Notes and the scroll fade-in.
+- **From section 28:** a swipe on the deck.
+- **A `CHANGELOG.md` for the site itself.** The prompt asks for one (section 5 there). Section 1 here does not list it, and it is not under Lacking, so it was not written with the README. It would list what changed in each version of the site, from the commit history.
+
+**From the review: for you to weigh, no work attached**
+
+- The Stack cannot be scanned. It has 34 items. About ten show at 1280px and three on a phone, and they drift. A plain grouped list would take a part away, not add one.
+- From 58rem the timeline takes turns left and right. It reads slower than a list, and the two roles sit side by side.
+- The sketched portrait and its ゴゴゴ will divide readers.
+- The résumé has no phone number, and nothing anywhere has a number. Both are decisions in section 3. A recruiter may still ask.
+- On a phone 360px wide and 740px tall the hero's two buttons end at 738px, so the browser's own bars cover them.
+- A senior developer will ask which parts you wrote. Duewise says "with AI assistance", and this repository shows that an agent built the site. Be ready to explain any part of it.
+
+**Not changed.** The mockup, the site and the résumé. Nothing was built.
+
+**Still yours to decide**
+
+1. Items 1 to 8.
+2. Whether two things are sorted right. The theme colour and the structured data count as lacking, because they are page metadata and sit in the same files as the share image. The drawn title cards count as new.
+3. Whether items 9 to 12 start now. *Settled later the same day: you said to start them. See section 36.* They need nothing from you. Section 33 keeps design and wording in the mockup, and items 9 to 11 are neither.
+
+**Where it stands.** In `docs/brief.md`, `AGENTS.md` and `docs/portfolio-prompt.md` only. Lint, types and the build were not run, because nothing they read has changed. The review behind this list was read from the mockup in headless Chrome at 1280px and 360px in both themes, from the résumé PDF and from the files in `src/`. Your GitHub and LinkedIn pages were not opened, the reactions were not watched in motion, and Firefox and Safari were not run. Nothing is committed.
+
+## 35. The project links · 11 Dec 2026
+
+You asked me to ask for what the project links need: item 1 of section 34. I asked for each address, and you sent them.
+
+**What you sent**
+
+| Project | Link | Address |
+|---|---|---|
+| Duewise | Repository | `https://github.com/XjorLml/Duewise` |
+| Duewise | Download | The repository's Releases: `https://github.com/XjorLml/Duewise/releases/latest` |
+| SRRV visa platform | Live site | `https://retirewellsrrv.com/` |
+| Inventory Management PWA | Repository | `https://github.com/XjorLml/Inventory` |
+| Inventory Management PWA | Live demo | `https://inventory.xjor.dev/` |
+
+- The demo needs an account, so its link says so.
+- SRRV is linked, and you said the client agrees. Section 3 said the client is not named, and this address names them, so I asked before using it.
+- The links go into the mockup and the site. They are addresses, not design or wording, so section 33 does not hold them back.
+
+**What I checked first.** Each address was opened in a browser that was signed in to nothing.
+
+- Both repositories are public.
+- The SRRV site loads.
+- The demo loads, and its first screen is "Sign in with Google".
+- Duewise has no published release. The Releases address lands on a page that says "There aren't any releases here", so there is nothing to download.
+
+**What changed**
+
+- Four links are in: Duewise's Repository, SRRV's Live site, and the Inventory PWA's Repository and "Live demo (sign-in needed)". Each is the pill the site already had, with the drawn arrow.
+- Duewise's Download is not in. I do not publish a link that leads to an empty page. It stays a reminder: a dashed "link needed" pill in the mockup and in development, and left out of the published site.
+- SRRV's line "Client work, so there is no public link." is gone, in the mockup and the site.
+- `src/content/projects.ts` holds the addresses. No component and no style changed.
+- `/resume.json` now gives each project an address: its first link.
+- The Naming line in section 3 says what is now true.
+- Section 2 of `docs/portfolio-prompt.md` lists the links with each project's facts.
+
+**What it costs**
+
+- The address names the SRRV client. The words on the card still do not.
+- The SRRV link opens the client's public pages. The admin side, which is most of what the card describes, is not something a visitor can open.
+- The demo stops a visitor at a sign-in. A reviewer who has to sign in with their own Google account may leave.
+- Published, Duewise shows one link, its repository.
+
+**Not changed.** The components, `globals.css` and the résumé PDF, which shows no project links. No other item in section 34.
+
+**Still yours to decide**
+
+1. Duewise's Download. *Settled later the same day: you published the release and the link is in. See the end of this section.* (Was: publish a release on the repository with the signed APK attached, then tell me, and the link goes in. Or say there will be none, and I take the reminder out.)
+2. A way into the demo without an account: a guest login, or a mode that shows sample data. That is a change to the Inventory app, not to this site.
+3. Whether the SRRV card should name the client in words, now that its link does.
+4. The domain. *Settled 19 Dec 2026: `https://portfolio.xjor.dev`, see the end of section 36.* The demo is on `xjor.dev`, and section 3 says there is no domain yet. If this site is to live on that domain, tell me the address: the sitemap and the share image in item 9 of section 34 need it.
+
+**Where it stands.** In the mockup and the site, with the prompt following. Lint, types and the production build pass. Checked in headless Chrome on the built site and in the mockup, at 360px and 1280px in both themes, with all three projects dealt through the deck each time: every pill has the address in the table, fits inside its card and takes its colours from the theme, the site shows no "link needed" pill and the mockup shows one (Download), nothing scrolls sideways, and no script error is reported. `/resume.json` was read from the built site: three projects, three addresses. The links were read, not pressed, and their reactions were not played. Nothing is committed.
+
+**Later the same day: the Download is in.** The release existed as a draft, which only you could see. You published it and asked me to check.
+
+- Signed in to nothing, `https://github.com/XjorLml/Duewise/releases/latest` now opens "Duewise 1.0.1", tag `v1.0.1`, marked Latest, with `Duewise-v1.0.1.apk` attached.
+- Duewise's Download pill is a real link to that address, in the mockup and the site. The address always opens the newest release, so it does not change when you publish 1.0.2.
+- No project has a "link needed" pill now. The Tokens screen keeps its sample of one.
+- Item 1 of section 34 is done.
+- One thing on the release page is yours to change, because it is public now: its notes still end "Draft for review. Automated checks do not establish phone, accessibility or notification-delivery acceptance."
+- Lint, types and the production build pass. Checked again in headless Chrome on the built site and in the mockup, at 360px and 1280px in both themes, all three projects each time: Duewise shows Repository and Download with the right addresses, every pill fits its card, nothing scrolls sideways, and no script error is reported. The APK was not downloaded or installed. Nothing is committed.
+
+## 36. Sharing, checks and the README · 11 Dec 2026
+
+You said to start items 9 to 12 of section 34. They were mine to build and needed no decision from you.
+
+**Item 9: sharing and search**
+
+- **A share picture.** A link to the site, pasted into a chat, a post or a job application, now shows a card. The picture is 1200 by 630 and is drawn when the site is built, from the same profile as the page: your name, the headline with its lavender band, "Full-Stack Software Developer · Manila, PH", and the portrait as a tilted panel with a hard shadow. It is `src/app/opengraph-image.tsx`.
+- **Tags.** Every page carries the Open Graph and Twitter tags, with its own title and description. The home page also names its one canonical address. The résumé sheet and the 404 page do not, and the sheet is still marked `noindex`.
+- **A sitemap and robots.** `/sitemap.xml` lists the one page. `/robots.txt` opens the site to crawlers and names the sitemap. A Vercel preview is closed to crawlers, so a draft of the site is not indexed.
+- **A theme colour.** The browser's own bars, such as the address bar on a phone, take the page's background. The theme button changes them with the page.
+- **Structured data.** The home page describes itself to search engines as a profile page about one person: your name, a job title, the headline and subline, the portrait, your email, Manila and the Philippines, your GitHub and LinkedIn addresses, your employer and both schools. It is built from the content files, so it says nothing the page does not.
+
+**Item 10: checks**
+
+- **`pnpm check`** runs the linter, the type-checker, 32 unit tests and a production build, and stops at the first failure.
+- **The unit tests** validate the content beyond what its schema can say, and prove the rule for what is public. One test swaps in made-up roles, projects and case studies, some of them drafts and some private, and checks that none reaches the lists the pages draw, `/resume.json` or the structured data. Another fails if any file outside `src/content/` reads the raw lists. I broke the rule on purpose to see the tests fail. Five did. Then I put it back.
+- **`pnpm test:e2e`** is the smoke test. It starts the built site and opens every page at a desktop and a phone size, 58 tests in all. A page fails if the browser reports an error, if it scrolls sideways, or if the axe scan finds a WCAG 2.2 A or AA problem, in the light theme or the dark. It also asks for every file the site serves, follows the old addresses, reads the share tags and the structured data, and presses the theme button.
+- **CI.** `.github/workflows/ci.yml` runs both commands on every push.
+
+**What the scan found.** Three faults that were already in the site. Fixing what is there is allowed under section 34, so I fixed them.
+
+1. **The deck's two buttons.** A screen reader was told "Previous project: Inventory Management PWA" while the button showed "Prev: Inventory Management PWA". Someone who speaks commands to their computer says what they see, and the spoken name has to contain it. The names are now "Prev: …" and "Next: …". The words on the buttons are unchanged. Fixed in the site and the mockup.
+2. **The résumé sheet in the dark theme.** The sheet stays white in the dark theme, and its text had turned light with the rest of the page: near-white on white. The cause is in how the build writes the colours, so the mockup never had it. The sheet now keeps its dark ink. Nothing links to the sheet, so few readers would have met this.
+3. **The addresses on the résumé sheet.** The email, GitHub and LinkedIn links were 17px tall, and the standard asks for 24px to press. They are now 26px, and on a phone, where they wrap, the lines sit a little further apart. The printed sheet does not move: in print the addresses are on one line and the row keeps its height.
+
+**Item 11: the README.** It no longer opens with the scaffolder's text. It says what the site is, that it was built with an AI coding agent from a written brief, how to run it, where things are, how to edit the content, what the checks do and what they do not cover, and why each dependency is there. The sections on the résumé PDF, the portrait and the credits are kept. `docs/adr/` has four short decision records: one rule decides what is public, every page is built ahead of time, the share picture is drawn when the site is built, and one check script with a smoke test on the built site.
+
+**Item 12: stale lines in the mockup.** The Tools row of the mockup's résumé sheet matches the content again, and the comment at the top of the file says the résumé is a PDF download. A script compared the sheet with the content files: 15 lines, none missing.
+
+**What it costs**
+
+- Two new tools for development: Vitest for the unit tests, and the axe scanner for Playwright. Vitest needs newer Node types, so `@types/node` moved from 20 to 24. Nothing was added to what a visitor downloads.
+- Two font files, 71 KB together, are in `assets/fonts/` with their licences. The share picture cannot use the fonts the pages load.
+- The share picture's colours are a copy of the light theme's tokens. If the tokens change, the copy has to change with them.
+- CI downloads a browser on every run.
+- A screen reader now says "Prev" for the first deck button, not "Previous".
+- The share picture puts "Full-Stack Software Developer" under a headline that begins "Full-stack developer". The structured data gives "Junior Full-Stack Developer", because there the title sits beside your employer's name and has to be the title you hold there. These are the three titles of item 5, in two new places.
+
+**Not changed.** The page's design and its wording. The content files. The résumé PDF, which was not printed again because the printed sheet is the same. No item from 2 to 8 in section 34.
+
+**Still yours to decide**
+
+1. **The site's address.** *Settled 19 Dec 2026: `https://portfolio.xjor.dev`. See the end of this section.* Until `SITE_URL` is set, the canonical address, the share picture's address, the sitemap, `robots.txt` and the structured data all say `http://localhost:3000`. This is the domain question from section 35, and it has to be answered before the site is public.
+2. **The first push.** Nothing is pushed, so GitHub Actions has never run the workflow. Before a first push I list every file that would become public, as section 8 of the prompt asks.
+3. **Which title the share picture and the structured data carry.** They follow the content files, so they change when you settle item 5.
+4. **"Prev" or "Previous".** If the first button should be read out as "Previous", the word on it has to say "Previous" too. That is a change to the wording, so it is yours.
+5. **Your email in the structured data.** It is already on the page as a link and in `/resume.json`. Say so if it should come out of this one.
+6. **A changelog file.** Parked in section 34.
+
+**Where it stands.** In the site, with the mockup following for the deck's button names. `pnpm check` passes: lint, types, 32 unit tests and the production build. `pnpm test:e2e` passes: 58 tests in headless Chromium at a desktop and a phone size. Both also pass on a clean copy of the repository, installed from the lockfile, which is what CI will do. I looked at the share picture, read the tags, the sitemap, `robots.txt` and the structured data from the built pages, and looked at the résumé sheet in the dark theme. The sheet still prints on one A4 page. The mockup was opened at 360px and 1280px: the deck's buttons carry the right names before and after a press, nothing scrolls sideways and no script error is reported.
+
+Not checked: the workflow on GitHub itself, and how the card looks on LinkedIn, Slack or a job board, because both need the site to be public. Firefox and Safari were not run, the bar colour was not seen on a real phone, and no screen reader was used. Nothing is committed.
+
+**19 Dec 2026: the address is in.** You gave the site's address: `portfolio.xjor.dev`.
+
+- It is one line, `SITE_URL=https://portfolio.xjor.dev`, in a new file, `.env.production`. Every production build reads it, here, in CI and on Vercel. `pnpm dev` does not, so development stays on `localhost`.
+- The file is committed, which `.gitignore` now allows for this one file. It holds the public address and no secret.
+- No code changed. The canonical address, the share picture's address, the sitemap, `robots.txt`, the structured data and `/resume.json` already read `SITE_URL`.
+- This settles item 1 above and item 4 of section 35. The Hosting line in section 3, the README and the prompt say what is now true.
+

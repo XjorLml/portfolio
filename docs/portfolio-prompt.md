@@ -74,6 +74,7 @@ A desktop ERP system. Stack: WinForms, Go, SQL Server, Redis.
 - Admin modules: real-time KPI dashboards, split-view application review, document review with zoom and signed URLs, and payment analytics with CSV export.
 - Defence-in-depth RBAC: three-tier role resolution, middleware route gating, and Server Action wrappers for structured error handling.
 - Optimistic UI for document status and plan toggles, with automatic rollback on failure.
+- Link: the live site, `https://retirewellsrrv.com/`. The client agreed to it on 11 December 2026. The words about the project still don't name the client.
 
 **Inventory Management PWA, personal. May 2026.** Stack: Next.js, Supabase, Gemini AI.
 
@@ -81,6 +82,7 @@ A desktop ERP system. Stack: WinForms, Go, SQL Server, Redis.
 - A conversational AI assistant with streaming responses that answers from live inventory data ("what can I cook?", "what should I buy?").
 - Server-side authentication with middleware-based session refresh and role-based route protection.
 - Full test coverage with Jest 30 and React Testing Library, including a custom automated QA agent for reporting.
+- Links: the repository, `https://github.com/XjorLml/Inventory`, and the live demo, `https://inventory.xjor.dev/`. The demo opens on a Google sign-in, so its link says "sign-in needed".
 
 **Duewise, an offline bill and due-date tracker, personal. November 2026.** Stack: C#, .NET 10 MAUI, SQLite, xUnit, GitHub Actions.
 
@@ -89,6 +91,7 @@ A desktop ERP system. Stack: WinForms, Go, SQL Server, Redis.
 - A layered MVVM design that separates business logic from the UI and data layers, with versioned database migrations.
 - Automated tests and CI with xUnit and GitHub Actions, plus a signed release pipeline for Android builds.
 - Built with a spec-driven, AI-assisted workflow: acceptance criteria, architecture decision records and test-first practice.
+- Links: the repository, `https://github.com/XjorLml/Duewise`, and the download, `https://github.com/XjorLml/Duewise/releases/latest`, which opens the newest release with the signed APK attached.
 
 **Education**
 
@@ -148,7 +151,7 @@ Deployed 4 Dec 2026 · a1b2c3d · /resume.json · Back to top ↑
 - Fixed: a fault I removed.
 - Security: access control, secrets, rate limiting, payment safety.
 
-**Project previews.** Projects are the focus of the site. Each one gets a preview card with five parts: a one-line summary, a description of the app (what it is and what it does, in two or three sentences), its links, how it is built, and the stack. A link shows only when I've given you a URL for it. Show nothing for a missing link, and never invent one. The previews sit in the Projects section of the page, newest first. They are a deck (10 December 2026): the newest preview is on top and the others are tucked behind it, drawn as two card edges with the screentone under the last. Prev and Next under the deck deal through the previews and wrap around; each button says which project it brings up, in its label always and in words from 46rem. Nothing slides: the top card changes at once, and a card taller than the screen is brought back to its top. Each card says where it is in the deck (1 / 3). Every preview stays in the page: with scripting off they are listed one under another and there are no controls.
+**Project previews.** Projects are the focus of the site. Each one gets a preview card with five parts: a one-line summary, a description of the app (what it is and what it does, in two or three sentences), its links, how it is built, and the stack. A link shows only when I've given you a URL for it. Show nothing for a missing link, and never invent one. The previews sit in the Projects section of the page, newest first. They are a deck (10 December 2026): the newest preview is on top and the others are tucked behind it, drawn as two card edges with the screentone under the last. Prev and Next under the deck deal through the previews and wrap around; each button says which project it brings up, in its label always and in words from 46rem. The label begins with the word on the button ("Prev: …", "Next: …"), so a spoken command matches what is seen. Nothing slides: the top card changes at once, and a card taller than the screen is brought back to its top. Each card says where it is in the deck (1 / 3). Every preview stays in the page: with scripting off they are listed one under another and there are no controls.
 
 **Path lines.** These belong to the case studies and are archived with them (see below). Each case-study header carries one line in everyday words: what goes wrong, then what happens instead. Use one only where it is literally true, and describe designed behaviour, never an incident at an employer. Where none fits, write a plain one-line outcome. Set the first half in grey and the second half in extra-bold italic, with a round arrow button between them. The button plays the line as a short reaction (see Reactions).
 
@@ -342,7 +345,7 @@ Ask me to open `docs/design-reference.html` first. Its switches show the options
 **G. Delivery**
 
 1. ★ Hosting: Vercel, Cloudflare, or my own AWS EC2 behind nginx? (Default: Vercel's free tier. Self-hosting would show off my deployment work, but it costs money and upkeep.)
-2. Do I have a domain? (Default: no. Read the site URL from `SITE_URL` so a domain can be added later.)
+2. Do I have a domain? (Default: no. Read the site URL from `SITE_URL` so a domain can be added later.) Answered 19 December 2026: yes, `https://portfolio.xjor.dev`. It is `SITE_URL` in `.env.production`.
 3. ★ Should the repository be public? (Default: yes, because the code, tests, CI and decision records are part of the portfolio. Section 8 says what happens before the first push.)
 4. Should the README say the site was built with an AI coding agent from a written brief? (Default: yes. Spec-driven, AI-assisted work is on my résumé.)
 
@@ -369,6 +372,7 @@ These apply to every file in the repository, not only to pages. The repository m
 - **Brief first.** After the interview, write `docs/brief.md`: my answers, every default you applied, the tag for each entry, each project's summary, description and links, and the open `TODO(content)` list. Wait for my approval.
 - **The top of the page before the rest.** Build the header with its jump links and the hero with my portrait, with real content and their reactions, run it and show me: screenshots at 360px and 1280px in light and dark if you can take them, otherwise the local URL. Then wait. This is the cheapest moment to change direction.
 - **Then milestones,** with a commit after each: the Projects section, the Experience section, About with Stack and Contact, the résumé PDF and JSON, SEO and sharing, tests and CI, README and decision records.
+- **Gaps before features.** Finish what is lacking before adding anything new. Section 34 of `docs/brief.md` has the rule, the list of what is lacking and the list of what is parked. If I ask for something new while an item there is open, tell me which items are open and wait for my yes.
 - **Look at your own work.** Open each page in a browser at phone and desktop widths, in both themes, before you call it done. For a reaction, stop the clock and read the frames: the hit is clear, nothing stays on top of text, and each effect leaves by shrinking.
 - **Ask when the choice is mine:** content, taste, money, or anything public. Otherwise take the simpler option and note it in the brief.
 - **Nothing public without asking.** Don't push, deploy, create accounts or buy anything until I say so. Before the first push, list every file that would become public, including this file, the brief and everything else in `docs/`, and wait for my go-ahead. They are working files and may hold things I don't want published.
