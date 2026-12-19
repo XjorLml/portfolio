@@ -19,7 +19,11 @@ export const projects = Project.array().parse([
     pathLine: { from: "no signal", to: "the reminder still fires", word: "pon" },
     description:
       "Duewise tracks bills, subscriptions and recurring payments, with a dashboard, a calendar and data backup. It sends local reminders with quick payment actions, and it works fully without a connection.",
-    links: [{ label: "Repository" }, { label: "Download" }],
+    // Download goes to the newest release, where the signed APK is attached.
+    links: [
+      { label: "Repository", url: "https://github.com/XjorLml/Duewise" },
+      { label: "Download", url: "https://github.com/XjorLml/Duewise/releases/latest" },
+    ],
     built: [
       "A layered MVVM design that keeps business logic apart from the UI and data layers.",
       "Versioned database migrations.",
@@ -41,7 +45,8 @@ export const projects = Project.array().parse([
     pathLine: { from: "a save fails", to: "the change undoes itself", word: "shu" },
     description:
       "The platform serves applicants, admins and super admins. SRRV is the Special Resident Retiree's Visa, a Philippine visa for retirees. Its admin side has live KPI dashboards, split-view application review, document review with zoom and signed URLs, and payment analytics with CSV export. The central admin dashboard cut processing time.",
-    linksNote: "Client work, so there is no public link.",
+    // The client agreed to the link (docs/brief.md, section 35). The words above stay general.
+    links: [{ label: "Live site", url: "https://retirewellsrrv.com/" }],
     built: [
       "Layered role-based access: three-tier role resolution, route gating in middleware, and Server Action wrappers with structured error handling.",
       "Optimistic updates for document status and plan toggles, rolled back automatically on failure.",
@@ -62,7 +67,11 @@ export const projects = Project.array().parse([
     pathLine: { from: "stock runs low", to: "it's on the list", word: "kachi" },
     description:
       'It tracks stock levels, alerts you when something runs low and generates the shopping list. A conversational assistant streams answers from your live inventory data, such as "what can I cook?" and "what should I buy?"',
-    links: [{ label: "Repository" }, { label: "Live demo" }],
+    // The demo opens on a Google sign-in, so the label says so.
+    links: [
+      { label: "Repository", url: "https://github.com/XjorLml/Inventory" },
+      { label: "Live demo (sign-in needed)", url: "https://inventory.xjor.dev/" },
+    ],
     built: [
       "Server-side authentication, with session refresh in middleware and role-based route protection.",
       "Tests with Jest 30 and React Testing Library, plus a custom automated QA agent for reporting.",
