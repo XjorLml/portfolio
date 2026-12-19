@@ -19,6 +19,7 @@ Amended 11 Dec 2026: what is lacking is finished before anything new is added. S
 Amended 11 Dec 2026: the five project links are in, and SRRV links to its client's site. See section 35.
 Amended 11 Dec 2026: the site can be shared and found, it has its checks, and the README is written. See section 36.
 Amended 19 Dec 2026: the site's address is `https://portfolio.xjor.dev`. See the end of section 36.
+Amended 19 Dec 2026: the tab icon is one italic "L", and the mockup opens with the photo. See section 37.
 
 ## 1. Baseline: what ships first
 
@@ -916,8 +917,8 @@ You said the site stays behind and the prototype comes first. You also asked to 
 
 **Still yours to decide**
 
-1. Which picture: one of the four drawings, or the photo. What I said in section 26 stands: a drawing fits the theme, and the photo is the one a recruiter will know you by. If it is the photo, I would take the lettering and the speed lines off it. Speed lines under Additions shows it without the lines.
-2. If it is the photo: a cropped copy would have to go into git and onto the public site. That makes the photo public, which the original has not been.
+1. Which picture: one of the four drawings, or the photo. *Settled 19 Dec 2026: the photo, in the mockup and on the site. See section 37.* What I said in section 26 stands: a drawing fits the theme, and the photo is the one a recruiter will know you by. If it is the photo, I would take the lettering and the speed lines off it. Speed lines under Additions shows it without the lines.
+2. If it is the photo: *you said yes on 19 Dec 2026, see section 37.* a cropped copy would have to go into git and onto the public site. That makes the photo public, which the original has not been.
 
 **Where it stands.** In the mockup only. Lint, types and the build were not run, because nothing they read has changed. Checked in headless Chrome in the mockup: it opens with Sketchy; pressing Photo at 1280px loads the photo into the panel with the drawings' crop, and pressing Sketchy brings the sketch back; `?portrait=photo` was read at 360px and 760px in light and at 1280px in dark; the Tokens screen shows five samples; nothing scrolls sideways; no script error is reported. Firefox and Safari were not run: what they show is read from the CSS, not from a capture. `git status` does not list the photo. Nothing is committed.
 
@@ -1115,4 +1116,44 @@ Not checked: the workflow on GitHub itself, and how the card looks on LinkedIn, 
 - The file is committed, which `.gitignore` now allows for this one file. It holds the public address and no secret.
 - No code changed. The canonical address, the share picture's address, the sitemap, `robots.txt`, the structured data and `/resume.json` already read `SITE_URL`.
 - This settles item 1 above and item 4 of section 35. The Hosting line in section 3, the README and the prompt say what is now true.
+
+## 37. The tab icon, and the photo opens the mockup · 19 Dec 2026
+
+You asked what to put in the tab icon and chose the single italic "L". Then you asked for the photo to be the portrait's default. Both change a part that is already there, so section 34 does not hold them back.
+
+**What changed**
+
+- **The tab icon** (`src/app/icon.svg`). It is one "L" in Nunito extra-bold italic, in ink on a white card with the ink outline and the hard lavender shadow: one of the site's cards, small. The letter is a drawn shape taken from the font file, so it looks the same on every computer. Before, it was "LL" as live text on a lavender square, in whatever rounded font the computer had.
+- **The mockup opens with Photo** (`docs/design-reference.html`). It opened with Sketchy. The Portrait switch and `?portrait=` work as before, and the four drawings are still there.
+
+**What it costs**
+
+- Git ignores the photo, so it is on this computer only. Anyone else who opens the mockup sees the dashed box in the hero until they press one of the drawings.
+- The panel's dressing was drawn to go round a drawing. Round the photo, the ゴゴゴ and the speed lines read as stickers on a photograph, as section 33 said.
+- The mockup has no tab icon of its own. The new one shows on the site only.
+
+**Not changed.** The site's portrait, which is still the sketch (`public/profile.jpg`). The share picture and the structured data use that file, so they show the sketch too. The script, the four drawings and `.gitignore`.
+
+**Still yours to decide**
+
+1. **The photo on the site.** *Settled the same day: you said yes. See the end of this section.* This is item 2 of section 33. The site needs a cropped, smaller copy of the photo as `public/profile.jpg`. That file is committed, so the photo becomes public in the repository and on the site, and it also becomes the picture on the share card. I have not done it.
+2. **The lettering and the speed lines round the photo.** Keep them, or take them off when the picture is the photo.
+
+**Where it stands.** The icon is in the site and the default is in the mockup. The production build passes and the smoke test passes, 58 tests, one of which asks for `/icon.svg`. I looked at the icon at 16, 32, 64 and 128px on white, on a dark tab bar and on a grey one, beside the old one: the letter reads at every size. The mockup was opened in headless Chromium at 360px and 1280px: it opens with Photo pressed and the photo loaded, pressing Sketchy brings the sketch back, `?portrait=sketch` opens with the sketch, nothing scrolls sideways and no script error is reported. The icon was not seen in a real browser tab, and Firefox and Safari were not run. Nothing is committed.
+
+**Later the same day: the photo is on the site, and a project's links open in a new tab.** You said yes to the photo, and asked that pressing a project's link open a new tab and leave the page where it is.
+
+- **The photo.** `public/profile.jpg` is now the photo itself: the same head and shoulders as the drawings, 640 by 800, 53 KB. The camera's own data is not in the file. It is made by a fifth choice in the script, `pnpm portrait --style=photo`, so it can be made again. `--all` leaves it out, because the mockup reads the original.
+- **What follows it.** The hero, the share card and the picture named in the structured data all read that one file, so all three show the photo.
+- **The original stays private.** `docs/portrait/source.jpg` is still ignored by git. Only the cropped copy becomes public, and only once this is pushed.
+- **The links.** Each project's links (Repository, Download, Live site, Live demo) open in a new tab, in the site and the mockup. The pill looks the same. A screen reader is told "opens in a new tab" after the link's name.
+- **Not changed.** The ゴゴゴ and the speed lines round the picture, which are still item 2 above. The LinkedIn and GitHub links under Contact, which open in the same tab as before.
+- **Checked.** `pnpm check` and the smoke test pass, 32 and 58 tests. On the built site at 1280px and 360px: the hero shows the photo, all five links carry the new-tab setting, pressing Repository opened a second tab on GitHub and the portfolio stayed where it was, nothing scrolls sideways and no script error is reported. I looked at the hero and at the share card. In the mockup the five links carry the same setting and no script error is reported. Firefox and Safari were not run. Nothing is committed.
+
+**The demo's address moved.** You asked for the Inventory PWA's demo link to go to `pantry.xjor.dev`.
+
+- The Live demo pill now opens `https://pantry.xjor.dev/`, in the site and the mockup, and the prompt follows. Section 35's table keeps the address as it was on 11 Dec 2026.
+- Opened signed in to nothing: the new address loads, as "Pantry · Stock up before the rain", and its first screen is still "Sign in with Google". So the label stays "Live demo (sign-in needed)".
+- The old address, `https://inventory.xjor.dev/`, no longer opens: the browser reports a certificate error.
+- The card still calls the project "Inventory Management PWA", while the app now calls itself Pantry. The name is yours to change.
 
