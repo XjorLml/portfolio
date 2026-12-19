@@ -70,7 +70,7 @@ export const projects = Project.array().parse([
     // The demo opens on a Google sign-in, so the label says so.
     links: [
       { label: "Repository", url: "https://github.com/XjorLml/Inventory" },
-      { label: "Live demo (sign-in needed)", url: "https://inventory.xjor.dev/" },
+      { label: "Live demo (sign-in needed)", url: "https://pantry.xjor.dev/" },
     ],
     built: [
       "Server-side authentication, with session refresh in middleware and role-based route protection.",
