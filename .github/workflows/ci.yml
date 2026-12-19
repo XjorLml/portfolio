@@ -1,0 +1,52 @@
+name: CI
+
+# Every push, on any branch. The job runs the same two commands a person runs
+# before pushing: `pnpm check`, then the smoke test against the build it made.
+on:
+  push:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The pnpm version is the one "packageManager" names in package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint, type-check, unit tests and build
+        run: pnpm check
+
+      - name: Install the browser for the smoke test
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Smoke test against the build
+        run: pnpm test:e2e
+
+      - name: Keep what a failed smoke test left behind
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
