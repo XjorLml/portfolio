@@ -1,4 +1,4 @@
-/** The site's canonical origin. Set SITE_URL once there is a domain. */
+/** The site's canonical origin. Production builds get SITE_URL from .env.production. */
 export function getSiteUrl(): string {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {

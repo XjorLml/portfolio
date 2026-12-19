@@ -3,19 +3,24 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { land } from "@/reactions/land";
 import { ThemeToggle } from "./theme-toggle";
 
-export type Section = { id: string; label: string };
+/** `home` marks the link to the top of the page, which is drawn as a house on a phone. */
+export type Section = { id: string; label: string; home?: boolean };
 
 /**
- * Which section of the one page the reader is in: the last one whose top has
- * passed under the header. This is a state, not an animation. Two cases need
- * more than that:
+ * Which section of the one page the reader is in: the one that crosses a
+ * line just under the header. Home is the hero. A part of the page with no
+ * link of its own (the stack) marks nothing. This is a state, not an animation. Two
+ * cases need more than that:
  *
  * - The last section is short, so on a tall window the page runs out before
  *   its top reaches the header. At the end of the page the last one is it.
  * - A pressed link is marked at once and held until the scroll settles, so
- *   the links in between don't light up on the way.
+ *   the links in between don't light up on the way. When it settles, the
+ *   section's heading gets a small reaction (reactions/land.ts), so the eye
+ *   finds where the jump ended.
  */
 function useSectionInView(sectionIds: string, active: boolean): string | null {
   const [here, setHere] = useState<string | null>(null);
@@ -27,6 +32,7 @@ function useSectionInView(sectionIds: string, active: boolean): string | null {
     let queued = false;
     let held: string | null = null;
     let timer = 0;
+    let still = 0;
 
     const look = () => {
       queued = false;
@@ -34,11 +40,13 @@ function useSectionInView(sectionIds: string, active: boolean): string | null {
       const atEnd =
         window.scrollY > 0 &&
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const passed = ids.filter((id) => {
-        const section = document.getElementById(id);
-        return section !== null && section.getBoundingClientRect().top <= line;
+      const under = ids.filter((id) => {
+        // Home has no element of its own id: the hero stands for it.
+        const part = document.getElementById(id) ?? document.querySelector(`[data-nav="${id}"]`);
+        const box = part?.getBoundingClientRect();
+        return box !== undefined && box.top <= line && box.bottom > line;
       });
-      setHere(held ?? (atEnd ? ids.at(-1) : passed.at(-1)) ?? null);
+      setHere(held ?? (atEnd ? ids.at(-1) : under.at(-1)) ?? null);
     };
     const queue = () => {
       if (queued) return;
@@ -47,19 +55,28 @@ function useSectionInView(sectionIds: string, active: boolean): string | null {
     };
     const release = () => {
       if (!held) return;
+      const id = held;
       held = null;
       window.clearTimeout(timer);
+      window.clearTimeout(still);
       queue();
+      land(id);
     };
-    // Any link to a section holds it: the nav, and "Full experience" in the hero.
+    // Any link to a section holds it: the nav, and any other link that jumps to one.
     const onClick = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
       if (!link) return;
       const id = (link.getAttribute("href") ?? "").slice(1);
       window.clearTimeout(timer);
+      window.clearTimeout(still);
       if (ids.includes(id)) {
         held = id;
         timer = window.setTimeout(release, 1500); // for browsers without scrollend
+        // Already there, so nothing will scroll and no scrollend will come.
+        const from = window.scrollY;
+        still = window.setTimeout(() => {
+          if (held === id && window.scrollY === from) release();
+        }, 160);
         setHere(id);
       } else {
         held = null;
@@ -78,6 +95,7 @@ function useSectionInView(sectionIds: string, active: boolean): string | null {
       window.removeEventListener("resize", queue);
       document.removeEventListener("click", onClick);
       window.clearTimeout(timer);
+      window.clearTimeout(still);
     };
   }, [sectionIds, active]);
 
@@ -110,25 +128,33 @@ export function HeaderBar({ name, sections }: { name: string; sections: Section[
       )}
 
       <nav className="nav" aria-label="Main">
-        {sections.map(({ id, label }) => (
-          // Keyed by page as well, so the reaction wrapper is rebuilt around the new link.
-          <rx-link key={`${id}-${onHome ? "here" : "away"}`}>
-            {onHome ? (
-              <a className="pill" href={`#${id}`} aria-current={here === id ? "location" : undefined}>
-                {label}
-              </a>
-            ) : (
-              <Link className="pill" href={`/#${id}`}>
-                {label}
-              </Link>
-            )}
-          </rx-link>
-        ))}
-        <rx-link>
-          <Link className="pill" href="/resume" aria-current={pathname === "/resume" ? "page" : undefined}>
-            Résumé
-          </Link>
-        </rx-link>
+        {sections.map(({ id, label, home }) => {
+          // Home: a drawn house on a phone, the word when there is room (globals.css). The word is always read out.
+          const inside = home ? (
+            <>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3.5 9.5 10 4l6.5 5.5M5.5 8.25V16h9V8.25" />
+              </svg>
+              <span className="nav-word">{label}</span>
+            </>
+          ) : (
+            label
+          );
+          return (
+            // Keyed by page as well, so the reaction wrapper is rebuilt around the new link.
+            <rx-link key={`${id}-${onHome ? "here" : "away"}`} className={home ? "nav-home" : undefined}>
+              {onHome ? (
+                <a className="pill" href={`#${id}`} aria-current={here === id ? "location" : undefined}>
+                  {inside}
+                </a>
+              ) : (
+                <Link className="pill" href={home ? "/" : `/#${id}`}>
+                  {inside}
+                </Link>
+              )}
+            </rx-link>
+          );
+        })}
       </nav>
 
       <ThemeToggle />

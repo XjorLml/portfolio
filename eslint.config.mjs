@@ -12,8 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Sakuga VFX, copied unedited (see public/sakuga-vfx/LICENSE):
-    "public/sakuga-vfx/**",
+    // What a Playwright run leaves behind:
+    "test-results/**",
+    "playwright-report/**",
+    // Sakuga VFX, copied unedited for the mockup (see docs/vendor/sakuga-vfx/LICENSE):
     "docs/vendor/**",
   ]),
 ]);

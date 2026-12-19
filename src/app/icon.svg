@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#8f8df7" stroke="#1d1a4a" stroke-width="3"/>
-  <text x="15.5" y="21.5" text-anchor="middle" font-family="ui-rounded, 'Avenir Next', 'Segoe UI', system-ui, sans-serif" font-size="14" font-style="italic" font-weight="800" fill="#1d1a4a">LL</text>
+  <!-- One of the site's cards, small: white paper, an ink outline, a hard lavender shadow. -->
+  <rect x="3" y="3.5" width="28.5" height="28" rx="8.5" fill="#b8b3ff"/>
+  <rect x="1.5" y="1.5" width="25.5" height="25" rx="7" fill="#fff" stroke="#1d1a4a" stroke-width="3"/>
+  <!-- "L" in Nunito ExtraBold Italic, the site's display face, drawn as a shape so it looks the same on every computer. -->
+  <path fill="#1d1a4a" transform="translate(7.84 22) scale(.0224 -.0224)" d="M118 0Q77 0 58 22.5Q39 45 45 85L134 642Q140 678 161 696Q182 714 218 714Q257 714 275 691.5Q293 669 287 629L208 131L463 131Q497 131 515 117Q533 103 533 78Q533 41 512 20.5Q491 0 455 0L118 0Z"/>
 </svg>

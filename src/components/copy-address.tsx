@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { RxCopyElement } from "@/reactions/elements";
-import { later } from "@/reactions/sakuga";
+import { later } from "@/reactions/vfx";
 
 /** For browsers that refuse clipboard access: copy from a hidden field. */
 function copyFromField(text: string): boolean {
@@ -24,7 +24,8 @@ function copyFromField(text: string): boolean {
 
 /**
  * Copies the email address. The label says "Copied" at once, a screen reader
- * hears it too, and the reaction only decorates it. Needs scripting, so it is
+ * hears it too, and the reaction only decorates it. If the browser refuses,
+ * the label says so and the address is selected instead. Needs scripting, so it is
  * hidden without.
  */
 export function CopyAddress({ address }: { address: string }) {
@@ -43,6 +44,9 @@ export function CopyAddress({ address }: { address: string }) {
       button.focus();
     }
     setState(ok ? "copied" : "failed");
+    // When the copy fails the address is selected, so the reader's own copy is one step away.
+    const mail = element.current?.parentElement?.querySelector("a");
+    if (!ok && mail) window.getSelection()?.selectAllChildren(mail);
     if (ok) (element.current as Partial<RxCopyElement> | null)?.hit?.();
     later(2000, () => {
       if (mine === run.current) setState("idle");
@@ -60,7 +64,7 @@ export function CopyAddress({ address }: { address: string }) {
         {state === "copied"
           ? "Address copied"
           : state === "failed"
-            ? "Couldn't copy the address. Select it and copy it yourself."
+            ? "Couldn't copy the address. It is selected, so you can copy it yourself."
             : ""}
       </span>
     </>

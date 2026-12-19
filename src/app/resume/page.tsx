@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { PrintButton } from "@/components/print-button";
 import { education, getProjects, getRoles, profile, skills } from "@/content";
 import { formatPeriod, formatYears } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: `${profile.name}, ${profile.title}. A one-page résumé you can print or save as PDF.`,
+  description: `${profile.name}, ${profile.title}. The one-page résumé, as it prints.`,
+  // The print source for /resume.pdf. Nothing links here, and it stays out of search.
+  robots: { index: false },
 };
 
 /** "https://github.com/someone" → "github.com/someone" */
@@ -13,17 +14,14 @@ const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
 /**
  * One plain sheet, rendered from the same data as the rest of the site and
- * sized to print on one A4 page. Roles use their condensed résumé bullets,
+ * sized to print on one A4 page. Nothing on the site links here: the hero's
+ * button downloads public/resume.pdf, and `pnpm resume:pdf` prints this page
+ * to make that file. Roles use their condensed résumé bullets,
  * and projects their one-paragraph version.
  */
 export default function ResumePage() {
   return (
     <div className="wrap">
-      <div className="resume-bar">
-        <p>One page, rendered from the same data as the rest of the site.</p>
-        <PrintButton />
-      </div>
-
       <article className="sheet">
         <h1>{profile.name}</h1>
         <p className="r-title">{profile.title}</p>

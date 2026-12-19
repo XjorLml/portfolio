@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Nunito } from "next/font/google";
 import { Reactions } from "@/components/reactions";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { profile } from "@/content";
-import { themeScript } from "@/lib/theme";
+import { openGraph } from "@/lib/share";
+import { getSiteUrl } from "@/lib/site";
+import { THEME_COLOR, themeScript } from "@/lib/theme";
 import "./globals.css";
 
 /** Every page is produced at build time. The build fails if one tries to render per request. */
@@ -27,11 +29,22 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  // Every address in the tags below is made whole against this one. Set SITE_URL (lib/site.ts).
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: `${profile.name} · ${profile.title}`,
     template: `%s · ${profile.name}`,
   },
   description: `${profile.headline} ${profile.subline}`,
+  // What a pasted link shows. The title and description come from each page,
+  // and the picture is app/opengraph-image.tsx.
+  openGraph,
+  twitter: { card: "summary_large_image" },
+};
+
+/** The page opens light, so the browser's bars start in the light paper colour. The theme button keeps them in step. */
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR.light,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

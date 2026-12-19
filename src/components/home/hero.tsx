@@ -1,11 +1,9 @@
-import Link from "next/link";
-import { NoBreak } from "@/components/no-break";
-import { Tag } from "@/components/tag";
-import { getCurrentRole, getFeaturedEntries, profile } from "@/content";
-import { formatPeriod } from "@/lib/site";
-
-/** "A healthcare platform." → "a healthcare platform", to sit after the company name. */
-const inline = (sentence: string) => sentence.charAt(0).toLowerCase() + sentence.slice(1).replace(/\.$/, "");
+import Image from "next/image";
+import { Fragment } from "react";
+import { profile, showTodos } from "@/content";
+// The share image and the structured data use the same picture (lib/portrait.ts).
+import { PORTRAIT as PHOTO, hasPortrait as hasPhoto } from "@/lib/portrait";
+import { words } from "@/reactions/words";
 
 /** The headline, with a flat highlight band behind its closing words. */
 function Headline() {
@@ -21,15 +19,80 @@ function Headline() {
   );
 }
 
-/** The top of the page: who I am and how to reach me, beside the current role. */
+/**
+ * The profile: my portrait as a manga panel with ゴゴゴ across it. The picture
+ * is public/profile.jpg, made from a photo by pnpm portrait. Until that file
+ * exists development shows a dashed box in its place, like any other TODO,
+ * and the published site shows nothing.
+ */
+function Portrait() {
+  if (hasPhoto()) {
+    // The fingerprint makes a redrawn picture a new address, so no cache serves the old one.
+    const version = process.env.PORTRAIT_VERSION;
+    const { w, h, path } = words.gogo;
+    return (
+      <div className="portrait">
+        <p className="portrait-frame">
+          <Image
+            src={version ? `${PHOTO}?v=${version}` : PHOTO}
+            alt={`Portrait of ${profile.name}`}
+            width={320}
+            height={400}
+            preload
+          />
+        </p>
+        {/* ゴゴゴ, still: decoration on the panel. */}
+        <svg className="portrait-sfx" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+          <path d={path} />
+        </svg>
+      </div>
+    );
+  }
+  if (!showTodos) return null;
+  return (
+    <div className="portrait">
+      <p className="portrait-frame need" title={`Run pnpm portrait, or add the picture as public${PHOTO}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="9" r="3.5" />
+          <path d="M5 19.5c1.1-3.5 3.7-5.25 7-5.25s5.9 1.75 7 5.25" />
+        </svg>
+        <b>photo</b>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * The line under the headline: my motto, or the subline when there is none.
+ * Each sentence is its own span, so it keeps to its own line where there is
+ * room.
+ */
+function Lede() {
+  const line = profile.motto ?? profile.subline;
+  const sentences = line.split(/(?<=[.!?])\s+/);
+  return (
+    <p className="lede">
+      {sentences.map((sentence, i) => (
+        <Fragment key={sentence}>
+          {i > 0 ? " " : null}
+          <span>{sentence}</span>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
+/** The top of the page: who I am and how to reach me, beside my portrait. */
 export function Hero() {
-  const role = getCurrentRole();
+  // With no portrait to show, the words have the hero to themselves.
+  const solo = !hasPhoto() && !showTodos;
 
   return (
-    <div className="hero">
-      <div>
+    <div className={solo ? "hero solo" : "hero"} data-nav="top">
+      <Portrait />
+      <div className="hero-text">
         <Headline />
-        <p className="lede">{profile.subline}</p>
+        <Lede />
         <p className="where">
           {profile.locationShort} · {profile.timezone}
         </p>
@@ -40,53 +103,17 @@ export function Hero() {
               Email me
             </a>
           </rx-link>
+          {/* The résumé is a file: public/resume.pdf, printed from /resume by pnpm resume:pdf. */}
           <rx-link>
-            <Link className="sk-btn" href="/resume">
-              Résumé
-            </Link>
+            <a className="sk-btn" href="/resume.pdf" download={`${profile.name.replace(/\s+/g, "-")}-Resume.pdf`}>
+              <svg className="dl-icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 3v9.5M6 8.75l4 4 4-4M4 16.5h12" />
+              </svg>
+              <span className="sr-only">Download </span>Résumé
+            </a>
           </rx-link>
         </p>
       </div>
-
-      {role && (
-        <section aria-labelledby="h-role">
-          <h2 className="sec-title" id="h-role">
-            Current role
-          </h2>
-          <article className="card major release">
-            <p className="release-top">
-              <span className="stamp">Now</span>
-              <span className="dates">{formatPeriod(role.start, role.end)}</span>
-            </p>
-            <h3 className="release-title">
-              <NoBreak>{role.title}</NoBreak>
-            </h3>
-            <p className="org">
-              {role.company} · {inline(role.about)}
-            </p>
-            <ul className="chips">
-              {role.stack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <ul className="entries">
-              {getFeaturedEntries(role).map((entry) => (
-                <li key={entry.text}>
-                  <Tag name={entry.tag} />
-                  <span>{entry.short ?? entry.text}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="acts">
-              <rx-link>
-                <a className="pill" href="#experience">
-                  Full experience <span aria-hidden="true">↓</span>
-                </a>
-              </rx-link>
-            </p>
-          </article>
-        </section>
-      )}
     </div>
   );
 }

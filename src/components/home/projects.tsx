@@ -1,12 +1,15 @@
+import { Arrow } from "@/components/arrow";
 import { PathLine } from "@/components/path-line";
+import { ProjectDeck } from "@/components/project-deck";
 import { getLiveLinks, getMissingLinks, getProjects, showTodos, slugify, type Project } from "@/content";
 import { formatPeriod } from "@/lib/site";
 
 /**
  * One preview per project: what it is, what it does and its links on one
- * side; how it is built and the stack on the other.
+ * side; how it is built and the stack on the other. `place` is where the
+ * card is in the deck, "1 / 3".
  */
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, place }: { project: Project; place?: string }) {
   const id = `project-${slugify(project.name)}`;
   const live = getLiveLinks(project);
   // A link without a URL is a reminder. It shows in development and is never published.
@@ -19,6 +22,7 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="release-top">
           <span className="kind">{project.kind}</span>
           <span className="dates">{formatPeriod(project.start, project.end)}</span>
+          {place && <span className="deck-no">{place}</span>}
         </p>
         <h3 className="project-title" id={id}>
           {project.name}
@@ -39,8 +43,10 @@ function ProjectCard({ project }: { project: Project }) {
                 {live.map((link) => (
                   <li key={link.label}>
                     <rx-link>
-                      <a className="pill" href={link.url}>
-                        {link.label} <span aria-hidden="true">↗</span>
+                      {/* Another site: a new tab, so this page stays open. The hidden words say so to a screen reader. */}
+                      <a className="pill" href={link.url} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                        <span className="sr-only"> (opens in a new tab)</span> <Arrow to="up-right" />
                       </a>
                     </rx-link>
                   </li>
@@ -78,19 +84,31 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-/** Projects are the focus of the page, so they come first. Newest first. */
+/**
+ * Projects are the focus of the page, so they come first. Newest first, as a
+ * deck: the newest is on top and the others are tucked behind it
+ * (components/project-deck.tsx).
+ */
 export function Projects() {
+  const projects = getProjects();
+  const dealt = projects.length > 1;
+
   return (
     <section className="band" id="projects" aria-labelledby="h-projects">
       <h2 className="band-title" id="h-projects">
         Projects
       </h2>
       <p className="band-intro">Things I built on my own time, and one for a client. Newest first.</p>
-      <div className="projects">
-        {getProjects().map((project) => (
-          <ProjectCard key={project.name} project={project} />
+      <ProjectDeck
+        names={projects.map((project) => project.name)}
+        cards={projects.map((project, index) => (
+          <ProjectCard
+            key={project.name}
+            project={project}
+            place={dealt ? `${index + 1} / ${projects.length}` : undefined}
+          />
         ))}
-      </div>
+      />
     </section>
   );
 }

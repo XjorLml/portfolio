@@ -3,12 +3,12 @@
 import { useRef, useState } from "react";
 import type { PathLine as PathLineData } from "@/content";
 import type { RxPathElement } from "@/reactions/elements";
-import { later } from "@/reactions/sakuga";
+import { later } from "@/reactions/vfx";
 
 /**
- * A path line: what goes wrong, the arrow, what happens instead.
+ * A path line: what goes wrong, a play button, what happens instead.
  *
- * The arrow is a button that plays the line as a short cut. The state changes
+ * The button plays the line as a short cut. The state changes
  * at once (the problem is struck through and the outcome highlighted, for a
  * moment), and the reaction only decorates it. With scripting off the line
  * reads the same and the button is not shown.
@@ -37,8 +37,8 @@ export function PathLine({ line, layout }: { line: PathLineData; layout: "stack"
         aria-label="Play this line as a short animation"
         data-requires-js
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4.5 6.5h15L12 19.5z" />
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M7.5 5l7 5-7 5Z" />
         </svg>
       </button>
       <span className="sr-only">, then </span>

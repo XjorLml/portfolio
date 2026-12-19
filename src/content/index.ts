@@ -7,7 +7,8 @@ import { about } from "./about";
 
 export { about };
 export { education } from "./education";
-export { profile, skills } from "./profile";
+export { profile, skills, stack } from "./profile";
+export { stackIcons, stackMarks } from "./stack-icons";
 export type {
   CaseStudy,
   Education,
@@ -18,6 +19,7 @@ export type {
   ProjectLink,
   Role,
   SfxWord,
+  StackGroup,
   Tag,
 } from "./schema";
 
@@ -67,7 +69,11 @@ export function getCurrentRole(): Role | undefined {
   return getRoles().find((role) => role.end === undefined);
 }
 
-/** The entries on the Current role card, in the order their `featured` numbers give. */
+/**
+ * The entries the hero's Current role card showed, in the order their
+ * `featured` numbers give. Nothing uses this since the portrait took the
+ * card's place (docs/brief.md, section 22); it is kept in case the card returns.
+ */
 export function getFeaturedEntries(role: Role): Entry[] {
   return role.entries
     .filter((entry) => entry.featured !== undefined)
