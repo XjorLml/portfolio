@@ -1,15 +1,9 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import Image from "next/image";
 import { Fragment } from "react";
 import { profile, showTodos } from "@/content";
+// The share image and the structured data use the same picture (lib/portrait.ts).
+import { PORTRAIT as PHOTO, hasPortrait as hasPhoto } from "@/lib/portrait";
 import { words } from "@/reactions/words";
-
-/** The portrait is always this file under public/: next.config.ts fingerprints it by name. */
-const PHOTO = "/profile.jpg";
-
-/** Whether the picture is there. Checked when the page is built. */
-const hasPhoto = () => existsSync(join(process.cwd(), "public", PHOTO));
 
 /** The headline, with a flat highlight band behind its closing words. */
 function Headline() {

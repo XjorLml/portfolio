@@ -1,13 +1,20 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
-import { THEME_EVENT, THEME_KEY } from "@/lib/theme";
+import { THEME_COLOR, THEME_EVENT, THEME_KEY } from "@/lib/theme";
 
 function watchTheme(changed: () => void) {
   window.addEventListener(THEME_EVENT, changed);
   return () => window.removeEventListener(THEME_EVENT, changed);
 }
 const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+
+/** The browser's own bars take the page's colour, so they follow the theme too (see app/layout.tsx). */
+function paintBrowserBars() {
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", isDark() ? THEME_COLOR.dark : THEME_COLOR.light);
+}
 
 /**
  * The theme button: a sun while the page is light, a moon while it is dark,
@@ -28,6 +35,9 @@ export function ThemeToggle() {
     } catch {
       // Storage can be unavailable (private mode). The page stays light.
     }
+    // A reload in the dark theme arrives with the light colour in the tag.
+    paintBrowserBars();
+    return watchTheme(paintBrowserBars);
   }, []);
 
   function toggle() {
