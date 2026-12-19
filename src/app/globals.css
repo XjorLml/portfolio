@@ -25,10 +25,18 @@
   /* Light on every visit, whatever the system setting. data-theme="dark" is
      only ever the reader's own switch (see components/theme-toggle.tsx). */
   color-scheme: light;
+}
 
-  /* Colour: light-dark(light, dark). The light values are Sakuga's own,
-     except --muted and --ink-2, which are darker so small text reaches 4.5:1,
-     and the focus ring, which is violet because pink is under 3:1 on white. */
+/* Colour: light-dark(light, dark). The light values are Sakuga's own,
+   except --muted and --ink-2, which are darker so small text reaches 4.5:1,
+   and the focus ring, which is violet because pink is under 3:1 on white.
+
+   The résumé sheet is named beside :root because it stays light in the dark
+   theme. The build writes light-dark() as a pair of variables, and a variable
+   is worked out on the element that declares it. Declared on :root alone,
+   these would keep the page's theme inside the sheet: light text on white. */
+:root,
+.sheet {
   --paper: light-dark(#ffffff, #14122b); /* page background */
   --card: light-dark(#ffffff, #1b1938); /* cards and controls */
   --chip: light-dark(#f4f3fc, #252250); /* chips, code, the scope line */
@@ -45,7 +53,9 @@
   --edge: light-dark(#8581bd, #716cb8); /* outline of a quiet control: pills, round buttons. 3:1 or better */
   --title-bg: light-dark(#1d1a4a, #8f8df7); /* the band behind a section title */
   --title-ink: light-dark(#ffffff, #1d1a4a); /* the words on it */
+}
 
+:root {
   /* Type: an extra-bold italic for display, a plain sans for reading. */
   --font-display: var(--font-nunito), "Avenir Next", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -1726,10 +1736,17 @@
   .r-contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.2em;
+    gap: 0.7em 1.2em; /* the row gap only shows where the addresses wrap, on a phone */
     margin-top: 0.35em;
     font-size: 0.92em;
     color: var(--ink-2);
+  }
+
+  /* Each address is at least 24px tall to press. The margin takes the padding
+     back, so the row keeps its height and the printed sheet does not move. */
+  .r-contact a {
+    padding-block: 0.35em;
+    margin-block: -0.35em;
   }
 
   .r-summary {

@@ -53,10 +53,11 @@ export function ProjectDeck({ names, cards }: { names: string[]; cards: React.Re
           </div>
         ))}
       </div>
-      {/* Each button says which project it brings up. The name shows from 46rem and is always in the label. */}
+      {/* Each button says which project it brings up. The name shows from 46rem and is always in the label.
+          The label starts with the word on the button, so someone who speaks a command can say what they see. */}
       <p className="deck-ctl" data-requires-js>
         <rx-link>
-          <button type="button" className="pill" onClick={() => move(-1)} aria-label={`Previous project: ${before}`}>
+          <button type="button" className="pill" onClick={() => move(-1)} aria-label={`Prev: ${before}`}>
             <Arrow to="left" />
             {/* One span, so the pill's gap falls beside the arrow and not before the colon. */}
             <span>
@@ -65,7 +66,7 @@ export function ProjectDeck({ names, cards }: { names: string[]; cards: React.Re
           </button>
         </rx-link>
         <rx-link>
-          <button type="button" className="pill" onClick={() => move(1)} aria-label={`Next project: ${after}`}>
+          <button type="button" className="pill" onClick={() => move(1)} aria-label={`Next: ${after}`}>
             <span>
               Next<span className="deck-name">: {after}</span>
             </span>
