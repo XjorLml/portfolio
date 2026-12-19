@@ -43,8 +43,10 @@ function ProjectCard({ project, place }: { project: Project; place?: string }) {
                 {live.map((link) => (
                   <li key={link.label}>
                     <rx-link>
-                      <a className="pill" href={link.url}>
-                        {link.label} <Arrow to="up-right" />
+                      {/* Another site: a new tab, so this page stays open. The hidden words say so to a screen reader. */}
+                      <a className="pill" href={link.url} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                        <span className="sr-only"> (opens in a new tab)</span> <Arrow to="up-right" />
                       </a>
                     </rx-link>
                   </li>
