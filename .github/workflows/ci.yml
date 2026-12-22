@@ -1,17 +1,19 @@
-name: CI
+name: CI/CD
 
-# Every push, on any branch. The job runs the same two commands a person runs
-# before pushing: `pnpm check`, then the smoke test against the build it made.
+# Every push, on any branch, runs the checks: the same two commands a person
+# runs before pushing, `pnpm check`, then the smoke test against the build it
+# made. A push to main that passes them is then deployed to production.
 on:
   push:
 
 permissions:
   contents: read
 
-# A newer push to the same branch replaces a run that is still going.
+# A newer push to the same branch replaces a run that is still going. Not on
+# main: a deploy that has started is left to finish, and the next run waits.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   check:
@@ -50,3 +52,51 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  # Production. Vercel's own deploys of main are switched off in vercel.json,
+  # so this job, which waits for the checks, is the only way there. Vercel
+  # still makes a preview of every other branch by itself.
+  deploy:
+    name: Deploy to production
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Lists the deployment, with its address, on the repository's page.
+    environment:
+      name: production
+      url: https://portfolio.xjor.dev
+    env:
+      # The Vercel CLI reads these three itself. "Deploys" in the README says where each comes from.
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Stop if a Vercel secret is missing
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Nothing was deployed. Add the repository secrets VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID: see Deploys in the README."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # Built here, on the runner, and uploaded as it is: what goes live is
+      # made from the commit that passed the checks.
+      - name: Fetch the project's settings from Vercel
+        run: npx --yes vercel@69 pull --yes --environment=production
+
+      - name: Build
+        run: npx --yes vercel@69 build --prod
+
+      - name: Deploy the build
+        run: npx --yes vercel@69 deploy --prebuilt --prod
