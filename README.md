@@ -85,9 +85,27 @@ The smoke test needs a browser once: `pnpm exec playwright install --only-shell 
 | `pnpm build` | The production build. It fails if a page could not be built ahead of time. |
 | `pnpm test:e2e` | The smoke test with Playwright (`e2e/smoke.spec.ts`). It starts the built site and opens every page at a desktop and a phone size. A page fails if the browser reports an error, if it scrolls sideways, or if the [axe](https://github.com/dequelabs/axe-core) scan finds a WCAG 2.2 A or AA problem in the light or the dark theme. It also asks for every file the site serves, follows the old addresses, reads the share tags and the structured data, and presses the theme button. |
 
-GitHub Actions runs both commands on every push (`.github/workflows/ci.yml`).
+GitHub Actions runs both commands on every push (`.github/workflows/ci.yml`), and deploys `main` when they pass. See [Deploys](#deploys).
 
 The checks do not cover everything. They run in Chromium only, so Firefox and Safari are not tested. They do not watch the reactions play, and they do not use a screen reader.
+
+## Deploys
+
+The site is on Vercel, at `https://portfolio.xjor.dev`.
+
+- **Production is deployed by the pipeline, after the checks.** The `deploy` job in `.github/workflows/ci.yml` runs on `main` once the check job has passed. It builds the site on GitHub's runner and uploads the result (`vercel pull`, `vercel build`, `vercel deploy --prebuilt`). A push that fails a check is not deployed.
+- **Vercel does not deploy `main` by itself.** `vercel.json` switches its automatic deploys off for that one branch, so nothing reaches production around the checks.
+- **Previews are still Vercel's.** Every other branch gets a preview from Vercel as before, closed to crawlers.
+
+The job needs three secrets in the repository's settings (Secrets and variables, Actions). Without them it stops with a message and deploys nothing.
+
+| Secret | Where it comes from |
+|---|---|
+| `VERCEL_TOKEN` | An access token made in Vercel, under Account Settings, Tokens. Limit it to this project. |
+| `VERCEL_ORG_ID` | `orgId` in `.vercel/project.json`, the file `vercel link` writes when run in this folder. |
+| `VERCEL_PROJECT_ID` | `projectId` in the same file. |
+
+To take production back a step, use Vercel's own rollback: each deploy is kept there.
 
 ## Sharing and search
 
@@ -121,6 +139,7 @@ The site starts from the framework, Tailwind CSS, MDX and Zod. It has no compone
 2. [Every page is built ahead of time](docs/adr/0002-every-page-is-built-ahead-of-time.md)
 3. [The share image is drawn when the site is built](docs/adr/0003-the-share-image-is-drawn-at-build-time.md)
 4. [One check script, and a smoke test on the built site](docs/adr/0004-one-check-script-and-a-smoke-test-on-the-build.md)
+5. [Production is deployed by the pipeline, after the checks](docs/adr/0005-production-is-deployed-by-the-pipeline.md)
 
 The decisions about the content and the design are in `docs/brief.md`, each in its dated section.
 

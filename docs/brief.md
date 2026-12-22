@@ -20,6 +20,7 @@ Amended 11 Dec 2026: the five project links are in, and SRRV links to its client
 Amended 11 Dec 2026: the site can be shared and found, it has its checks, and the README is written. See section 36.
 Amended 19 Dec 2026: the site's address is `https://portfolio.xjor.dev`. See the end of section 36.
 Amended 19 Dec 2026: the tab icon is one italic "L", and the mockup opens with the photo. See section 37.
+Amended 22 Dec 2026: production is deployed by the pipeline, after the checks pass. See section 38.
 
 ## 1. Baseline: what ships first
 
@@ -1156,4 +1157,36 @@ You asked what to put in the tab icon and chose the single italic "L". Then you 
 - Opened signed in to nothing: the new address loads, as "Pantry · Stock up before the rain", and its first screen is still "Sign in with Google". So the label stays "Live demo (sign-in needed)".
 - The old address, `https://inventory.xjor.dev/`, no longer opens: the browser reports a certificate error.
 - The card still calls the project "Inventory Management PWA", while the app now calls itself Pantry. The name is yours to change.
+
+## 38. The pipeline deploys production · 22 Dec 2026
+
+You asked for a CI/CD workflow. The site already had both halves: CI on every push, and Vercel, which you had connected to the repository and which was deploying `main` to `portfolio.xjor.dev` by itself. What was missing was the link: Vercel deployed whether or not the checks passed. I asked how to tie them, and you chose to deploy from GitHub Actions. This is how the site is delivered, not a new part of the page, so section 34 does not hold it back.
+
+**What changed**
+
+- **A deploy job** in `.github/workflows/ci.yml`. It runs on `main` only, and only after the check job passes. It builds the site on GitHub's runner and uploads that build to Vercel as production.
+- **`vercel.json`** switches Vercel's automatic deploys off for `main`, so the site is not deployed twice and nothing goes round the checks. Every other branch still gets its preview from Vercel. I had said previews would stop; turning the setting off for `main` alone keeps them.
+- **A run on `main` is no longer cancelled** by a newer push, so a deploy that has started finishes.
+- The README has a Deploys section, and `docs/adr/` has a fifth record.
+
+**What it needs from you.** Three secrets in the repository's settings on GitHub, under Secrets and variables, Actions. I cannot make them: the token is yours.
+
+1. `VERCEL_TOKEN`: an access token from Vercel, under Account Settings, Tokens. Limit it to this project.
+2. `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`: run `vercel link` in this folder, then copy `orgId` and `projectId` from `.vercel/project.json`.
+
+**What it costs**
+
+- **The order matters.** Once `vercel.json` is on `main`, Vercel stops deploying `main`. If the secrets are not there yet, the deploy job stops with a message and production stays at what it last showed. The site stays up. It just does not update until the secrets are in.
+- A token for your Vercel account is kept in GitHub.
+- A push to `main` builds the site twice.
+- A preview is not gated by the checks.
+
+**Not changed.** The site, the mockup and the checks themselves.
+
+**Still yours to decide**
+
+1. When to add the secrets, and when this reaches `main`. Add the secrets first.
+2. Whether `main` should also refuse a merge whose checks failed. The deploy is gated without it. The rule would keep `main` itself clean.
+
+**Where it stands.** Written, not committed and not pushed, so GitHub has not run it. The workflow file and `vercel.json` both parse. I ran the build step, `vercel build --prod`, on a clean copy of the repository on this computer with no Vercel account involved: it finished, and the build it made has an open `robots.txt` and the site's address in the sitemap. The two steps that talk to Vercel, fetching the settings and uploading the build, need your token and were not run. The deploy job has therefore never run from start to finish. The first push to `main` after the secrets are in is its first real test.
 
